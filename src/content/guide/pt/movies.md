@@ -32,7 +32,7 @@ Cada ficheiro tem uma linha com:
 
 > **Dica:** juntar o ano ao texto de pesquisa (por exemplo `Dune 2021`) evita a maioria das confusões entre remakes.
 
-**Re-scanear tudo** volta a pesquisar todos os ficheiros.
+**Analisar tudo de novo** volta a pesquisar todos os ficheiros.
 
 ### 3. Escolha o destino
 

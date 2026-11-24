@@ -64,11 +64,11 @@ Alguns ficheiros não puderam ser movidos. As causas mais comuns:
 - **Não tem permissão** para escrever na pasta de destino.
 - **O disco de destino está cheio ou foi desligado** durante a deslocação.
 
-> Quando já existe um ficheiro com o mesmo nome no destino, o S.O.K substitui-o, a não ser que *Ignorar duplicados* esteja ativado (está, por predefinição). Para manter o ficheiro antigo quando é substituído, ative *Backup antes de renomear* em [Definições → Comportamento](/pt/guide/settings#comportamento).
+> Quando já existe um ficheiro com o mesmo nome no destino, o S.O.K substitui-o, a não ser que *Ignorar duplicados* esteja ativado (está, por predefinição). Para manter o ficheiro antigo quando é substituído, ative *Cópia de segurança antes de renomear* em [Definições → Comportamento](/pt/guide/settings#comportamento).
 
 ### «Ficheiro(s) deixado(s) no lugar» depois de uma anulação
 
-Estes ficheiros foram movidos ou eliminados desde a renomeação, ou outro ficheiro tem agora o seu nome anterior. O S.O.K nunca substitui um ficheiro. Veja [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação).
+Estes ficheiros foram movidos ou eliminados desde a renomeação, ou outro ficheiro tem agora o seu nome antigo. O S.O.K nunca substitui um ficheiro. Veja [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação).
 
 ### «Por favor selecione uma pasta de destino.»
 

@@ -14,7 +14,7 @@ O S.O.K obtém as suas informações de bases de dados online. Esta secção lis
 | --- | --- | --- |
 | **Chave integrada** | TMDB, TVDB, Fanart.tv | Nada. Está incluída uma chave. Pode introduzir a sua própria chave no campo *Chave personalizada (Opcional)*. |
 | **Gratuito** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Nada. |
-| **Ligação** | Spotify, IGDB | Clique em **Conectar** e siga os passos. |
+| **Ligação** | Spotify, IGDB | Clique em **Ligar** e siga os passos. |
 | **Chave pessoal** | OMDb (IMDb), Last.fm | Crie uma chave gratuita no site do serviço e cole-a. |
 
 ### Adicionar uma chave pessoal
@@ -25,11 +25,11 @@ O S.O.K obtém as suas informações de bases de dados online. Esta secção lis
 
 ### Ligar uma conta
 
-1. Clique em **Conectar** junto ao Spotify ou ao IGDB.
+1. Clique em **Ligar** junto ao Spotify ou ao IGDB.
 2. O S.O.K pede a chave API (e o segredo, se o serviço precisar) e pode abrir a página do serviço para a criar.
 3. Se tudo correr bem, o estado passa a *Conectado*.
 
-Para remover a ligação, clique em **Desconectar**.
+Para remover a ligação, clique em **Desligar**.
 
 > As suas chaves são guardadas cifradas no seu computador.
 
@@ -97,7 +97,7 @@ Um vídeo lido por um padrão de série de TV conta como episódio na página in
 | **Mover as legendas com os vídeos** | As legendas com o mesmo nome do vídeo (`Filme.srt`, `Filme.pt.srt`, `Filme.en.forced.srt`) são renomeadas e movidas com ele: `Dune (2021).pt.srt`. Ativado por predefinição. |
 | **Criar pastas em falta** | Cria as pastas de série e de temporada no destino, se não existirem. |
 | **Transferir cartazes** | Depois de uma renomeação, guarda o cartaz ou a capa de cada elemento onde o Plex, o Jellyfin e o Kodi a procuram: `Filme (Ano)-poster.jpg` junto a um filme, `poster.jpg` na pasta de uma série, `cover.jpg` na pasta de um álbum ou de um livro. Uma imagem que já exista é mantida. Os jogos não recebem nenhuma. Desativado por predefinição. |
-| **Backup antes de renomear** | Se já existir um ficheiro com o mesmo nome no destino, guarda uma cópia dele com a extensão `.backup` antes de o substituir. |
+| **Cópia de segurança antes de renomear** | Se já existir um ficheiro com o mesmo nome no destino, guarda uma cópia dele com a extensão `.backup` antes de o substituir. |
 | **Ignorar duplicados** | Se já existir um ficheiro com o mesmo nome no destino, deixa o ficheiro de origem onde está em vez de o substituir. |
 | **Registar operações** | Escreve cada movimento no ficheiro de registo. |
 
