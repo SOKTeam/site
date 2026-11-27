@@ -1,0 +1,17 @@
+/* The download page: the same .way takes another look once the script
+   moves it into the big block of the visitor's system (#mine). */
+.mine::before { content: ""; position: absolute; z-index: -1; inset: -40% -10% auto; height: 120%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) calc(var(--halo) * 26%), transparent), transparent 75%); }
+.mine .way { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "name" "compat" "acts" "note"; padding: 0; border: 0; gap: 0; align-items: end; }
+.mine .tag { grid-area: tag; font: 500 11.5px var(--mono); color: var(--accent-text); }
+.mine .way > b { grid-area: name; font-size: 44px; font-weight: 650; line-height: 1; letter-spacing: -0.045em; margin-top: 14px; }
+.mine .compat { grid-area: compat; margin-top: 14px; font-size: 13.5px; }
+.mine .compat button { margin-top: 2px; }
+.mine .acts { grid-area: acts; flex-direction: column; align-items: stretch; margin-top: 22px; }
+.mine .acts .key { justify-content: center; height: 48px; padding: 0 26px; font-size: 15.5px; }
+.mine .note { grid-area: note; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+@media (min-width: 47.5rem) {
+  .mine .way { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag acts" "name acts" "compat acts" "note note"; column-gap: 48px; }
+  .mine .way > b { font-size: 64px; }
+  .mine .acts { align-items: flex-end; margin-top: 0; }
+}

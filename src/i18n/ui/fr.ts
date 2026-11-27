@@ -161,7 +161,7 @@ const fr: Dict = {
     titleAll: 'Télécharger S.O.K pour Windows, macOS et Linux - Organiseur de médias gratuit',
     titleNoLinux: 'Télécharger S.O.K pour Windows et macOS - Organiseur de médias gratuit',
     description:
-      'Téléchargez S.O.K {version} pour Windows 10 et 11 (64 bits), macOS (Apple Silicon){linux}. Gratuit et open source : renommez et rangez vos films, vos séries et votre médiathèque en quelques clics.',
+      'Téléchargez S.O.K pour Windows 10 et 11 (64 bits), macOS (Apple Silicon){linux}. Gratuit et open source : renommez et rangez vos films, vos séries et votre médiathèque en quelques clics.',
     descriptionLinux: ' et Linux (AppImage)',
     heading: 'Télécharger S.O.K',
     intro1: 'Commencez à ranger votre médiathèque dès aujourd’hui.',
@@ -187,6 +187,7 @@ const fr: Dict = {
     linuxNote:
       'Sur Linux, prenez l’AppImage de votre processeur et autorisez-la à s’exécuter comme un programme. <a href="/guide/getting-started#linux">Voir comment lancer S.O.K</a>.',
     archiveNote: 'Vous cherchez une version précédente ? <a href="/releases">Parcourir les anciennes versions</a>.',
+    others: "Les autres façons d'installer S.O.K",
   },
   releases: {
     title: 'Anciennes versions - S.O.K',

@@ -164,7 +164,7 @@ const en = {
     titleAll: 'Download S.O.K for Windows, macOS and Linux - Free Media Organizer',
     titleNoLinux: 'Download S.O.K for Windows and macOS - Free Media Organizer',
     description:
-      'Download S.O.K {version} for Windows 10 and 11 (64-bit), macOS (Apple Silicon){linux}. Free and open source: rename and organize your movies, TV shows and media library in a few clicks.',
+      'Download S.O.K for Windows 10 and 11 (64-bit), macOS (Apple Silicon){linux}. Free and open source: rename and organize your movies, TV shows and media library in a few clicks.',
     descriptionLinux: ' and Linux (AppImage)',
     heading: 'Download S.O.K',
     intro1: 'Start organizing your media library today.',
@@ -190,6 +190,7 @@ const en = {
     linuxNote:
       'On Linux, pick the AppImage for your processor and allow it to run as a program. <a href="/guide/getting-started#linux">See how to start S.O.K</a>.',
     archiveNote: 'Looking for a previous build? <a href="/releases">Browse the release archive</a>.',
+    others: "The other ways to install S.O.K",
   },
   releases: {
     title: 'Release Archive - S.O.K',

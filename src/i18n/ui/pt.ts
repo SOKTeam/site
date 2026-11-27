@@ -162,7 +162,7 @@ const pt: Dict = {
     titleAll: 'Transferir o S.O.K para Windows, macOS e Linux - Organizador de multimédia gratuito',
     titleNoLinux: 'Transferir o S.O.K para Windows e macOS - Organizador de multimédia gratuito',
     description:
-      'Transfira o S.O.K {version} para Windows 10 e 11 (64 bits), macOS (Apple Silicon){linux}. Gratuito e de código aberto: mude o nome e arrume os seus filmes, séries e a sua biblioteca multimédia em poucos cliques.',
+      'Transfira o S.O.K para Windows 10 e 11 (64 bits), macOS (Apple Silicon){linux}. Gratuito e de código aberto: mude o nome e arrume os seus filmes, séries e a sua biblioteca multimédia em poucos cliques.',
     descriptionLinux: ' e Linux (AppImage)',
     heading: 'Transferir o S.O.K',
     intro1: 'Comece hoje a arrumar a sua biblioteca multimédia.',
@@ -188,6 +188,7 @@ const pt: Dict = {
     linuxNote:
       'No Linux, escolha a AppImage do seu processador e permita que seja executada como programa. <a href="/guide/getting-started#linux">Veja como iniciar o S.O.K</a>.',
     archiveNote: 'Procura uma versão anterior? <a href="/releases">Consulte o arquivo de versões</a>.',
+    others: "As outras maneiras de instalar o S.O.K",
   },
   releases: {
     title: 'Arquivo de versões - S.O.K',

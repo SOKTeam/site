@@ -161,7 +161,7 @@ const ru: Dict = {
     titleAll: 'Скачать S.O.K для Windows, macOS и Linux - Бесплатный органайзер медиатеки',
     titleNoLinux: 'Скачать S.O.K для Windows и macOS - Бесплатный органайзер медиатеки',
     description:
-      'Скачайте S.O.K {version} для Windows 10 и 11 (64 бит), macOS (Apple Silicon){linux}. Бесплатно и с открытым кодом: переименовывайте и упорядочивайте фильмы, сериалы и всю медиатеку в несколько кликов.',
+      'Скачайте S.O.K для Windows 10 и 11 (64 бит), macOS (Apple Silicon){linux}. Бесплатно и с открытым кодом: переименовывайте и упорядочивайте фильмы, сериалы и всю медиатеку в несколько кликов.',
     descriptionLinux: ' и Linux (AppImage)',
     heading: 'Скачать S.O.K',
     intro1: 'Наведите порядок в медиатеке уже сегодня.',
@@ -187,6 +187,7 @@ const ru: Dict = {
     linuxNote:
       'В Linux выберите AppImage для своего процессора и разрешите запускать его как программу. <a href="/guide/getting-started#linux">Как запустить S.O.K</a>.',
     archiveNote: 'Ищете предыдущую версию? <a href="/releases">Откройте архив версий</a>.',
+    others: "Другие способы установить S.O.K",
   },
   releases: {
     title: 'Архив версий - S.O.K',
