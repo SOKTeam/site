@@ -64,7 +64,7 @@ Sesja w tej przeglądarce trwa 30 dni. Po 5 błędnych hasłach kolejne próby c
 - **Automatyzacja**: [automatyczne sortowanie](#automatyczne-sortowanie) i [powiadomienia](#powiadomienia).
 - **Zmiana nazw**: **zachowanie** i **formaty wyjściowe**, takie same jak w aplikacji (zob. [Ustawienia](/pl/guide/settings)).
 - **Klucze API**: w przeciwieństwie do aplikacji obraz **nie ma wbudowanego klucza**. TMDB (filmy i seriale) wymaga własnego klucza, darmowego na [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz i Open Library działają bez klucza. Po wklejeniu klucza należy kliknąć **Zapisz**, a potem **Testuj**. Klucze są zapisywane w postaci zaszyfrowanej i nigdy więcej nie są wyświetlane. Każdy typ ma u góry swojej grupy **preferowane API**.
-- **Wygląd**: **język** i **motyw**: **Jasny** (biały, jak w macOS), **Pomarańczowy** (jak w Windows i Linuksie) lub **Ciemny**. Motyw zapisuje się w każdej przeglądarce osobno; **Systemowy** (domyślnie) podąża za trybem jasnym lub ciemnym urządzenia: biały na Macu, pomarańczowy gdzie indziej.
+- **Wygląd**: **język** i **motyw**: **Ciemny** (domyślnie), **Jasny** lub **Systemowy**, który podąża za trybem jasnym lub ciemnym urządzenia. Motyw zapisuje się w każdej przeglądarce osobno.
 
 Klucze można też podać zmiennymi środowiskowymi, na przykład `API_KEY_TMDB_V4`: wyświetlają się wtedy jako *Ustawiony przez zmienną środowiskową* i nie można ich zmienić w interfejsie.
 

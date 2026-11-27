@@ -13,9 +13,9 @@ S.O.K ricava le sue informazioni da database online. Questa sezione li elenca pe
 | Tipo | Servizi | Cosa deve fare |
 | --- | --- | --- |
 | **Chiave integrata** | TMDB, TVDB, Fanart.tv | Niente. Una chiave è inclusa. Può inserire la Sua chiave nel campo *Chiave personalizzata (Opzionale)*. |
-| **Gratuito** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Niente. |
+| **Gratuito** | Deezer, MusicBrainz, Google Books, Open Library | Niente. |
 | **Connessione** | Spotify, IGDB | Clicchi su **Connetti** e segua i passaggi. |
-| **Chiave personale** | OMDb (IMDb), Last.fm | Crei una chiave gratuita sul sito del servizio, poi la incolli. |
+| **Chiave personale** | OMDb (IMDb), Last.fm, RAWG | Crei una chiave gratuita sul sito del servizio, poi la incolli. |
 
 ### Aggiungere una chiave personale
 
@@ -84,9 +84,7 @@ Un video letto da uno schema per serie TV conta come episodio nella pagina Home,
 
 ## Aspetto
 
-- **Modalità scura**: passa dal tema scuro al tema arancione e viceversa.
-- **Usa l'aspetto del sistema** (solo macOS): segue la modalità chiara o scura scelta nelle impostazioni di macOS.
-- **Usa il colore di evidenziazione del sistema** (solo macOS): usa il colore scelto in *Impostazioni di Sistema → Aspetto*.
+- **Tema**: **Scuro**, **Chiaro** o **Sistema** (predefinito), che segue la modalità chiara o scura del Suo computer.
 - **Lingua**: English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. La lingua stabilisce anche le parole usate nei nomi delle cartelle (*Season*, *Saison*, *Stagione*...).
 
 ## Comportamento

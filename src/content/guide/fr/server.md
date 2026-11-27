@@ -64,7 +64,7 @@ Ouvrez **Réglages** en bas de la barre latérale. Ils ont cinq onglets, et chaq
 - **Automatisation** : le [tri automatique](#tri-automatique) et les [notifications](#notifications).
 - **Renommage** : le **comportement** et les **formats de sortie**, les mêmes que dans l'app (voir [Réglages](/fr/guide/settings)).
 - **Clés API** : contrairement à l'app, l'image n'a **aucune clé intégrée**. TMDB (films et séries) demande votre propre clé, gratuite sur [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz et Open Library fonctionnent sans. Collez une clé, cliquez sur **Enregistrer**, puis sur **Tester**. Les clés sont enregistrées chiffrées et ne sont plus jamais affichées. Chaque type a son **API préférée** en haut de son groupe.
-- **Apparence** : la **langue** et le **thème** : **Clair** (blanc, comme sur macOS), **Orange** (comme sur Windows et Linux) ou **Sombre**. Le thème est gardé dans chaque navigateur ; **Système** (par défaut) suit le mode clair ou sombre de votre appareil, en blanc sur Mac et en orange ailleurs.
+- **Apparence** : la **langue** et le **thème** : **Sombre** (par défaut), **Clair** ou **Système**, qui suit le mode clair ou sombre de votre appareil. Le thème est gardé dans chaque navigateur.
 
 Vous pouvez aussi donner les clés par des variables d'environnement, comme `API_KEY_TMDB_V4` : elles s'affichent alors comme *Définie par une variable d'environnement* et ne peuvent pas être modifiées depuis l'interface.
 

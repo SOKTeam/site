@@ -13,9 +13,9 @@ S.O.K tire ses informations de bases de données en ligne. Cette section les lis
 | Type | Services | Ce que vous devez faire |
 | --- | --- | --- |
 | **Clé intégrée** | TMDB, TVDB, Fanart.tv | Rien. Une clé est fournie. Vous pouvez saisir votre propre clé dans le champ *Clé perso (Optionnel)*. |
-| **Gratuit** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Rien. |
+| **Gratuit** | Deezer, MusicBrainz, Google Books, Open Library | Rien. |
 | **Connexion** | Spotify, IGDB | Cliquez sur **Se connecter** et suivez les étapes. |
-| **Clé personnelle** | OMDb (IMDb), Last.fm | Créez une clé gratuite sur le site du service, puis collez-la. |
+| **Clé personnelle** | OMDb (IMDb), Last.fm, RAWG | Créez une clé gratuite sur le site du service, puis collez-la. |
 
 ### Ajouter une clé personnelle
 
@@ -84,9 +84,7 @@ Une vidéo lue par un modèle de série TV compte comme un épisode sur la page 
 
 ## Apparence
 
-- **Mode sombre** : passe du thème sombre au thème orange, et inversement.
-- **Suivre l'apparence du système** (macOS uniquement) : suit le mode clair ou sombre choisi dans les réglages de macOS.
-- **Utiliser la couleur d'accentuation du système** (macOS uniquement) : utilise la couleur d'accentuation choisie dans *Réglages Système → Apparence*.
+- **Thème** : **Sombre**, **Clair** ou **Système** (par défaut), qui suit le mode clair ou sombre de votre ordinateur.
 - **Langue** : English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. La langue fixe aussi les mots utilisés dans les noms de dossiers (*Season*, *Saison*, *Staffel*...).
 
 ## Comportement

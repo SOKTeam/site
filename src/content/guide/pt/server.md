@@ -64,7 +64,7 @@ Abra **Definições** no fundo da barra lateral. Têm cinco separadores, e cada 
 - **Automatização**: a [organização automática](#organização-automática) e as [notificações](#notificações).
 - **Renomeação**: o **comportamento** e os **formatos de saída**, os mesmos da app (veja [Definições](/pt/guide/settings)).
 - **Chaves API**: ao contrário da app, a imagem **não tem chave integrada**. O TMDB (filmes e séries) precisa da sua própria chave, gratuita em [themoviedb.org](https://www.themoviedb.org/settings/api). O Deezer, o MusicBrainz e o Open Library funcionam sem ela. Cole uma chave, clique em **Guardar** e depois em **Testar**. As chaves são guardadas cifradas e nunca mais são mostradas. Cada tipo tem a sua **API preferida** no topo do seu grupo.
-- **Aparência**: o **idioma** e o **tema**: **Claro** (branco, como no macOS), **Laranja** (como no Windows e no Linux) ou **Escuro**. O tema é guardado em cada navegador; **Sistema** (predefinição) segue o modo claro ou escuro do seu dispositivo, branco no Mac e laranja nos restantes.
+- **Aparência**: o **idioma** e o **tema**: **Escuro** (predefinição), **Claro** ou **Sistema**, que segue o modo claro ou escuro do seu dispositivo. O tema é guardado em cada navegador.
 
 Também pode fornecer as chaves através de variáveis de ambiente, como `API_KEY_TMDB_V4`: aparecem então como *Definida por uma variável de ambiente* e não podem ser alteradas na interface.
 

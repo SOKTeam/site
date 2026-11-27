@@ -13,9 +13,9 @@ S.O.K bezieht seine Informationen aus Online-Datenbanken. Dieser Bereich listet 
 | Art | Dienste | Was Sie tun müssen |
 | --- | --- | --- |
 | **Eingebauter Schlüssel** | TMDB, TVDB, Fanart.tv | Nichts. Ein Schlüssel ist dabei. Sie können Ihren eigenen Schlüssel im Feld *Benutzerdefinierter Schlüssel (Optional)* eingeben. |
-| **Kostenlos** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Nichts. |
+| **Kostenlos** | Deezer, MusicBrainz, Google Books, Open Library | Nichts. |
 | **Verbindung** | Spotify, IGDB | Klicken Sie auf **Verbinden** und folgen Sie den Schritten. |
-| **Persönlicher Schlüssel** | OMDb (IMDb), Last.fm | Erstellen Sie einen kostenlosen Schlüssel auf der Website des Dienstes und fügen Sie ihn ein. |
+| **Persönlicher Schlüssel** | OMDb (IMDb), Last.fm, RAWG | Erstellen Sie einen kostenlosen Schlüssel auf der Website des Dienstes und fügen Sie ihn ein. |
 
 ### Einen persönlichen Schlüssel hinzufügen
 
@@ -84,9 +84,7 @@ Ein Video, das ein TV-Serien-Muster liest, zählt auf der Startseite als Folge, 
 
 ## Erscheinungsbild
 
-- **Dunkelmodus**: wechselt zwischen dem dunklen und dem orangen Design.
-- **Systemdarstellung verwenden** (nur macOS): folgt dem hellen oder dunklen Modus aus den macOS-Einstellungen.
-- **Akzentfarbe des Systems verwenden** (nur macOS): nutzt die Akzentfarbe aus *Systemeinstellungen → Erscheinungsbild*.
+- **Design**: **Dunkel**, **Hell** oder **System** (Standard), das dem hellen oder dunklen Modus Ihres Computers folgt.
 - **Sprache**: English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. Die Sprache bestimmt auch die Wörter in Ordnernamen (*Season*, *Saison*, *Staffel*...).
 
 ## Verhalten

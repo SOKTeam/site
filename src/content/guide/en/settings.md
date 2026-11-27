@@ -13,9 +13,9 @@ S.O.K gets its information from online databases. This section lists them by cat
 | Type | Services | What you need to do |
 | --- | --- | --- |
 | **Built-in key** | TMDB, TVDB, Fanart.tv | Nothing. A key is included. You can enter your own key in the *Custom key (Optional)* field. |
-| **Free** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Nothing. |
+| **Free** | Deezer, MusicBrainz, Google Books, Open Library | Nothing. |
 | **Connection** | Spotify, IGDB | Click **Connect** and follow the steps. |
-| **Personal key** | OMDb (IMDb), Last.fm | Create a free key on the service's website, then paste it. |
+| **Personal key** | OMDb (IMDb), Last.fm, RAWG | Create a free key on the service's website, then paste it. |
 
 ### Adding a personal key
 
@@ -84,9 +84,7 @@ A video read by a TV series pattern counts as an episode on the home page, and o
 
 ## Appearance
 
-- **Dark mode**: switches between the dark theme and the orange theme.
-- **Match system appearance** (macOS only): follows the light or dark mode chosen in the macOS settings.
-- **Use system accent color** (macOS only): uses the accent color chosen in *System Settings → Appearance*.
+- **Theme**: **Dark**, **Light** or **System** (the default), which follows the light or dark mode of your computer.
 - **Language**: English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. The language also sets the words used in folder names (*Season*, *Saison*, *Staffel*...).
 
 ## Behavior

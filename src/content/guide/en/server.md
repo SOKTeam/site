@@ -64,7 +64,7 @@ Open **Settings** at the bottom of the sidebar. They have five tabs, and every c
 - **Automation**: the [automatic sorting](#automatic-sorting) and the [notifications](#notifications).
 - **Renaming**: the **behavior** and the **output formats**, the same as in the app (see [Settings](/guide/settings)).
 - **API Keys**: unlike the app, the image has **no built-in key**. TMDB (movies and TV shows) needs your own key, free on [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz and Open Library work without one. Paste a key, click **Save**, then **Test**. Keys are stored encrypted, and never shown again. Each type has its **preferred API** at the top of its group.
-- **Appearance**: the **language** and the **theme**: **Light** (white, as on macOS), **Orange** (as on Windows and Linux) or **Dark**. The theme is kept in each browser; **System** (the default) follows the light or dark mode of your device, white on a Mac and orange elsewhere.
+- **Appearance**: the **language** and the **theme**: **Dark** (the default), **Light** or **System**, which follows the light or dark mode of your device. The theme is kept in each browser.
 
 You can also give keys with environment variables, such as `API_KEY_TMDB_V4`: they then show as *Set by an environment variable* and cannot be changed from the interface.
 

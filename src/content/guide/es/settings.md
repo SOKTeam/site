@@ -13,9 +13,9 @@ S.O.K obtiene su información de bases de datos en línea. Esta sección las lis
 | Tipo | Servicios | Qué tiene que hacer |
 | --- | --- | --- |
 | **Clave integrada** | TMDB, TVDB, Fanart.tv | Nada. Se incluye una clave. Puede introducir su propia clave en el campo *Clave personalizada (Opcional)*. |
-| **Gratuito** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Nada. |
+| **Gratuito** | Deezer, MusicBrainz, Google Books, Open Library | Nada. |
 | **Conexión** | Spotify, IGDB | Haga clic en **Conectar** y siga los pasos. |
-| **Clave personal** | OMDb (IMDb), Last.fm | Cree una clave gratuita en el sitio del servicio y péguela. |
+| **Clave personal** | OMDb (IMDb), Last.fm, RAWG | Cree una clave gratuita en el sitio del servicio y péguela. |
 
 ### Añadir una clave personal
 
@@ -84,9 +84,7 @@ Un vídeo leído por un patrón de serie de TV cuenta como episodio en la págin
 
 ## Apariencia
 
-- **Modo oscuro**: cambia entre el tema oscuro y el tema naranja.
-- **Usar la apariencia del sistema** (solo macOS): sigue el modo claro u oscuro elegido en los ajustes de macOS.
-- **Usar el color de acento del sistema** (solo macOS): usa el color de acento elegido en *Ajustes del Sistema → Apariencia*.
+- **Tema**: **Oscuro**, **Claro** o **Sistema** (por defecto), que sigue el modo claro u oscuro de su ordenador.
 - **Idioma**: English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. El idioma también fija las palabras usadas en los nombres de carpeta (*Season*, *Saison*, *Temporada*...).
 
 ## Comportamiento

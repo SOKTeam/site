@@ -64,7 +64,7 @@ Abra **Ajustes** en la parte inferior de la barra lateral. Tienen cinco pestaña
 - **Automatización**: la [clasificación automática](#clasificación-automática) y las [notificaciones](#notificaciones).
 - **Renombrado**: el **comportamiento** y los **formatos de salida**, los mismos que en la app (vea [Ajustes](/es/guide/settings)).
 - **Claves API**: a diferencia de la app, la imagen **no tiene clave integrada**. TMDB (películas y series) necesita su propia clave, gratuita en [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz y Open Library funcionan sin ella. Pegue una clave, haga clic en **Guardar** y luego en **Probar**. Las claves se guardan cifradas y no se vuelven a mostrar. Cada tipo tiene su **API preferida** en la parte superior de su grupo.
-- **Apariencia**: el **idioma** y el **tema**: **Claro** (blanco, como en macOS), **Naranja** (como en Windows y Linux) u **Oscuro**. El tema se guarda en cada navegador; **Sistema** (por defecto) sigue el modo claro u oscuro de su dispositivo, en blanco en Mac y en naranja en los demás.
+- **Apariencia**: el **idioma** y el **tema**: **Oscuro** (por defecto), **Claro** o **Sistema**, que sigue el modo claro u oscuro de su dispositivo. El tema se guarda en cada navegador.
 
 También puede dar las claves con variables de entorno, como `API_KEY_TMDB_V4`: aparecen entonces como *Definida por una variable de entorno* y no se pueden cambiar desde la interfaz.
 

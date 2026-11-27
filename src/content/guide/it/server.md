@@ -64,7 +64,7 @@ Apra **Impostazioni** in fondo alla barra laterale. Hanno cinque schede, e ogni 
 - **Automazione**: l'[ordinamento automatico](#ordinamento-automatico) e le [notifiche](#notifiche).
 - **Rinomina**: il **comportamento** e i **formati di uscita**, come nell'app (veda [Impostazioni](/it/guide/settings)).
 - **Chiavi API**: a differenza dell'app, l'immagine **non ha una chiave integrata**. TMDB (film e serie TV) richiede la Sua chiave, gratuita su [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz e Open Library funzionano senza. Incolli una chiave, clicchi su **Salva**, poi su **Testa**. Le chiavi sono salvate cifrate e non vengono più mostrate. Ogni tipo ha la sua **API preferita** in cima al suo gruppo.
-- **Aspetto**: la **lingua** e il **tema**: **Chiaro** (bianco, come su macOS), **Arancione** (come su Windows e Linux) o **Scuro**. Il tema viene salvato in ogni browser; **Sistema** (predefinito) segue la modalità chiara o scura del Suo dispositivo, bianco su Mac e arancione altrove.
+- **Aspetto**: la **lingua** e il **tema**: **Scuro** (predefinito), **Chiaro** o **Sistema**, che segue la modalità chiara o scura del Suo dispositivo. Il tema viene salvato in ogni browser.
 
 Può anche fornire le chiavi con variabili d'ambiente, come `API_KEY_TMDB_V4`: compaiono allora come *Impostata da una variabile d'ambiente* e non si possono cambiare dall'interfaccia.
 

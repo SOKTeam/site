@@ -76,4 +76,4 @@ Gry/
         └── Final Fantasy VII (USA) (Disc 1).bin
 ```
 
-**Bazy danych:** RAWG (darmowa) i IGDB (z połączeniem).
+**Bazy danych:** RAWG (z darmowym kluczem) i IGDB (z połączeniem).

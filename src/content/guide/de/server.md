@@ -64,7 +64,7 @@ Sie bleiben in diesem Browser 30 Tage angemeldet. Nach 5 falschen Passwörtern w
 - **Automatisierung**: die [automatische Sortierung](#automatische-sortierung) und die [Benachrichtigungen](#benachrichtigungen).
 - **Umbenennung**: das **Verhalten** und die **Ausgabeformate**, wie in der App (siehe [Einstellungen](/de/guide/settings)).
 - **API-Schlüssel**: Anders als die App hat das Image **keinen eingebauten Schlüssel**. TMDB (Filme und Serien) braucht Ihren eigenen Schlüssel, kostenlos auf [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz und Open Library funktionieren ohne. Fügen Sie einen Schlüssel ein, klicken Sie auf **Speichern** und dann auf **Testen**. Schlüssel werden verschlüsselt gespeichert und nie wieder angezeigt. Jeder Typ hat oben in seiner Gruppe seine **bevorzugte API**.
-- **Erscheinungsbild**: die **Sprache** und das **Design**: **Hell** (weiß, wie unter macOS), **Orange** (wie unter Windows und Linux) oder **Dunkel**. Das Design wird pro Browser gespeichert; **System** (Standard) folgt dem hellen oder dunklen Modus Ihres Geräts, weiß auf dem Mac und orange sonst.
+- **Erscheinungsbild**: die **Sprache** und das **Design**: **Dunkel** (Standard), **Hell** oder **System**, das dem hellen oder dunklen Modus Ihres Geräts folgt. Das Design wird pro Browser gespeichert.
 
 Schlüssel können Sie auch über Umgebungsvariablen setzen, etwa `API_KEY_TMDB_V4`: Sie erscheinen dann als *Durch eine Umgebungsvariable gesetzt* und lassen sich in der Oberfläche nicht ändern.
 

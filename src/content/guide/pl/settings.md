@@ -13,9 +13,9 @@ S.O.K pobiera informacje z internetowych baz danych. Ta sekcja wymienia je wedł
 | Rodzaj | Usługi | Co należy zrobić |
 | --- | --- | --- |
 | **Wbudowany klucz** | TMDB, TVDB, Fanart.tv | Nic. Klucz jest dołączony. Własny klucz można wpisać w polu *Własny klucz (Opcjonalne)*. |
-| **Darmowe** | Deezer, MusicBrainz, Google Books, Open Library, RAWG | Nic. |
+| **Darmowe** | Deezer, MusicBrainz, Google Books, Open Library | Nic. |
 | **Połączenie** | Spotify, IGDB | Kliknąć **Połącz** i wykonać kolejne kroki. |
-| **Klucz osobisty** | OMDb (IMDb), Last.fm | Utworzyć darmowy klucz na stronie usługi i go wkleić. |
+| **Klucz osobisty** | OMDb (IMDb), Last.fm, RAWG | Utworzyć darmowy klucz na stronie usługi i go wkleić. |
 
 ### Dodawanie klucza osobistego
 
@@ -84,9 +84,7 @@ Wideo odczytane wzorcem serialu TV liczy się na stronie głównej jako odcinek,
 
 ## Wygląd
 
-- **Tryb ciemny**: przełącza między motywem ciemnym a pomarańczowym.
-- **Zgodnie z wyglądem systemu** (tylko macOS): podąża za trybem jasnym lub ciemnym wybranym w ustawieniach macOS.
-- **Użyj koloru akcentu systemu** (tylko macOS): używa koloru akcentu wybranego w *Ustawienia systemowe → Wygląd*.
+- **Motyw**: **Ciemny**, **Jasny** lub **Systemowy** (domyślnie), który podąża za trybem jasnym lub ciemnym komputera.
 - **Język**: English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. Język określa też słowa w nazwach folderów (*Season*, *Saison*, *Sezon*...).
 
 ## Zachowanie
