@@ -557,6 +557,52 @@ const es: Dict = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Cada cosa",
+      "en su sitio."
+    ],
+    "chapters": [
+      "Series",
+      "Películas",
+      "Formatos",
+      "Bases",
+      "Y además"
+    ],
+    "basesLabel": "Las bases",
+    "restLabel": "El resto",
+    "h2": [
+      [
+        "Las series, ordenadas",
+        "por serie y temporada."
+      ],
+      [
+        "Las películas, renombradas",
+        "en un solo lote."
+      ],
+      [
+        "Sus nombres,",
+        "sus reglas."
+      ],
+      [
+        "Metadatos de",
+        "bases de referencia."
+      ]
+    ],
+    "reads": "También lee",
+    "batch": {
+      "count": "12 películas",
+      "status": "11 listas · 1 por elegir",
+      "ask": "Varias películas llevan este título: por elegir.",
+      "more": "+ 9 más",
+      "button": "Renombrar las 11 listas"
+    },
+    "fmt": {
+      "cap": "Formato de películas",
+      "where": "Ajustes",
+      "try": "Pruébelo: el nombre cambia mientras escribe."
+    }
+  },
 };
 
 export default es;

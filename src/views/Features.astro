@@ -1,112 +1,156 @@
 ---
+// The features page: three close-ups with a before / after (TV shows, a
+// batch of movies, the name formats, live), the databases and the rest.
 import Layout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
+import PageHead from '../components/ui/PageHead.astro';
 import { langOf, localize } from '../i18n/config';
 import { rich, t } from '../i18n';
+import Chapter from '../components/page/Chapter.astro';
+import SectionTitle from '../components/page/SectionTitle.astro';
+import CloseUp from '../components/page/CloseUp.astro';
+import AppCard from '../components/page/AppCard.astro';
+import CardCap from '../components/page/CardCap.astro';
+import Ending from '../components/page/Ending.astro';
+import '../styles/kit.css';
 
 const lang = langOf(Astro.url.pathname);
-const text = t(lang).features;
+const all = t(lang);
+const text = all.features;
+const page = all.featuresPage;
+const here = (path: string) => localize(path, lang);
+const two = (pair: string[]) => `${pair[0]} <span>${pair[1]}</span>`;
 
-// Before/after examples reflect the default naming formats of S.O.K 1.2.
-// The file names stay English: they are those of the files.
-const examples = [
-  { before: 'breaking.bad.s01e02.720p.mkv', href: '/guide/tv-shows' },
-  { before: 'inception.2010.1080p.bluray.x264.mkv', href: '/guide/movies' },
-  { before: 'dune.2021.2160p.web-dl.mkv', href: `/guide/settings#${text.formatsAnchor}` },
-];
-const highlights = text.highlights.map((item, i) => ({
-  title: item.title,
-  text: item.text,
-  before: examples[i].before,
-  after: item.after,
-  link: { href: localize(examples[i].href, lang), label: item.link },
-}));
-
+// The examples are those of the default formats; the file names of before
+// stay English: they are those of the files.
+const [tv, movie, dune] = text.highlights;
+const tvParts = tv.after.split('/');
+const titleOf = (name: string) => name.replace(/ \(.*$/, '');
+const links = [here('/guide/tv-shows'), here('/guide/movies'), here(`/guide/settings#${text.formatsAnchor}`)];
+const chapters = ['#series', '#films', '#formats', '#bases', '#aussi'].map((href, i) => ({ href, label: page.chapters[i] }));
 const providers = [
-  { category: text.providers.video, names: 'TMDB, TheTVDB, OMDb (IMDb), Fanart.tv' },
-  { category: text.providers.music, names: 'Deezer, MusicBrainz, Spotify, Last.fm' },
-  { category: text.providers.books, names: 'Google Books, Open Library' },
-  { category: text.providers.games, names: 'RAWG, IGDB' },
+  [text.providers.video, 'TMDB, TheTVDB, OMDb (IMDb), Fanart.tv'],
+  [text.providers.music, 'Deezer, MusicBrainz, Spotify, Last.fm'],
+  [text.providers.books, 'Google Books, Open Library'],
+  [text.providers.games, 'RAWG, IGDB'],
 ];
-
-const extras = text.extras;
+// Shared classes of the before / after specimens.
+const tag = 'flex-none w-[52px] font-semibold text-[10.5px] leading-none tracking-[0.12em] uppercase text-faint';
+const struck = 'min-w-0 text-faint line-through decoration-faint/60';
+const chip = 'font-mono text-xs text-ink bg-raised rounded-md px-2 py-1 shadow-[inset_0_1px_0_var(--hi),0_0_0_1px_var(--line)]';
+const link = '[&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px]';
+const gauge = (g: number) => [0, 1, 2, 3, 4].map((k) => (k < g ? '<i></i>' : '<i class="off"></i>')).join('');
 ---
 
-<Layout
-  title={text.title}
-  description={text.description}
->
-  <div class="pt-28 md:pt-32 pb-20">
-    <div class="container mx-auto px-4 max-w-5xl">
-      <header class="text-center mb-16 md:mb-20">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-[var(--color-text)] tracking-tight">{text.heading}</h1>
-        <p class="text-lg md:text-xl text-[var(--color-secondary)] max-w-2xl mx-auto">
-          {text.intro}
-        </p>
-      </header>
+<Layout title={text.title} description={text.description} chapters={chapters}>
+  <PageHead label={text.heading} title={two(page.h1)} lead={text.intro} />
 
-      <!-- Highlights with a before/after example -->
-      <div class="grid gap-12 md:gap-16">
-        {highlights.map((item, i) => (
-          <section class:list={["flex flex-col gap-6 md:gap-10 md:items-center", i % 2 ? "md:flex-row-reverse" : "md:flex-row"]}>
-            <div class="flex-1">
-              <h2 class="text-2xl md:text-3xl font-bold mb-3 text-[var(--color-text)] tracking-tight">{item.title}</h2>
-              <p class="text-[var(--color-secondary)] md:text-lg mb-4">{item.text}</p>
-              <a href={item.link.href} class="font-semibold text-[var(--color-text)] underline underline-offset-4 hover:opacity-80">
-                {item.link.label} →
-              </a>
+  <main>
+    <Chapter id="series">
+      <CloseUp label={page.chapters[0]} title={two(page.h2[0])} text={tv.text} more={{ href: links[0], label: tv.link }}>
+        <AppCard color="rgb(132, 142, 52)">
+          <div class="flex items-baseline gap-3.5 font-mono text-[13px] wrap-anywhere"><span class={tag}>{text.before}</span><s class={struck}>breaking.bad.s01e02.720p.mkv</s></div>
+          <div class="flex items-center gap-5 mt-[18px] pt-[18px] border-t border-line">
+            <img class="flex-none w-12 h-18 tab:w-16 tab:h-24 object-cover rounded-[5px] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_18px_30px_-16px_var(--drop)]" src="/covers/breakingbad.webp" alt="" />
+            <div class="ltree min-w-0">
+              {tvParts.map((part, d) => (
+                <div class:list={['r in', d < tvParts.length - 1 ? 'dir' : 'hi']} style={`--d:${d}`}>{part}{d < tvParts.length - 1 ? '/' : ''}</div>
+              ))}
             </div>
-            <div class="flex-1 min-w-0 glass-panel bg-[var(--color-card-bg)] rounded-[var(--radius-sm)] p-5 md:p-6 font-mono text-sm">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-[var(--color-tertiary)] mb-2">{text.before}</p>
-              <p class="break-words text-[var(--color-secondary)] line-through decoration-[var(--color-tertiary)]">{item.before}</p>
-              <p class="my-3 font-sans text-[var(--color-tertiary)]" aria-hidden="true">↓</p>
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-[var(--color-tertiary)] mb-2">{text.after}</p>
-              <p class="break-words font-semibold text-[var(--color-text)]">{item.after}</p>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2 mt-[18px] pt-4 border-t border-line">
+            <span class="mr-1 font-semibold text-[10.5px] leading-none tracking-[0.12em] uppercase text-faint">{page.reads}</span><code class={chip}>S01E02</code><code class={chip}>1x02</code><code class={chip}>Season 1 Episode 2</code>
+          </div>
+        </AppCard>
+      </CloseUp>
+    </Chapter>
+
+    <Chapter id="films">
+      <CloseUp label={page.chapters[1]} title={two(page.h2[1])} text={movie.text} more={{ href: links[1], label: movie.link }} flip>
+        <AppCard color="rgb(60, 124, 156)">
+          <CardCap title={page.batch.count} detail={page.batch.status} />
+          <div class="file">
+            <img src="/covers/inception.webp" alt="" />
+            <div class="t">{titleOf(movie.after)}<small class="new">{movie.after}</small><small>{all.landing.was} inception.2010.1080p.bluray.x264.mkv</small></div>
+            <span class="gauge" aria-hidden="true" set:html={gauge(5)} />
+          </div>
+          <div class="file">
+            <img src="/covers/bladerunner.webp" alt="" />
+            <div class="t">Blade Runner 2049<small class="new">Blade Runner 2049 (2017).mkv</small><small>{all.landing.was} Blade.Runner.2049.2017.1080p.BluRay.DTS.x264.mkv</small></div>
+            <span class="gauge" aria-hidden="true" set:html={gauge(5)} />
+          </div>
+          <div class="file ask">
+            <img src="/covers/alien.webp" alt="" />
+            <div class="t">Alien.mkv<small>{page.batch.ask}</small></div>
+            <span class="gauge mid" aria-hidden="true" set:html={gauge(2)} />
+          </div>
+          <div class="flex justify-between items-center gap-4 mt-[18px] pt-[18px] border-t border-line font-mono text-[12.5px] text-faint"><span>{page.batch.more}</span><button class="key primary" type="button">{page.batch.button}</button></div>
+        </AppCard>
+      </CloseUp>
+    </Chapter>
+
+    <Chapter id="formats">
+      <CloseUp label={page.chapters[2]} title={two(page.h2[2])} text={dune.text} more={{ href: links[2], label: dune.link }}>
+        <AppCard color="rgb(176, 120, 60)" inner="fmt">
+          <div data-title={titleOf(dune.after)} id="fmt">
+            <CardCap as="label" for="fmt-in" title={page.fmt.cap} detail={page.fmt.where} />
+            <input id="fmt-in" class="block w-full h-[46px] px-3.5 rounded-[9px] bg-bg text-ink font-mono text-[14.5px] shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none focus:shadow-[inset_0_0_0_1px_var(--accent),0_0_0_3px_color-mix(in_srgb,var(--accent)_22%,transparent)]" type="text" value="{title} ({year}) [{quality}]" spellcheck="false" autocomplete="off" />
+            <div class="flex flex-wrap gap-2 mt-3" id="fmt-vars">{['{title}', '{year}', '{quality}'].map((v) => <button type="button" class={`${chip} cursor-pointer hover:text-accent-text`}>{v}</button>)}</div>
+            <p class="mt-2.5 text-[13px] text-faint">{page.fmt.try}</p>
+            <div class="grid gap-2.5 mt-5 pt-[18px] border-t border-line font-mono text-[13px] wrap-anywhere">
+              <div class="flex items-baseline gap-3.5"><span class={tag}>{text.before}</span><s class={struck}>dune.2021.2160p.web-dl.mkv</s></div>
+              <div class="flex items-baseline gap-3.5"><span class={tag}>{text.after}</span><b class="min-w-0 font-medium text-ink" id="fmt-out">{dune.after}</b></div>
             </div>
-          </section>
+          </div>
+        </AppCard>
+      </CloseUp>
+    </Chapter>
+
+    <Chapter id="bases">
+      <SectionTitle label={page.basesLabel} title={two(page.h2[3])} text={text.providersText} />
+      <dl class="grid gap-3.5 max-w-[760px] mx-auto mt-16">
+        {providers.map(([what, names]) => (
+          <div class="flex items-baseline gap-2.5 text-[15px] text-muted after:order-1 after:flex-1 after:min-w-4 after:border-b after:border-dotted after:border-line-strong after:-translate-y-1">
+            <dt class="flex-none">{what}</dt><dd class="order-2 min-w-0 font-mono text-sm text-ink text-right wrap-anywhere">{names}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class={`max-w-[760px] mx-auto mt-7 text-[14.5px] text-faint ${link}`} set:html={rich(text.providersNote, lang)} />
+    </Chapter>
+
+    <Chapter id="aussi">
+      <SectionTitle label={page.restLabel} title={`${text.extrasTitle}.`} />
+      <div class="grid tab:grid-cols-2 gap-x-16 max-w-[1000px] mx-auto mt-16 border-t border-line">
+        {text.extras.map((e) => (
+          <div class="py-6 border-b border-line"><h3 class="font-semibold text-[17px] leading-[1.3] tracking-[-0.01em]">{e.title}</h3><p class="mt-2 text-[15px] text-muted">{e.text}</p></div>
         ))}
       </div>
+    </Chapter>
 
-      <!-- Metadata providers -->
-      <section class="mt-20 md:mt-28">
-        <h2 class="text-2xl md:text-3xl font-bold mb-3 text-[var(--color-text)] tracking-tight">{text.providersTitle}</h2>
-        <p class="text-[var(--color-secondary)] md:text-lg mb-8 max-w-3xl">
-          {text.providersText}
-        </p>
-        <dl class="grid gap-4 sm:grid-cols-2">
-          {providers.map((p) => (
-            <div class="glass-panel bg-[var(--color-card-bg)] rounded-[var(--radius-sm)] p-5">
-              <dt class="font-semibold text-[var(--color-text)] mb-1">{p.category}</dt>
-              <dd class="text-[var(--color-secondary)]">{p.names}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="mt-6 text-sm text-[var(--color-tertiary)]">
-          <Fragment set:html={rich(text.providersNote, lang, "underline underline-offset-4")} />
-        </p>
-      </section>
+    <Ending title={text.ctaTitle}>
+      <a class="key primary" href={here('/download')}>{text.ctaDownload}</a>
+      <a class="key" href={here('/guide/getting-started')}>{text.ctaGuide}</a>
+    </Ending>
+  </main>
 
-      <!-- Other benefits -->
-      <section class="mt-20 md:mt-28">
-        <h2 class="text-2xl md:text-3xl font-bold mb-8 text-[var(--color-text)] tracking-tight">{text.extrasTitle}</h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {extras.map((e) => (
-            <div class="glass-panel bg-[var(--color-card-bg)] rounded-[var(--radius-sm)] p-5">
-              <h3 class="font-semibold text-[var(--color-text)] mb-1">{e.title}</h3>
-              <p class="text-sm text-[var(--color-secondary)]">{e.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Call to action -->
-      <section class="mt-20 md:mt-28 text-center">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-[var(--color-text)] tracking-tight">{text.ctaTitle}</h2>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-          <Button href={localize("/download", lang)} variant="primary" size="lg">{text.ctaDownload}</Button>
-          <Button href={localize("/guide/getting-started", lang)} variant="secondary" size="lg">{text.ctaGuide}</Button>
-        </div>
-      </section>
-    </div>
-  </div>
+  <script is:inline>
+    {
+      // The format field: the name follows what you type.
+      const box = document.getElementById('fmt');
+      const input = document.getElementById('fmt-in');
+      const out = document.getElementById('fmt-out');
+      const VALUES = { title: box.dataset.title, year: '2021', quality: '4K' };
+      const render = () => {
+        const name = input.value.replace(/\{(\w+)\}/g, (m, k) => (k in VALUES ? VALUES[k] : m)).replace(/\s+/g, ' ').trim();
+        out.textContent = (name || VALUES.title) + '.mkv';
+      };
+      input.addEventListener('input', render);
+      document.querySelectorAll('#fmt-vars button').forEach((b) => b.addEventListener('click', () => {
+        const at = input.selectionStart ?? input.value.length;
+        input.value = input.value.slice(0, at) + b.textContent + input.value.slice(input.selectionEnd ?? at);
+        input.focus();
+        input.setSelectionRange(at + b.textContent.length, at + b.textContent.length);
+        render();
+      }));
+    }
+  </script>
 </Layout>

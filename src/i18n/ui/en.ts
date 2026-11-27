@@ -558,6 +558,52 @@ const en = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Everything",
+      "in its right place."
+    ],
+    "chapters": [
+      "TV shows",
+      "Movies",
+      "Formats",
+      "Databases",
+      "And also"
+    ],
+    "basesLabel": "The databases",
+    "restLabel": "The rest",
+    "h2": [
+      [
+        "TV shows, sorted",
+        "by series and season."
+      ],
+      [
+        "Movies, renamed",
+        "in one batch."
+      ],
+      [
+        "Your naming,",
+        "your rules."
+      ],
+      [
+        "Metadata from",
+        "trusted databases."
+      ]
+    ],
+    "reads": "It also reads",
+    "batch": {
+      "count": "12 movies",
+      "status": "11 ready · 1 to pick",
+      "ask": "Several movies share this title: to pick.",
+      "more": "+ 9 more",
+      "button": "Rename the 11 ready"
+    },
+    "fmt": {
+      "cap": "Movie format",
+      "where": "Settings",
+      "try": "Try it: the name changes as you type."
+    }
+  },
 };
 
 export default en;

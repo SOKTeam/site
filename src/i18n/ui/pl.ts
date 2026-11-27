@@ -557,6 +557,52 @@ const pl: Dict = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Wszystko",
+      "na swoim miejscu."
+    ],
+    "chapters": [
+      "Seriale",
+      "Filmy",
+      "Formaty",
+      "Bazy",
+      "Ponadto"
+    ],
+    "basesLabel": "Bazy danych",
+    "restLabel": "Reszta",
+    "h2": [
+      [
+        "Seriale ułożone",
+        "według serialu i sezonu."
+      ],
+      [
+        "Filmy przemianowane",
+        "w jednej partii."
+      ],
+      [
+        "Własne nazwy,",
+        "własne zasady."
+      ],
+      [
+        "Metadane",
+        "z uznanych baz."
+      ]
+    ],
+    "reads": "Odczytuje też",
+    "batch": {
+      "count": "12 filmów",
+      "status": "11 gotowych · 1 do wyboru",
+      "ask": "Kilka filmów ma ten tytuł: do wyboru.",
+      "more": "+ 9 kolejnych",
+      "button": "Zmień nazwy 11 gotowych"
+    },
+    "fmt": {
+      "cap": "Format filmów",
+      "where": "Ustawienia",
+      "try": "Do wypróbowania: nazwa zmienia się w trakcie pisania."
+    }
+  },
 };
 
 export default pl;

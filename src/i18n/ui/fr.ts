@@ -557,6 +557,52 @@ const fr: Dict = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Chaque chose",
+      "à sa place."
+    ],
+    "chapters": [
+      "Séries",
+      "Films",
+      "Formats",
+      "Bases",
+      "Et aussi"
+    ],
+    "basesLabel": "Les bases",
+    "restLabel": "Le reste",
+    "h2": [
+      [
+        "Les séries, rangées",
+        "par série et par saison."
+      ],
+      [
+        "Les films, renommés",
+        "en un seul lot."
+      ],
+      [
+        "Vos noms,",
+        "vos règles."
+      ],
+      [
+        "Des métadonnées issues",
+        "de bases de référence."
+      ]
+    ],
+    "reads": "Il lit aussi",
+    "batch": {
+      "count": "12 films",
+      "status": "11 prêts · 1 à choisir",
+      "ask": "Plusieurs films portent ce titre : à choisir.",
+      "more": "+ 9 autres",
+      "button": "Renommer les 11 prêts"
+    },
+    "fmt": {
+      "cap": "Format des films",
+      "where": "Réglages",
+      "try": "Essayez : le nom change pendant que vous tapez."
+    }
+  },
 };
 
 export default fr;

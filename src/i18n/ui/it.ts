@@ -557,6 +557,52 @@ const it: Dict = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Ogni cosa",
+      "al suo posto."
+    ],
+    "chapters": [
+      "Serie TV",
+      "Film",
+      "Formati",
+      "Basi di dati",
+      "E inoltre"
+    ],
+    "basesLabel": "Le basi di dati",
+    "restLabel": "Il resto",
+    "h2": [
+      [
+        "Le serie TV, riordinate",
+        "per serie e stagione."
+      ],
+      [
+        "I film, rinominati",
+        "in un solo gruppo."
+      ],
+      [
+        "I Suoi nomi,",
+        "le Sue regole."
+      ],
+      [
+        "Metadati da",
+        "basi di riferimento."
+      ]
+    ],
+    "reads": "Legge anche",
+    "batch": {
+      "count": "12 film",
+      "status": "11 pronti · 1 da scegliere",
+      "ask": "Più film hanno questo titolo: da scegliere.",
+      "more": "+ altri 9",
+      "button": "Rinomina gli 11 pronti"
+    },
+    "fmt": {
+      "cap": "Formato dei film",
+      "where": "Impostazioni",
+      "try": "Provi: il nome cambia mentre scrive."
+    }
+  },
 };
 
 export default it;

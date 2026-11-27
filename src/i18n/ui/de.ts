@@ -557,6 +557,52 @@ const de: Dict = {
       ]
     }
   },
+  featuresPage: {
+    "h1": [
+      "Alles",
+      "an seinem Platz."
+    ],
+    "chapters": [
+      "Serien",
+      "Filme",
+      "Formate",
+      "Datenbanken",
+      "Außerdem"
+    ],
+    "basesLabel": "Die Datenbanken",
+    "restLabel": "Der Rest",
+    "h2": [
+      [
+        "Serien, sortiert",
+        "nach Serie und Staffel."
+      ],
+      [
+        "Filme, umbenannt",
+        "in einem Durchgang."
+      ],
+      [
+        "Ihre Namen,",
+        "Ihre Regeln."
+      ],
+      [
+        "Metadaten aus",
+        "verlässlichen Datenbanken."
+      ]
+    ],
+    "reads": "Es liest auch",
+    "batch": {
+      "count": "12 Filme",
+      "status": "11 bereit · 1 zu wählen",
+      "ask": "Mehrere Filme tragen diesen Titel: bitte wählen.",
+      "more": "+ 9 weitere",
+      "button": "Die 11 bereiten umbenennen"
+    },
+    "fmt": {
+      "cap": "Filmformat",
+      "where": "Einstellungen",
+      "try": "Probieren Sie es: Der Name ändert sich beim Tippen."
+    }
+  },
 };
 
 export default de;
