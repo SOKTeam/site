@@ -10,82 +10,10 @@ const pt: Dict = {
     schemaDescription:
       'App gratuita e de código aberto para Windows, macOS e Linux que identifica, muda o nome e arruma filmes, séries, música, livros e jogos numa biblioteca compatível com Plex, Jellyfin e Kodi.',
   },
-  nav: {
-    home: 'Início',
-    features: 'Funcionalidades',
-    guide: 'Guia',
-    docs: 'Docs',
-    roadmap: 'Roteiro',
-    download: 'Transferir',
-  },
-  header: {
-    logoAlt: 'Logótipo do S.O.K',
-    download: 'Transferir',
-    downloadApp: 'Transferir o S.O.K',
-    openMenu: 'Abrir o menu',
-    closeMenu: 'Fechar o menu',
-    theme: 'Mudar de tema',
-    language: 'Idioma',
-  },
-  footer: {
-    guide: 'Guia',
-    docs: 'Docs para programadores',
-    releases: 'Versões',
-    license: 'Licença',
-  },
-  hero: {
-    title1: 'Arrume o seu',
-    title2: 'universo digital.',
-    tagline1: 'O gestor de multimédia universal.',
-    tagline2: 'Transforme o caos numa biblioteca impecável.',
-    download: 'Transferir o S.O.K',
-    learnMore: 'Saber mais',
-    available:
-      'Disponível para Windows, macOS e Linux, e como <a href="/guide/server">imagem Docker</a> para o seu NAS. <a href="/demo">Experimentar a demo</a>',
-  },
   home: {
     title: 'S.O.K - Organizador de multimédia gratuito para Plex, Jellyfin e Kodi',
     description:
       'Mude o nome e arrume automaticamente os seus filmes, séries, música, livros e jogos. O S.O.K é uma app gratuita e de código aberto para Windows, macOS e Linux que cria uma biblioteca limpa para Plex, Jellyfin e Kodi.',
-    featuresTitle: 'Cada coisa no seu lugar.',
-    featuresSubtitle: 'Uma automatização poderosa numa interface cuidada.',
-    cards: {
-      universal: {
-        title: 'Toda a sua multimédia',
-        text: 'Uma única app para os seus vídeos, música, livros e jogos. Acabou o malabarismo entre vários programas.',
-      },
-      metadata: {
-        title: 'Metadados inteligentes',
-        text: 'Obtém automaticamente as informações do TMDB, do Spotify e de muitos outros.',
-      },
-      privacy: {
-        title: 'Privacidade em primeiro lugar',
-        text: 'Os seus dados ficam no seu computador. Sem sincronização na nuvem.',
-      },
-      renaming: {
-        title: 'Mudança de nome poderosa',
-        text: 'Padrões como {Title} ({Year}) para organizar os seus ficheiros exatamente como pretende.',
-      },
-      design: {
-        title: 'Pensado para pessoas',
-        text: 'Uma interface moderna e sem moldura, feita com PySide6. Modo escuro incluído.',
-      },
-      openSource: { title: 'Código aberto', text: 'Feito em Python. Gratuito para sempre.' },
-    },
-    logos: 'Metadados das fontes de referência',
-  },
-  downloadSection: {
-    title: 'Pronto para arrumar?',
-    text1: 'Assuma o controlo da sua biblioteca multimédia com o S.O.K.',
-    text2: 'Já disponível para Windows, macOS, Linux e Docker.',
-    button: 'Obter o S.O.K',
-    availableFor: 'Disponível para {os}',
-    dockerTitle: 'S.O.K Server, uma imagem Docker para um NAS ou um servidor doméstico',
-    footer: 'Código aberto • Versão {version} • Gratuito para sempre',
-  },
-  showcase: {
-    label: 'Pré-visualização da página inicial do S.O.K',
-    switcher: 'Mostrar o S.O.K tal como aparece em',
   },
   features: {
     title: 'Funcionalidades - S.O.K, organizador de multimédia',
@@ -117,7 +45,6 @@ const pt: Dict = {
         link: 'Personalizar os formatos',
       },
     ],
-    providersTitle: 'Metadados de bases de dados fiáveis',
     providersText:
       'Os títulos, os anos, os nomes dos episódios e as imagens vêm das bases de referência de cada tipo de multimédia. Escolha a sua fonte preferida nas definições.',
     providers: { video: 'Filmes e séries', music: 'Música', books: 'Livros', games: 'Jogos' },
@@ -175,9 +102,6 @@ const pt: Dict = {
     downloadDmg: 'Transferir o .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Em breve',
-    version: 'Versão {version}',
-    copy: 'Copiar',
     clickToCopy: 'Clique para copiar',
     copied: 'Copiado',
     copyFailed: 'Selecione o comando para o copiar',

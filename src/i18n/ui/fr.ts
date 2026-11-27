@@ -9,82 +9,10 @@ const fr: Dict = {
     schemaDescription:
       "App gratuite et open source pour Windows, macOS et Linux qui identifie, renomme et range films, séries, musiques, livres et jeux dans une bibliothèque compatible avec Plex, Jellyfin et Kodi.",
   },
-  nav: {
-    home: 'Accueil',
-    features: 'Fonctionnalités',
-    guide: 'Guide',
-    docs: 'Docs',
-    roadmap: 'Roadmap',
-    download: 'Télécharger',
-  },
-  header: {
-    logoAlt: 'Logo de S.O.K',
-    download: 'Télécharger',
-    downloadApp: 'Télécharger S.O.K',
-    openMenu: 'Ouvrir le menu',
-    closeMenu: 'Fermer le menu',
-    theme: 'Changer de thème',
-    language: 'Langue',
-  },
-  footer: {
-    guide: 'Guide',
-    docs: 'Docs développeur',
-    releases: 'Versions',
-    license: 'Licence',
-  },
-  hero: {
-    title1: 'Organisez votre',
-    title2: 'univers numérique.',
-    tagline1: 'Le gestionnaire de médias universel.',
-    tagline2: 'Transformez le chaos en bibliothèque impeccable.',
-    download: 'Télécharger S.O.K',
-    learnMore: 'En savoir plus',
-    available:
-      'Disponible pour Windows, macOS et Linux, et en <a href="/guide/server">image Docker</a> pour votre NAS. <a href="/demo">Essayer la démo</a>',
-  },
   home: {
     title: 'S.O.K - Organiseur de médias gratuit pour Plex, Jellyfin et Kodi',
     description:
       "Renommez et rangez automatiquement vos films, séries, musiques, livres et jeux. S.O.K est une app gratuite et open source pour Windows, macOS et Linux qui crée une bibliothèque propre pour Plex, Jellyfin et Kodi.",
-    featuresTitle: 'Chaque chose à sa place.',
-    featuresSubtitle: 'Une automatisation puissante dans une belle interface.',
-    cards: {
-      universal: {
-        title: 'Tous vos médias',
-        text: 'Une seule app pour vos vidéos, musiques, livres et jeux. Fini de jongler entre plusieurs logiciels.',
-      },
-      metadata: {
-        title: 'Métadonnées intelligentes',
-        text: 'Récupère automatiquement les informations de TMDB, Spotify et bien d’autres.',
-      },
-      privacy: {
-        title: 'Vie privée avant tout',
-        text: 'Vos données restent sur votre machine. Aucune synchronisation dans le cloud.',
-      },
-      renaming: {
-        title: 'Renommage puissant',
-        text: 'Des formats comme {Title} ({Year}) pour organiser vos fichiers exactement comme vous le voulez.',
-      },
-      design: {
-        title: 'Pensé pour les humains',
-        text: 'Une interface moderne et sans bordure, construite avec PySide6. Mode sombre inclus.',
-      },
-      openSource: { title: 'Open source', text: 'Écrit en Python. Gratuit pour toujours.' },
-    },
-    logos: 'Métadonnées fournies par les références du secteur',
-  },
-  downloadSection: {
-    title: 'Prêt à tout ranger ?',
-    text1: 'Reprenez le contrôle de votre médiathèque avec S.O.K.',
-    text2: 'Disponible dès maintenant pour Windows, macOS, Linux et Docker.',
-    button: 'Obtenir S.O.K',
-    availableFor: 'Disponible pour {os}',
-    dockerTitle: 'S.O.K Server, une image Docker pour un NAS ou un serveur maison',
-    footer: 'Open source • Version {version} • Gratuit pour toujours',
-  },
-  showcase: {
-    label: "Aperçu de la page d'accueil de S.O.K",
-    switcher: 'Afficher S.O.K tel qu’il apparaît sur',
   },
   features: {
     title: 'Fonctionnalités - S.O.K, organiseur de médias',
@@ -116,7 +44,6 @@ const fr: Dict = {
         link: 'Personnaliser les formats',
       },
     ],
-    providersTitle: 'Des métadonnées issues de bases de référence',
     providersText:
       'Les titres, les années, les noms des épisodes et les illustrations viennent des bases de référence de chaque type de média. Choisissez votre source préférée dans les réglages.',
     providers: { video: 'Films et séries', music: 'Musique', books: 'Livres', games: 'Jeux' },
@@ -174,9 +101,6 @@ const fr: Dict = {
     downloadDmg: 'Télécharger le .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Bientôt disponible',
-    version: 'Version {version}',
-    copy: 'Copier',
     clickToCopy: 'Cliquez pour copier',
     copied: 'Copié',
     copyFailed: 'Sélectionnez la commande pour la copier',

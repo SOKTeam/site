@@ -9,82 +9,10 @@ const de: Dict = {
     schemaDescription:
       'Kostenlose Open-Source-App für Windows, macOS und Linux, die Filme, Serien, Musik, Bücher und Spiele erkennt, umbenennt und in eine mit Plex, Jellyfin und Kodi kompatible Bibliothek einsortiert.',
   },
-  nav: {
-    home: 'Start',
-    features: 'Funktionen',
-    guide: 'Anleitung',
-    docs: 'Docs',
-    roadmap: 'Roadmap',
-    download: 'Download',
-  },
-  header: {
-    logoAlt: 'S.O.K-Logo',
-    download: 'Download',
-    downloadApp: 'S.O.K herunterladen',
-    openMenu: 'Menü öffnen',
-    closeMenu: 'Menü schließen',
-    theme: 'Design wechseln',
-    language: 'Sprache',
-  },
-  footer: {
-    guide: 'Anleitung',
-    docs: 'Entwickler-Docs',
-    releases: 'Versionen',
-    license: 'Lizenz',
-  },
-  hero: {
-    title1: 'Ordnen Sie Ihr',
-    title2: 'digitales Universum.',
-    tagline1: 'Der universelle Medienmanager.',
-    tagline2: 'Machen Sie aus Chaos eine makellose Bibliothek.',
-    download: 'S.O.K herunterladen',
-    learnMore: 'Mehr erfahren',
-    available:
-      'Verfügbar für Windows, macOS und Linux und als <a href="/guide/server">Docker-Image</a> für Ihr NAS. <a href="/demo">Demo ausprobieren</a>',
-  },
   home: {
     title: 'S.O.K - Kostenloser Medien-Organizer für Plex, Jellyfin und Kodi',
     description:
       'Benennen Sie Ihre Filme, Serien, Musik, Bücher und Spiele automatisch um und sortieren Sie sie. S.O.K ist eine kostenlose Open-Source-App für Windows, macOS und Linux, die eine saubere Bibliothek für Plex, Jellyfin und Kodi anlegt.',
-    featuresTitle: 'Alles an seinem Platz.',
-    featuresSubtitle: 'Starke Automatisierung in einer schönen Oberfläche.',
-    cards: {
-      universal: {
-        title: 'Alle Ihre Medien',
-        text: 'Eine App für Videos, Musik, Bücher und Spiele. Schluss mit dem Jonglieren zwischen mehreren Programmen.',
-      },
-      metadata: {
-        title: 'Smarte Metadaten',
-        text: 'Holt automatisch ausführliche Infos von TMDB, Spotify und vielen mehr.',
-      },
-      privacy: {
-        title: 'Privatsphäre zuerst',
-        text: 'Ihre Daten bleiben auf Ihrem Rechner. Keine Cloud-Synchronisierung nötig.',
-      },
-      renaming: {
-        title: 'Starkes Umbenennen',
-        text: 'Eigene Muster wie {Title} ({Year}), damit Ihre Dateien genau so geordnet sind, wie Sie es wollen.',
-      },
-      design: {
-        title: 'Für Menschen gemacht',
-        text: 'Eine moderne, rahmenlose Oberfläche, gebaut mit PySide6. Dunkelmodus inklusive.',
-      },
-      openSource: { title: 'Open Source', text: 'Geschrieben in Python. Für immer kostenlos.' },
-    },
-    logos: 'Metadaten von den führenden Quellen',
-  },
-  downloadSection: {
-    title: 'Bereit zum Aufräumen?',
-    text1: 'Übernehmen Sie mit S.O.K die Kontrolle über Ihre Mediathek.',
-    text2: 'Jetzt verfügbar für Windows, macOS, Linux und Docker.',
-    button: 'S.O.K holen',
-    availableFor: 'Verfügbar für {os}',
-    dockerTitle: 'S.O.K Server, ein Docker-Image für ein NAS oder einen Heimserver',
-    footer: 'Open Source • Version {version} • Für immer kostenlos',
-  },
-  showcase: {
-    label: 'Vorschau der Startseite von S.O.K',
-    switcher: 'S.O.K so zeigen, wie es aussieht auf',
   },
   features: {
     title: 'Funktionen - S.O.K, der Medien-Organizer',
@@ -116,7 +44,6 @@ const de: Dict = {
         link: 'Formate anpassen',
       },
     ],
-    providersTitle: 'Metadaten aus verlässlichen Datenbanken',
     providersText:
       'Titel, Jahre, Folgennamen und Bilder kommen aus den Referenzdatenbanken jedes Medientyps. Wählen Sie Ihre bevorzugte Quelle in den Einstellungen.',
     providers: { video: 'Filme und Serien', music: 'Musik', books: 'Bücher', games: 'Spiele' },
@@ -174,9 +101,6 @@ const de: Dict = {
     downloadDmg: '.dmg herunterladen',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Demnächst',
-    version: 'Version {version}',
-    copy: 'Kopieren',
     clickToCopy: 'Zum Kopieren klicken',
     copied: 'Kopiert',
     copyFailed: 'Markieren Sie den Befehl, um ihn zu kopieren',

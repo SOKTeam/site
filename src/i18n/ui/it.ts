@@ -9,82 +9,10 @@ const it: Dict = {
     schemaDescription:
       'App gratuita e open source per Windows, macOS e Linux che riconosce, rinomina e ordina film, serie TV, musica, libri e giochi in una libreria compatibile con Plex, Jellyfin e Kodi.',
   },
-  nav: {
-    home: 'Home',
-    features: 'Funzioni',
-    guide: 'Guida',
-    docs: 'Docs',
-    roadmap: 'Roadmap',
-    download: 'Download',
-  },
-  header: {
-    logoAlt: 'Logo di S.O.K',
-    download: 'Download',
-    downloadApp: 'Scarica S.O.K',
-    openMenu: 'Apri il menu',
-    closeMenu: 'Chiudi il menu',
-    theme: 'Cambia tema',
-    language: 'Lingua',
-  },
-  footer: {
-    guide: 'Guida',
-    docs: 'Docs per sviluppatori',
-    releases: 'Versioni',
-    license: 'Licenza',
-  },
-  hero: {
-    title1: 'Metta ordine nel Suo',
-    title2: 'universo digitale.',
-    tagline1: 'Il gestore di media universale.',
-    tagline2: 'Trasformi il caos in una libreria impeccabile.',
-    download: 'Scarica S.O.K',
-    learnMore: 'Scopri di più',
-    available:
-      'Disponibile per Windows, macOS e Linux, e come <a href="/guide/server">immagine Docker</a> per il Suo NAS. <a href="/demo">Provi la demo</a>',
-  },
   home: {
     title: 'S.O.K - Organizzatore di media gratuito per Plex, Jellyfin e Kodi',
     description:
       'Rinomini e ordini automaticamente i Suoi film, serie TV, musica, libri e giochi. S.O.K è un’app gratuita e open source per Windows, macOS e Linux che crea una libreria pulita per Plex, Jellyfin e Kodi.',
-    featuresTitle: 'Ogni cosa al suo posto.',
-    featuresSubtitle: 'Un’automazione potente in un’interfaccia curata.',
-    cards: {
-      universal: {
-        title: 'Tutti i Suoi media',
-        text: 'Un’unica app per video, musica, libri e giochi. Basta destreggiarsi tra più programmi.',
-      },
-      metadata: {
-        title: 'Metadati intelligenti',
-        text: 'Recupera automaticamente le informazioni da TMDB, Spotify e molti altri.',
-      },
-      privacy: {
-        title: 'La privacy prima di tutto',
-        text: 'I Suoi dati restano sul Suo computer. Nessuna sincronizzazione nel cloud.',
-      },
-      renaming: {
-        title: 'Rinomina potente',
-        text: 'Schemi come {Title} ({Year}) per organizzare i Suoi file esattamente come vuole.',
-      },
-      design: {
-        title: 'Pensato per le persone',
-        text: 'Un’interfaccia moderna e senza bordi, realizzata con PySide6. Modalità scura inclusa.',
-      },
-      openSource: { title: 'Open source', text: 'Scritto in Python. Gratis per sempre.' },
-    },
-    logos: 'Metadati dalle fonti di riferimento',
-  },
-  downloadSection: {
-    title: 'Pronto a fare ordine?',
-    text1: 'Prenda il controllo della Sua libreria multimediale con S.O.K.',
-    text2: 'Disponibile ora per Windows, macOS, Linux e Docker.',
-    button: 'Ottieni S.O.K',
-    availableFor: 'Disponibile per {os}',
-    dockerTitle: 'S.O.K Server, un’immagine Docker per un NAS o un server domestico',
-    footer: 'Open source • Versione {version} • Gratis per sempre',
-  },
-  showcase: {
-    label: 'Anteprima della pagina iniziale di S.O.K',
-    switcher: 'Mostra S.O.K come appare su',
   },
   features: {
     title: 'Funzioni - S.O.K, organizzatore di media',
@@ -116,7 +44,6 @@ const it: Dict = {
         link: 'Personalizzare i formati',
       },
     ],
-    providersTitle: 'Metadati da database affidabili',
     providersText:
       'Titoli, anni, nomi degli episodi e immagini provengono dai database di riferimento di ogni tipo di media. Scelga la Sua fonte preferita nelle impostazioni.',
     providers: { video: 'Film e serie TV', music: 'Musica', books: 'Libri', games: 'Giochi' },
@@ -174,9 +101,6 @@ const it: Dict = {
     downloadDmg: 'Scarica il .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Prossimamente',
-    version: 'Versione {version}',
-    copy: 'Copia',
     clickToCopy: 'Clicchi per copiare',
     copied: 'Copiato',
     copyFailed: 'Selezioni il comando per copiarlo',

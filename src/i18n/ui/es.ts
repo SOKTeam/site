@@ -9,82 +9,10 @@ const es: Dict = {
     schemaDescription:
       'App gratuita y de código abierto para Windows, macOS y Linux que identifica, renombra y ordena películas, series, música, libros y juegos en una biblioteca compatible con Plex, Jellyfin y Kodi.',
   },
-  nav: {
-    home: 'Inicio',
-    features: 'Funciones',
-    guide: 'Guía',
-    docs: 'Docs',
-    roadmap: 'Hoja de ruta',
-    download: 'Descargar',
-  },
-  header: {
-    logoAlt: 'Logo de S.O.K',
-    download: 'Descargar',
-    downloadApp: 'Descargar S.O.K',
-    openMenu: 'Abrir el menú',
-    closeMenu: 'Cerrar el menú',
-    theme: 'Cambiar de tema',
-    language: 'Idioma',
-  },
-  footer: {
-    guide: 'Guía',
-    docs: 'Docs para desarrolladores',
-    releases: 'Versiones',
-    license: 'Licencia',
-  },
-  hero: {
-    title1: 'Ordene su',
-    title2: 'universo digital.',
-    tagline1: 'El gestor de medios universal.',
-    tagline2: 'Convierta el caos en una biblioteca impecable.',
-    download: 'Descargar S.O.K',
-    learnMore: 'Saber más',
-    available:
-      'Disponible para Windows, macOS y Linux, y como <a href="/guide/server">imagen Docker</a> para su NAS. <a href="/demo">Probar la demo</a>',
-  },
   home: {
     title: 'S.O.K - Organizador de medios gratuito para Plex, Jellyfin y Kodi',
     description:
       'Renombre y ordene automáticamente sus películas, series, música, libros y juegos. S.O.K es una app gratuita y de código abierto para Windows, macOS y Linux que crea una biblioteca limpia para Plex, Jellyfin y Kodi.',
-    featuresTitle: 'Cada cosa en su sitio.',
-    featuresSubtitle: 'Una automatización potente en una interfaz cuidada.',
-    cards: {
-      universal: {
-        title: 'Todos sus medios',
-        text: 'Una sola app para sus vídeos, música, libros y juegos. Olvídese de usar varios programas.',
-      },
-      metadata: {
-        title: 'Metadatos inteligentes',
-        text: 'Obtiene automáticamente la información de TMDB, Spotify y muchos más.',
-      },
-      privacy: {
-        title: 'La privacidad primero',
-        text: 'Sus datos se quedan en su equipo. Sin sincronización en la nube.',
-      },
-      renaming: {
-        title: 'Renombrado potente',
-        text: 'Patrones como {Title} ({Year}) para organizar sus archivos exactamente como usted quiere.',
-      },
-      design: {
-        title: 'Pensado para las personas',
-        text: 'Una interfaz moderna y sin bordes, hecha con PySide6. Modo oscuro incluido.',
-      },
-      openSource: { title: 'Código abierto', text: 'Hecho en Python. Gratis para siempre.' },
-    },
-    logos: 'Metadatos de las fuentes de referencia',
-  },
-  downloadSection: {
-    title: '¿Listo para ordenar?',
-    text1: 'Tome el control de su biblioteca multimedia con S.O.K.',
-    text2: 'Ya disponible para Windows, macOS, Linux y Docker.',
-    button: 'Obtener S.O.K',
-    availableFor: 'Disponible para {os}',
-    dockerTitle: 'S.O.K Server, una imagen Docker para un NAS o un servidor doméstico',
-    footer: 'Código abierto • Versión {version} • Gratis para siempre',
-  },
-  showcase: {
-    label: 'Vista previa de la página de inicio de S.O.K',
-    switcher: 'Mostrar S.O.K tal como se ve en',
   },
   features: {
     title: 'Funciones - S.O.K, organizador de medios',
@@ -116,7 +44,6 @@ const es: Dict = {
         link: 'Personalizar los formatos',
       },
     ],
-    providersTitle: 'Metadatos de bases de datos fiables',
     providersText:
       'Los títulos, los años, los nombres de los episodios y las imágenes vienen de las bases de referencia de cada tipo de medio. Elija su fuente preferida en los ajustes.',
     providers: { video: 'Películas y series', music: 'Música', books: 'Libros', games: 'Juegos' },
@@ -174,9 +101,6 @@ const es: Dict = {
     downloadDmg: 'Descargar el .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Próximamente',
-    version: 'Versión {version}',
-    copy: 'Copiar',
     clickToCopy: 'Haga clic para copiar',
     copied: 'Copiado',
     copyFailed: 'Seleccione el comando para copiarlo',

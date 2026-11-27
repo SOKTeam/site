@@ -11,82 +11,10 @@ const en = {
     schemaDescription:
       'Free, open-source app for Windows, macOS and Linux that identifies, renames and organizes movies, TV shows, music, books and games into a library compatible with Plex, Jellyfin and Kodi.',
   },
-  nav: {
-    home: 'Home',
-    features: 'Features',
-    guide: 'Guide',
-    docs: 'Docs',
-    roadmap: 'Roadmap',
-    download: 'Download',
-  },
-  header: {
-    logoAlt: 'S.O.K Logo',
-    download: 'Download',
-    downloadApp: 'Download S.O.K',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    theme: 'Toggle Dark Mode',
-    language: 'Language',
-  },
-  footer: {
-    guide: 'Guide',
-    docs: 'Developer docs',
-    releases: 'Releases',
-    license: 'License',
-  },
-  hero: {
-    title1: 'Organize Your',
-    title2: 'Digital Universe.',
-    tagline1: 'The universal media manager.',
-    tagline2: 'Transform chaos into a pristine library.',
-    download: 'Download S.O.K',
-    learnMore: 'Learn more',
-    available:
-      'Available for Windows, macOS and Linux, and as a <a href="/guide/server">Docker image</a> for your NAS. <a href="/demo">Try the demo</a>',
-  },
   home: {
     title: 'S.O.K - Free Media Organizer for Plex, Jellyfin & Kodi',
     description:
       'Rename and organize your movies, TV shows, music, books and games automatically. S.O.K is a free, open-source app for Windows, macOS and Linux that builds a clean library for Plex, Jellyfin and Kodi.',
-    featuresTitle: 'Everything in its right place.',
-    featuresSubtitle: 'Powerful automation wrapped in a beautiful interface.',
-    cards: {
-      universal: {
-        title: 'Universal Media',
-        text: 'One app for your Videos, Music, Books and Games. Stop juggling multiple organizers.',
-      },
-      metadata: {
-        title: 'Smart Metadata',
-        text: 'Automatically fetch rich details from TMDB, Spotify, and more.',
-      },
-      privacy: {
-        title: 'Privacy First',
-        text: 'Your data stays locally on your machine. No cloud syncing required.',
-      },
-      renaming: {
-        title: 'Powerful Renaming',
-        text: 'Custom patterns like {Title} ({Year}) to structure your filesystem exactly how you want it.',
-      },
-      design: {
-        title: 'Designed for Humans',
-        text: 'A modern, frameless interface built with PySide6. Dark mode included.',
-      },
-      openSource: { title: 'Open Source', text: 'Built with Python. Free forever.' },
-    },
-    logos: 'Metadata Powered By Industry Leaders',
-  },
-  downloadSection: {
-    title: 'Ready to Organize?',
-    text1: 'Take control of your media library with S.O.K.',
-    text2: 'Available now for Windows, macOS, Linux and Docker.',
-    button: 'Get S.O.K',
-    availableFor: 'Available for {os}',
-    dockerTitle: 'S.O.K Server, a Docker image for a NAS or a home server',
-    footer: 'Open Source • Version {version} • Free Forever',
-  },
-  showcase: {
-    label: 'Preview of the S.O.K home page',
-    switcher: 'Show S.O.K as it looks on',
   },
   features: {
     title: 'Features - S.O.K Media Organizer',
@@ -119,7 +47,6 @@ const en = {
         link: 'Customize formats',
       },
     ],
-    providersTitle: 'Metadata from trusted databases',
     providersText:
       'Titles, years, episode names and artwork come from the reference databases of each media type. Choose your preferred source in the settings.',
     providers: { video: 'Movies & TV', music: 'Music', books: 'Books', games: 'Games' },
@@ -177,9 +104,6 @@ const en = {
     downloadDmg: 'Download .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Coming Soon',
-    version: 'Version {version}',
-    copy: 'Copy',
     clickToCopy: 'Click to copy',
     copied: 'Copied',
     copyFailed: 'Select the command to copy it',

@@ -9,82 +9,10 @@ const pl: Dict = {
     schemaDescription:
       'Darmowa aplikacja open source dla Windows, macOS i Linux, która rozpoznaje filmy, seriale, muzykę, książki i gry, zmienia ich nazwy i porządkuje je w bibliotekę zgodną z Plex, Jellyfin i Kodi.',
   },
-  nav: {
-    home: 'Strona główna',
-    features: 'Funkcje',
-    guide: 'Przewodnik',
-    docs: 'Docs',
-    roadmap: 'Plan rozwoju',
-    download: 'Pobierz',
-  },
-  header: {
-    logoAlt: 'Logo S.O.K',
-    download: 'Pobierz',
-    downloadApp: 'Pobierz S.O.K',
-    openMenu: 'Otwórz menu',
-    closeMenu: 'Zamknij menu',
-    theme: 'Zmień motyw',
-    language: 'Język',
-  },
-  footer: {
-    guide: 'Przewodnik',
-    docs: 'Dokumentacja dla deweloperów',
-    releases: 'Wersje',
-    license: 'Licencja',
-  },
-  hero: {
-    title1: 'Porządek w Państwa',
-    title2: 'cyfrowym świecie.',
-    tagline1: 'Uniwersalny menedżer multimediów.',
-    tagline2: 'Z chaosu powstaje nienaganna biblioteka.',
-    download: 'Pobierz S.O.K',
-    learnMore: 'Dowiedz się więcej',
-    available:
-      'Dostępny dla Windows, macOS i Linux oraz jako <a href="/guide/server">obraz Docker</a> na serwer NAS. <a href="/demo">Wypróbuj demo</a>',
-  },
   home: {
     title: 'S.O.K - Darmowy organizer multimediów dla Plex, Jellyfin i Kodi',
     description:
       'Automatyczna zmiana nazw i porządkowanie filmów, seriali, muzyki, książek i gier. S.O.K to darmowa aplikacja open source dla Windows, macOS i Linux, która tworzy czystą bibliotekę dla Plex, Jellyfin i Kodi.',
-    featuresTitle: 'Wszystko na swoim miejscu.',
-    featuresSubtitle: 'Potężna automatyzacja w dopracowanym interfejsie.',
-    cards: {
-      universal: {
-        title: 'Wszystkie multimedia',
-        text: 'Jedna aplikacja do filmów, muzyki, książek i gier. Koniec z żonglowaniem kilkoma programami.',
-      },
-      metadata: {
-        title: 'Inteligentne metadane',
-        text: 'Automatycznie pobiera szczegółowe informacje z TMDB, Spotify i wielu innych.',
-      },
-      privacy: {
-        title: 'Prywatność przede wszystkim',
-        text: 'Dane zostają na Państwa komputerze. Bez synchronizacji w chmurze.',
-      },
-      renaming: {
-        title: 'Zaawansowana zmiana nazw',
-        text: 'Wzorce takie jak {Title} ({Year}) pozwalają uporządkować pliki dokładnie tak, jak Państwo chcą.',
-      },
-      design: {
-        title: 'Zaprojektowany dla ludzi',
-        text: 'Nowoczesny interfejs bez ramek, zbudowany w PySide6. Tryb ciemny w zestawie.',
-      },
-      openSource: { title: 'Open source', text: 'Napisany w Pythonie. Darmowy na zawsze.' },
-    },
-    logos: 'Metadane od liderów branży',
-  },
-  downloadSection: {
-    title: 'Gotowi na porządki?',
-    text1: 'S.O.K oddaje Państwu kontrolę nad biblioteką multimediów.',
-    text2: 'Już dostępny dla Windows, macOS, Linux i Docker.',
-    button: 'Pobierz S.O.K',
-    availableFor: 'Dostępny dla {os}',
-    dockerTitle: 'S.O.K Server, obraz Docker na serwer NAS lub serwer domowy',
-    footer: 'Open source • Wersja {version} • Darmowy na zawsze',
-  },
-  showcase: {
-    label: 'Podgląd strony głównej S.O.K',
-    switcher: 'Pokaż S.O.K tak, jak wygląda w systemie',
   },
   features: {
     title: 'Funkcje - S.O.K, organizer multimediów',
@@ -116,7 +44,6 @@ const pl: Dict = {
         link: 'Dostosowanie formatów',
       },
     ],
-    providersTitle: 'Metadane z zaufanych baz danych',
     providersText:
       'Tytuły, lata, nazwy odcinków i grafiki pochodzą z referencyjnych baz danych dla każdego typu multimediów. Preferowane źródło można wybrać w ustawieniach.',
     providers: { video: 'Filmy i seriale', music: 'Muzyka', books: 'Książki', games: 'Gry' },
@@ -174,9 +101,6 @@ const pl: Dict = {
     downloadDmg: 'Pobierz plik .dmg',
     appImageIntel: 'AppImage (Intel/AMD)',
     appImageArm: 'AppImage (ARM)',
-    comingSoon: 'Wkrótce',
-    version: 'Wersja {version}',
-    copy: 'Kopiuj',
     clickToCopy: 'Kliknięcie kopiuje',
     copied: 'Skopiowano',
     copyFailed: 'Proszę zaznaczyć polecenie, aby je skopiować',
