@@ -1,0 +1,10 @@
+---
+// A lit piece of the app: a card on a halo of the colour `color`.
+interface Props { color: string; class?: string; inner?: string }
+const { color, class: extra, inner } = Astro.props;
+---
+
+<div class:list={['relative', extra]} style={`--c: ${color}`}>
+  <div class="light" aria-hidden="true"></div>
+  <div class:list={['relative isolate rounded-[14px] bg-surface p-4 tab:p-[22px] shadow-[0_0_0_1px_var(--line-strong),inset_0_1px_0_var(--hi),0_50px_90px_-30px_var(--drop)]', inner]}><slot /></div>
+</div>

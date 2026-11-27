@@ -1,0 +1,27 @@
+---
+// A close-up: a label, a two-tone title, a text and a link on one side,
+// a piece of the app on the other (the default slot). `flip` puts the
+// text on the right on wide screens. The "side" slot adds under the text.
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  more?: { href: string; label: string };
+  flip?: boolean;
+  class?: string;
+}
+const { label, title, text, more, flip = false, class: extra } = Astro.props;
+---
+
+<div class:list={['grid mid:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 mid:gap-12 wide:gap-22 items-center', extra]}>
+  <div class:list={[{ 'mid:order-2': flip }]}>
+    <p class="label">{label}</p>
+    <h2 class="mt-3.5 font-[650] text-[34px] tab:text-5xl leading-[1.04] tracking-[-0.04em] text-balance" set:html={title} />
+    <p class="mt-5 max-w-[28em] text-[17px] text-muted">{text}</p>
+    {more && (
+      <a class="inline-flex gap-2 mt-[26px] pb-[3px] border-b border-line-strong font-medium text-[15px] text-ink hover:text-accent-text hover:border-current" href={more.href}>{more.label} <span aria-hidden="true">→</span></a>
+    )}
+    <slot name="side" />
+  </div>
+  <slot />
+</div>

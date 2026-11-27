@@ -329,6 +329,235 @@ const en = {
       "credits": "© {year} SOKTeam. Posters and details come from TMDB, TVDB, MusicBrainz, Open Library and IGDB. S.O.K is not endorsed or certified by these services."
     }
   },
+  landing: {
+    "label": "Free and open source",
+    "h1": [
+      "Your media library,",
+      "sorted."
+    ],
+    "lead": "Movies, TV shows, music, books and games, named and filed for Plex, Jellyfin and Kodi.",
+    "downloadMac": "Download for macOS",
+    "tryDemo": "Try the demo",
+    "also": "Also for Windows, Linux and as a Docker image.",
+    "wallLabel": "A few works from a library sorted by S.O.K",
+    "was": "was",
+    "chapters": [
+      "Media",
+      "Sorting",
+      "The app",
+      "Privacy",
+      "Questions"
+    ],
+    "libs": {
+      "label": "The media",
+      "h2": [
+        "Five libraries.",
+        "One app."
+      ],
+      "p": "Each kind of media is filed its own way. S.O.K knows every one.",
+      "tabs": "Media types",
+      "recognized": "Recognized with {bases}",
+      "notes": [
+        "Subtitles follow their movie.",
+        "One folder per season, each episode with its title.",
+        "One folder per album, the tracks in order.",
+        "One folder per author, accents back in place.",
+        "One folder per console."
+      ]
+    },
+    "sorting": {
+      "label": "The sorting",
+      "h2": [
+        "What arrives in a mess",
+        "goes back to its place."
+      ],
+      "steps": [
+        "Read",
+        "Recognize",
+        "File"
+      ],
+      "caps": [
+        "Files as they arrive, with unreadable names.",
+        "It reads each name, keeps the title, the year, the episode, and drops the rest: 1080p, BluRay, x264…",
+        "It looks up each work in TMDB, MusicBrainz, IGDB… and rates how sure it is {gauge}.",
+        "Each file goes to its folder, in the format Plex, Jellyfin and Kodi expect.",
+        "<b>{filed} filed, 1 left.</b> An unknown video stays where it is: when in doubt, it touches nothing."
+      ],
+      "files": "{n} files",
+      "read": "read",
+      "found": "recognized",
+      "filed": "filed",
+      "left": "left",
+      "leftGroup": "Left",
+      "unknown": "Not found: it stays where it is.",
+      "field": "Fifteen files sorted by S.O.K"
+    },
+    "doubt": {
+      "label": "Trust",
+      "h2": [
+        "It tells you",
+        "when it is unsure."
+      ],
+      "p": "Every file gets a score out of five. When the name is not enough, S.O.K shows you the possible works and waits for your choice.",
+      "noYear": "No year in the name. To check.",
+      "picked": "picked",
+      "pick": "pick"
+    },
+    "preview": {
+      "label": "The preview",
+      "h2": [
+        "Nothing moves",
+        "without you."
+      ],
+      "p": "You see every name before and after. One button files the whole batch.",
+      "cap": "9 movies to file.",
+      "more": "+ 6 more",
+      "button": "File 9 movies"
+    },
+    "history": {
+      "label": "The history",
+      "h3": [
+        "A mistake?",
+        "Undone."
+      ],
+      "p": "Your last 100 sorts stay in the history. A file or a whole batch gets its old name back, in its old place.",
+      "rows": [
+        [
+          "9 movies filed",
+          "Today, 14:02"
+        ],
+        [
+          "3 episodes of Breaking Bad",
+          "Today, 11:40"
+        ],
+        [
+          "Random Access Memories, 13 tracks",
+          "Yesterday, 21:15"
+        ]
+      ],
+      "undo": "Undo",
+      "undone": "undone"
+    },
+    "server": {
+      "label": "S.O.K Server",
+      "h2": [
+        "On your NAS,",
+        "it sorts on its own."
+      ],
+      "p": "It watches your folders, files the new ones and tells Jellyfin or Discord. The same S.O.K, in a Docker image, with its web interface.",
+      "tbar": "Watched folders",
+      "info": "/downloads · every 5 min · tells Jellyfin, Discord",
+      "verbs": [
+        "pass",
+        "new",
+        "recognized",
+        "filed",
+        "filed",
+        "told"
+      ],
+      "nothing": "nothing new",
+      "episode": "Severance, season 1, episode 1",
+      "others": "5 more files · 0 errors",
+      "told": "Jellyfin, library up to date · Discord",
+      "image": "image",
+      "port": "port",
+      "data": "data"
+    },
+    "privacy": {
+      "label": "Privacy",
+      "h2": [
+        "Your files",
+        "stay with you."
+      ],
+      "intro": "Here is everything that leaves your computer to sort a movie. Nothing else.",
+      "aria": "What S.O.K sends",
+      "toSort": "To sort",
+      "rows": [
+        [
+          "The title “Inception”, in your language.",
+          "on every search"
+        ],
+        [
+          "The poster, to put next to the movie.",
+          "if you turn it on"
+        ],
+        [
+          "“Is there a new version?”",
+          "at launch · can be turned off"
+        ]
+      ],
+      "sent": "sent",
+      "received": "received",
+      "never": "Never",
+      "neverText": "the file, its full name, its path, what is in your library.",
+      "pledges": [
+        "No account",
+        "No telemetry",
+        "No ads",
+        "Open code, MIT license"
+      ]
+    },
+    "faq": {
+      "label": "The essentials",
+      "h2": [
+        "Questions?",
+        "Answers."
+      ],
+      "items": [
+        [
+          "How much does S.O.K cost?",
+          "Nothing. S.O.K is free and open source, under the MIT license. No subscription, no paid version."
+        ],
+        [
+          "Do the databases need keys?",
+          "Hardly ever. Movies, TV shows, music and books work right away: TMDB and TheTVDB have a built-in key, and MusicBrainz, Deezer and Open Library need none. Only games need a free key (IGDB or RAWG), and the guide shows where to get it."
+        ],
+        [
+          "What if it does not recognize a file?",
+          "It leaves it where it is, without renaming it. You can look it up yourself in the app and pick the right work."
+        ],
+        [
+          "Can I choose how names look?",
+          "Yes. Each kind of media has its format in the settings, for example <code>{title} ({year})</code> for movies. The default formats follow what Plex, Jellyfin and Kodi expect."
+        ],
+        [
+          "Does the server sort without asking me?",
+          "Only if you turn it on. Automatic sorting is off at first; once on, it goes over your folders every 5 minutes, and everything can be undone from the history."
+        ],
+        [
+          "In which languages?",
+          "Eight: Deutsch, English, Español, Français, Italiano, Polski, Português, Русский."
+        ]
+      ]
+    },
+    "last": {
+      "h2": [
+        "Your media library,",
+        "sorted."
+      ],
+      "yours": "your system",
+      "ways": "Every way to install S.O.K",
+      "nas": "On a NAS",
+      "plats": [
+        [
+          "Apple Silicon",
+          ".dmg"
+        ],
+        [
+          "Installer",
+          ".exe"
+        ],
+        [
+          "AppImage",
+          "x86_64 · aarch64"
+        ],
+        [
+          "Docker",
+          "web interface"
+        ]
+      ]
+    }
+  },
 };
 
 export default en;

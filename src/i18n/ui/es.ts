@@ -328,6 +328,235 @@ const es: Dict = {
       "credits": "© {year} SOKTeam. Los pósteres y las fichas proceden de TMDB, TVDB, MusicBrainz, Open Library e IGDB. S.O.K no está respaldado ni certificado por estos servicios."
     }
   },
+  landing: {
+    "label": "Gratis y de código abierto",
+    "h1": [
+      "Su biblioteca multimedia,",
+      "ordenada."
+    ],
+    "lead": "Películas, series, música, libros y juegos, nombrados y clasificados para Plex, Jellyfin y Kodi.",
+    "downloadMac": "Descargar para macOS",
+    "tryDemo": "Probar la demo",
+    "also": "También para Windows, Linux y como imagen Docker.",
+    "wallLabel": "Algunas obras de una biblioteca ordenada por S.O.K",
+    "was": "era",
+    "chapters": [
+      "Medios",
+      "Orden",
+      "La app",
+      "Privacidad",
+      "Preguntas"
+    ],
+    "libs": {
+      "label": "Los medios",
+      "h2": [
+        "Cinco bibliotecas.",
+        "Una sola app."
+      ],
+      "p": "Cada tipo de medio se ordena a su manera. S.O.K conoce cada una.",
+      "tabs": "Tipos de medios",
+      "recognized": "Reconocido con {bases}",
+      "notes": [
+        "Los subtítulos siguen a su película.",
+        "Una carpeta por temporada, cada episodio con su título.",
+        "Una carpeta por álbum, las pistas en orden.",
+        "Una carpeta por autor, los acentos en su sitio.",
+        "Una carpeta por consola."
+      ]
+    },
+    "sorting": {
+      "label": "El orden",
+      "h2": [
+        "Lo que llega desordenado",
+        "vuelve a su sitio."
+      ],
+      "steps": [
+        "Leer",
+        "Reconocer",
+        "Ordenar"
+      ],
+      "caps": [
+        "Archivos tal como llegan, con nombres ilegibles.",
+        "Lee cada nombre, conserva el título, el año, el episodio, y deja el resto: 1080p, BluRay, x264…",
+        "Busca cada obra en TMDB, MusicBrainz, IGDB… y anota su certeza {gauge}.",
+        "Cada archivo va a su carpeta, en el formato que esperan Plex, Jellyfin y Kodi.",
+        "<b>{filed} ordenados, 1 sin tocar.</b> Un vídeo desconocido se queda donde está: ante la duda, no toca nada."
+      ],
+      "files": "{n} archivos",
+      "read": "leídos",
+      "found": "reconocidos",
+      "filed": "ordenados",
+      "left": "sin tocar",
+      "leftGroup": "Sin tocar",
+      "unknown": "No encontrado: se queda donde está.",
+      "field": "Quince archivos ordenados por S.O.K"
+    },
+    "doubt": {
+      "label": "La confianza",
+      "h2": [
+        "Le avisa",
+        "cuando duda."
+      ],
+      "p": "Cada archivo recibe una nota sobre cinco. Cuando el nombre no basta, S.O.K le muestra las obras posibles y espera su elección.",
+      "noYear": "Ningún año en el nombre. Por comprobar.",
+      "picked": "elegido",
+      "pick": "elegir"
+    },
+    "preview": {
+      "label": "La vista previa",
+      "h2": [
+        "Nada se mueve",
+        "sin usted."
+      ],
+      "p": "Ve cada nombre antes y después. Un solo botón ordena todo el lote.",
+      "cap": "9 películas por ordenar.",
+      "more": "+ 6 más",
+      "button": "Ordenar 9 películas"
+    },
+    "history": {
+      "label": "El historial",
+      "h3": [
+        "¿Un error?",
+        "Deshecho."
+      ],
+      "p": "Sus 100 últimos ordenamientos quedan en el historial. Un archivo o todo un lote recupera su nombre anterior, en su sitio anterior.",
+      "rows": [
+        [
+          "9 películas ordenadas",
+          "Hoy, 14:02"
+        ],
+        [
+          "3 episodios de Breaking Bad",
+          "Hoy, 11:40"
+        ],
+        [
+          "Random Access Memories, 13 pistas",
+          "Ayer, 21:15"
+        ]
+      ],
+      "undo": "Deshacer",
+      "undone": "deshecho"
+    },
+    "server": {
+      "label": "S.O.K Server",
+      "h2": [
+        "En su NAS,",
+        "ordena solo."
+      ],
+      "p": "Vigila sus carpetas, ordena los archivos nuevos y avisa a Jellyfin o Discord. El mismo S.O.K, en una imagen Docker, con su interfaz web.",
+      "tbar": "Carpetas vigiladas",
+      "info": "/downloads · cada 5 min · avisa a Jellyfin, Discord",
+      "verbs": [
+        "pasada",
+        "nuevo",
+        "reconocido",
+        "ordenado",
+        "ordenado",
+        "avisado"
+      ],
+      "nothing": "nada nuevo",
+      "episode": "Severance, temporada 1, episodio 1",
+      "others": "5 archivos más · 0 errores",
+      "told": "Jellyfin, biblioteca al día · Discord",
+      "image": "imagen",
+      "port": "puerto",
+      "data": "datos"
+    },
+    "privacy": {
+      "label": "La privacidad",
+      "h2": [
+        "Sus archivos",
+        "se quedan en casa."
+      ],
+      "intro": "Esto es todo lo que sale de su ordenador para ordenar una película. Nada más.",
+      "aria": "Lo que envía S.O.K",
+      "toSort": "Para ordenar",
+      "rows": [
+        [
+          "El título «Inception», en su idioma.",
+          "en cada búsqueda"
+        ],
+        [
+          "El póster, para ponerlo junto a la película.",
+          "si lo activa"
+        ],
+        [
+          "«¿Hay una versión nueva?»",
+          "al iniciar · desactivable"
+        ]
+      ],
+      "sent": "enviado",
+      "received": "recibido",
+      "never": "Nunca",
+      "neverText": "el archivo, su nombre completo, su ruta, el contenido de su biblioteca.",
+      "pledges": [
+        "Sin cuenta",
+        "Sin telemetría",
+        "Sin publicidad",
+        "Código abierto, licencia MIT"
+      ]
+    },
+    "faq": {
+      "label": "Lo esencial",
+      "h2": [
+        "¿Preguntas?",
+        "Respuestas."
+      ],
+      "items": [
+        [
+          "¿Cuánto cuesta S.O.K?",
+          "Nada. S.O.K es gratis y de código abierto, con licencia MIT. Sin suscripción, sin versión de pago."
+        ],
+        [
+          "¿Hacen falta claves para las bases?",
+          "Casi nunca. Películas, series, música y libros funcionan de inmediato: TMDB y TheTVDB tienen una clave integrada, y MusicBrainz, Deezer y Open Library no la piden. Solo los juegos necesitan una clave gratuita (IGDB o RAWG), y la guía explica dónde crearla."
+        ],
+        [
+          "¿Y si no reconoce un archivo?",
+          "Lo deja donde está, sin cambiarle el nombre. Puede buscarlo usted mismo en la app y elegir la obra correcta."
+        ],
+        [
+          "¿Puedo elegir la forma de los nombres?",
+          "Sí. Cada tipo de medio tiene su formato en los ajustes, por ejemplo <code>{title} ({year})</code> para las películas. Los formatos por defecto siguen lo que esperan Plex, Jellyfin y Kodi."
+        ],
+        [
+          "¿El servidor ordena sin preguntarme?",
+          "Solo si lo activa. El orden automático está apagado al principio; una vez encendido, revisa sus carpetas cada 5 minutos, y todo se puede deshacer desde el historial."
+        ],
+        [
+          "¿En qué idiomas?",
+          "Ocho: Deutsch, English, Español, Français, Italiano, Polski, Português, Русский."
+        ]
+      ]
+    },
+    "last": {
+      "h2": [
+        "Su biblioteca multimedia,",
+        "ordenada."
+      ],
+      "yours": "su sistema",
+      "ways": "Todas las maneras de instalar S.O.K",
+      "nas": "En un NAS",
+      "plats": [
+        [
+          "Apple Silicon",
+          ".dmg"
+        ],
+        [
+          "Instalador",
+          ".exe"
+        ],
+        [
+          "AppImage",
+          "x86_64 · aarch64"
+        ],
+        [
+          "Docker",
+          "interfaz web"
+        ]
+      ]
+    }
+  },
 };
 
 export default es;

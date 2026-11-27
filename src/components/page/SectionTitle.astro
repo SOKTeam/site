@@ -1,0 +1,11 @@
+---
+// A centred chapter title: label, two-tone title (HTML), a short text.
+interface Props { label: string; title: string; text?: string }
+const { label, title, text } = Astro.props;
+---
+
+<div class="text-center">
+  <p class="label">{label}</p>
+  <h2 class="mt-3.5 font-[650] text-[34px] tab:text-5xl leading-[1.04] tracking-[-0.04em] text-balance" set:html={title} />
+  {text && <p class="mt-[18px] mx-auto max-w-[36em] text-[17px] text-muted text-balance" set:html={text} />}
+</div>

@@ -1,116 +1,226 @@
 ---
+// The home page, in chapters: what S.O.K is (a whole library on shelves,
+// sorted on the first scroll), the five libraries, the live sorting, four
+// close-ups of the app, privacy, questions and the last call. The parts
+// that src/scripts/home.js builds or moves keep their styles in home.css.
 import Layout from '../layouts/BaseLayout.astro';
-import Hero from '../components/landing/Hero.astro';
-import FeatureCard from '../components/landing/FeatureCard.astro';
-import ApiLogos from '../components/landing/ApiLogos.astro';
-import MediaShowcase from '../components/landing/MediaShowcase.astro';
-import DownloadSection from '../components/landing/DownloadSection.astro';
+import Chapter from '../components/page/Chapter.astro';
+import SectionTitle from '../components/page/SectionTitle.astro';
+import CloseUp from '../components/page/CloseUp.astro';
+import AppCard from '../components/page/AppCard.astro';
+import CardCap from '../components/page/CardCap.astro';
+import Ending from '../components/page/Ending.astro';
 import { getLatestRelease } from '../lib/release.js';
 import { softwareApplicationSchema } from '../lib/seo.js';
-
-import { langOf } from '../i18n/config';
+import { langOf, localize } from '../i18n/config';
 import { t } from '../i18n';
+import homeScript from '../scripts/home.js?raw';
+import '../styles/kit.css';
+import '../styles/home.css';
 
 const release = await getLatestRelease();
 const lang = langOf(Astro.url.pathname);
-const text = t(lang).home;
-const cards = text.cards;
+const all = t(lang);
+const text = all.landing;
+const here = (path: string) => localize(path, lang);
+// The season folders are named in the language of the app.
+const SEASONS = { en: 'Season', fr: 'Saison', de: 'Staffel', es: 'Temporada', it: 'Stagione', pl: 'Sezon', pt: 'Temporada', ru: 'Сезон' };
+const SEASON = SEASONS[lang];
+const WORDS = all.chrome.mediaWords;
+const T = { was: text.was, libs: text.libs, doubt: text.doubt, sorting: text.sorting };
+const chapters = ['#medias', '#run', '#appli', '#vie-privee', '#questions'].map((href, i) => ({ href, label: text.chapters[i] }));
+const two = (pair: string[]) => `${pair[0]} <span>${pair[1]}</span>`;
+const macUrl = release.macos?.url ?? here('/download');
+const gauge = (g: number) => [0, 1, 2, 3, 4].map((k) => (k < g ? '<i></i>' : '<i class="off"></i>')).join('');
+const files = [
+  ['inception', 'Inception', 'Inception (2010).mkv', 'Inception.2010.1080p.BluRay.x264-SPARKS.mkv', 5],
+  ['amelie', 'Amélie', 'Amélie (2001).mkv', 'Le.Fabuleux.Destin.d.Amelie.Poulain.2001.FRENCH.1080p.BluRay.mkv', 4],
+  ['bladerunner', 'Blade Runner 2049', 'Blade Runner 2049 (2017).mkv', 'Blade.Runner.2049.2017.1080p.BluRay.DTS.x264.mkv', 5],
+] as const;
+// The server's log: time, verb, what (HTML), whether the verb is a success.
+const srv = text.server;
+const log = [
+  ['19:55', srv.verbs[0], srv.nothing],
+  ['20:00', srv.verbs[1], 'Severance.S01E01.Good.News.About.Hell.1080p.mkv'],
+  ['20:00', srv.verbs[2], `${srv.episode} <span class="gauge ml-2" aria-hidden="true">${gauge(5)}</span>`],
+  ['20:00', srv.verbs[3], `<b class="font-medium text-ink">/media/TV Shows/Severance/${SEASON} 1/Severance S01E01 Good News About Hell.mkv</b>`, true],
+  ['20:00', srv.verbs[4], srv.others, true],
+  ['20:00', srv.verbs[5], srv.told],
+] as const;
+const ledger = [
+  ['→', 'api.themoviedb.org', `GET /3/search/movie?query=Inception&language=${lang}`],
+  ['←', 'image.tmdb.org', ''],
+  ['→', 'api.github.com', ''],
+];
+const plats = [['mac', 'macOS', here('/download')], ['win', 'Windows', here('/download')], ['linux', 'Linux', here('/download')], ['nas', text.last.nas, here('/guide/server')]];
+// Shared classes.
+const caps = 'font-semibold text-[11px] leading-none tracking-[0.12em] uppercase';
+const facts = 'font-mono text-[13px] leading-[1.7] text-faint [&_b]:font-medium [&_b]:text-ink';
+const sub = 'block mt-0.5 font-mono text-xs leading-normal text-faint truncate';
 ---
 
-<Layout
-	title={text.title}
-	description={text.description}
-	jsonLd={softwareApplicationSchema(release, Astro.site, lang)}
->
-	<Hero />
-    
-    <div class="-mt-20 relative z-20 mb-16 md:mb-32">
-        <MediaShowcase />
+<Layout title={all.home.title} description={all.home.description} jsonLd={softwareApplicationSchema(release, Astro.site, lang)} chapters={chapters} localAfter=".wall">
+  <div class="wrap">
+    <div class="pt-8 tab:pt-14 text-center">
+      <p class="label">{text.label}</p>
+      <h1 class="mt-5 font-[650] text-[46px] tab:text-[72px] leading-none tracking-[-0.045em]" set:html={two(text.h1)} />
+      <p class="mt-[22px] mx-auto max-w-[34em] text-base tab:text-lg text-muted text-balance">{text.lead}</p>
+      <div class="flex justify-center flex-wrap gap-2.5 mt-[34px]">
+        <a class="key primary" href={macUrl}>{text.downloadMac}</a>
+        <a class="key" href={here('/demo')}>{text.tryDemo}</a>
+      </div>
+      <p class="mt-4 text-[13.5px] text-faint"><a href={here('/download')}>{text.also}</a></p>
     </div>
-    
-    <ApiLogos />
+  </div>
+  <div class="wall" id="wall" aria-label={text.wallLabel}></div>
 
-    <section id="features" class="py-20 md:py-32 scroll-mt-16">
-        <div class="container mx-auto px-6">
-            <div class="mb-12 md:mb-20 max-w-2xl">
-                <h2 class="text-4xl md:text-6xl font-bold mb-4 md:mb-6 text-[var(--color-text)] tracking-tight">{text.featuresTitle}</h2>
-                <p class="text-lg sm:text-xl md:text-2xl text-[var(--color-secondary)] font-medium">
-                    {text.featuresSubtitle}
-                </p>
-            </div>
-
-            <!-- Bento Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 md:auto-rows-[minmax(300px,auto)]">
-                
-                <!-- Large Card: Universal Support -->
-                <FeatureCard 
-                    title={cards.universal.title}
-                    description={cards.universal.text}
-                    class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-[var(--color-card-bg)] to-[var(--color-bg)]"
-                >
-                    <div slot="icon" class="w-12 h-12">
-                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                    </div>
-                </FeatureCard>
-
-                <!-- Regular Card: Metadata -->
-                <FeatureCard 
-                    title={cards.metadata.title}
-                    description={cards.metadata.text}
-                    class="md:col-span-1 md:row-span-1"
-                >
-                    <div slot="icon" class="w-10 h-10">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                    </div>
-                </FeatureCard>
-
-                <!-- Regular Card: Privacy -->
-                <FeatureCard 
-                    title={cards.privacy.title}
-                    description={cards.privacy.text}
-                    class="md:col-span-1 md:row-span-1"
-                >
-                    <div slot="icon" class="w-10 h-10">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
-                    </div>
-                </FeatureCard>
-                
-                <!-- Wide Card: Renaming -->
-                <FeatureCard 
-                    title={cards.renaming.title}
-                    description={cards.renaming.text}
-                    class="md:col-span-3 md:row-span-1 flex-row"
-                >
-                    <div slot="icon" class="w-10 h-10">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                    </div>
-                </FeatureCard>
-
-                 <!-- Tall Card: Modern UI -->
-                 <FeatureCard 
-                    title={cards.design.title}
-                    description={cards.design.text}
-                    class="md:col-span-1 md:row-span-2"
-                >
-                    <div slot="icon" class="w-10 h-10">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-                    </div>
-                </FeatureCard>
-
-                 <!-- Regular Card: Extensible -->
-                 <FeatureCard 
-                    title={cards.openSource.title}
-                    description={cards.openSource.text}
-                    class="md:col-span-2 md:row-span-2"
-                >
-                    <div slot="icon" class="w-10 h-10">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    </div>
-                </FeatureCard>
-
-            </div>
+  <main>
+    <Chapter id="medias">
+      <SectionTitle label={text.libs.label} title={two(text.libs.h2)} text={text.libs.p} />
+      <div class="mt-16">
+        <div class="flex justify-center flex-nowrap tab:flex-wrap gap-x-3.5 gap-y-1 tab:gap-x-[34px] tab:gap-y-1.5" role="tablist" aria-label={text.libs.tabs} id="tabs"></div>
+        <div class="relative grid mid:grid-cols-[300px_minmax(0,1fr)] gap-10 mid:gap-20 items-center max-w-[1000px] mx-auto mt-16" id="panel" role="tabpanel">
+          <div class="relative flex justify-center items-end h-[230px] tab:h-[340px] after:absolute after:inset-x-[10%] after:-bottom-3.5 after:h-[22px] after:rounded-[50%] after:bg-drop after:blur-[14px] after:opacity-70">
+            <div id="lib-cover"></div>
+          </div>
+          <div>
+            <div class="ltree" id="ltree"></div>
+            <p class="mt-[30px] pt-[22px] border-t border-line text-base text-ink" id="lib-note"></p>
+            <p class="mt-2 font-mono text-xs leading-[normal] text-faint" id="lib-bases"></p>
+          </div>
         </div>
-    </section>
+      </div>
+    </Chapter>
 
-    <DownloadSection />
+    <div class="run" id="run">
+      <div class="stage" id="stage">
+        <div class="wrap band">
+          <div>
+            <p class="label">{text.sorting.label}</p>
+            <h2 set:html={two(text.sorting.h2)} />
+          </div>
+          <div class="steps" aria-hidden="true">
+            <ol id="steps">{text.sorting.steps.map((s, i) => <li><span>{i + 1}</span>{s}</li>)}</ol>
+            <p class="cap" id="step-cap"></p>
+            <div class="count" id="count"></div>
+          </div>
+        </div>
+        <div class="wrap field" id="field" aria-label={text.sorting.field}>
+          <div class="scan" id="scan" aria-hidden="true"></div>
+          <div class="tree" id="tree" aria-hidden="true"></div>
+          <div id="items"></div>
+        </div>
+      </div>
+    </div>
+
+    <Chapter id="appli">
+      <CloseUp label={text.doubt.label} title={two(text.doubt.h2)} text={text.doubt.p}>
+        <AppCard color="rgb(52, 92, 78)">
+          <div class="file ask">
+            <img data-img="alien" alt="" />
+            <div class="t">Alien.mkv<small>{text.doubt.noYear}</small></div>
+            <span class="gauge mid" aria-hidden="true" set:html={gauge(2)} />
+          </div>
+          <div class="candidates" id="cands"></div>
+        </AppCard>
+      </CloseUp>
+
+      <CloseUp label={text.preview.label} title={two(text.preview.h2)} text={text.preview.p} flip class="mt-28 tab:mt-[168px]">
+        <AppCard color="rgb(60, 124, 156)">
+          <CardCap title={text.preview.cap} detail="/downloads → /media/Movies" />
+          {files.map(([key, title, neu, old, g]) => (
+            <div class="file">
+              <img data-img={key} alt="" />
+              <div class="t">{title}<small class="new">{neu}</small><small>{text.was} {old}</small></div>
+              <span class="gauge" aria-hidden="true" set:html={gauge(g)} />
+            </div>
+          ))}
+          <div class="flex justify-between items-center gap-4 mt-[18px] pt-[18px] border-t border-line font-mono text-[12.5px] text-faint"><span>{text.preview.more}</span><button class="key primary" type="button">{text.preview.button}</button></div>
+        </AppCard>
+      </CloseUp>
+
+      <div class="grid mid:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-7 tab:gap-10 mid:gap-12 wide:gap-22 items-center mt-28 tab:mt-[168px] py-11 border-y border-line">
+        <div>
+          <p class="label">{text.history.label}</p>
+          <h3 class="mt-3 font-[650] text-[32px] leading-[1.06] tracking-[-0.035em]" set:html={two(text.history.h3)} />
+          <p class="mt-5 max-w-[28em] text-[15.5px] text-muted">{text.history.p}</p>
+        </div>
+        <div>
+          {text.history.rows.map(([what, when], i) => (
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3.5 items-center py-2.5 [&+&]:border-t border-line">
+              <div class="min-w-0 font-medium text-sm leading-[normal]">{what}<small class={sub}>{when} · {['/media/Movies', '/media/TV Shows', '/media/Music'][i]}</small></div>
+              {i < 2 ? <button class="key small" type="button">{text.history.undo}</button> : <span class="font-mono text-xs leading-[normal] text-faint">{text.history.undone}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-28 tab:mt-[168px]">
+        <SectionTitle label={srv.label} title={two(srv.h2)} text={srv.p} />
+        <AppCard color="rgb(120, 70, 40)" class="mt-14" inner="p-0! overflow-hidden">
+          <div class="flex justify-between items-baseline flex-wrap gap-4 px-4 py-3.5 tab:px-[22px] tab:py-4 border-b border-line font-mono text-xs leading-[normal] text-faint"><b class="font-sans font-semibold text-[15px] tracking-[-0.01em] text-ink">{srv.tbar}</b><span>{srv.info}</span></div>
+          <div class="px-4 pt-3.5 pb-[18px] tab:px-[22px] tab:pt-[18px] tab:pb-[22px] font-mono text-xs tab:text-[13px] leading-normal text-faint" id="tlog">
+            {log.map(([time, verb, what, ok]) => (
+              <div class="grid grid-cols-[44px_minmax(0,1fr)] tab:grid-cols-[56px_132px_minmax(0,1fr)] gap-x-2.5 gap-y-1 tab:gap-3 py-[5px]">
+                <time>{time}</time><em class:list={['not-italic', ok ? 'text-accent-text' : 'text-muted']}>{verb}</em><span class="col-start-2 tab:col-start-auto min-w-0 wrap-anywhere" set:html={what} />
+              </div>
+            ))}
+          </div>
+        </AppCard>
+        <p class={`mt-7 text-center ${facts}`}>{srv.image} <b>ghcr.io/sokteam/sok-server</b> · {srv.port} <b>8080</b> · {srv.data} <b>/config</b></p>
+      </div>
+    </Chapter>
+
+    <Chapter id="vie-privee">
+      <SectionTitle label={text.privacy.label} title={two(text.privacy.h2)} text={text.privacy.intro} />
+      <div class="max-w-[980px] mx-auto mt-16 border-t border-line-strong" aria-label={text.privacy.aria}>
+        <div class="flex flex-col mid:flex-row mid:items-baseline gap-2 mid:gap-4 py-[18px] border-b border-line font-mono text-[13px] leading-[normal] text-faint wrap-anywhere">
+          <span class={`flex-none mid:w-[234px] font-sans ${caps}`}>{text.privacy.toSort}</span><b class="min-w-0 font-medium text-ink">Inception.2010.1080p.BluRay.x264-SPARKS.mkv</b>
+        </div>
+        {ledger.map(([dir, host, code], i) => (
+          <div class="grid grid-cols-[24px_minmax(0,1fr)] mid:grid-cols-[28px_190px_minmax(0,1fr)_220px] gap-x-3 gap-y-1.5 mid:gap-4 items-baseline py-[22px] border-b border-line">
+            <span class="font-mono text-base leading-[normal] text-accent-text" aria-label={dir === '→' ? text.privacy.sent : text.privacy.received}>{dir}</span>
+            <span class="font-mono font-medium text-[13.5px] leading-[normal] text-ink wrap-anywhere">{host}</span>
+            <div class="col-start-2 mid:col-start-auto text-[15.5px] text-ink">{text.privacy.rows[i][0]}{code && <code class="block mt-2 font-mono text-xs leading-[normal] text-faint wrap-anywhere">{code}</code>}</div>
+            <span class="col-start-2 mid:col-start-auto font-mono text-xs leading-[normal] text-faint mid:text-right">{text.privacy.rows[i][1]}</span>
+          </div>
+        ))}
+        <div class="flex flex-col mid:flex-row mid:items-baseline gap-2 mid:gap-4 py-[22px] border-b border-line-strong text-[15.5px] text-muted">
+          <span class={`flex-none mid:w-[234px] text-ink ${caps}`}>{text.privacy.never}</span>{text.privacy.neverText}
+        </div>
+      </div>
+      <p class="mt-10 text-center font-mono text-[13px] leading-[normal] text-faint">
+        {text.privacy.pledges.slice(0, 3).map((p) => <Fragment>{p} <i class="mx-2 not-italic text-line-strong">·</i> </Fragment>)}<a class="text-ink underline decoration-line-strong underline-offset-[3px] hover:text-accent-text" href="https://github.com/SOKTeam/S.O.K">{text.privacy.pledges[3]}</a>
+      </p>
+    </Chapter>
+
+    <Chapter id="questions">
+      <SectionTitle label={text.faq.label} title={two(text.faq.h2)} />
+      <div class="max-w-[760px] mx-auto mt-16 border-t border-line">
+        {text.faq.items.map(([q, a], i) => (
+          <details class="group border-b border-line" name="faq" open={i === 0}>
+            <summary class="flex justify-between gap-6 py-[22px] font-medium text-[17px] leading-[normal] cursor-pointer list-none [&::-webkit-details-marker]:hidden after:content-['+'] after:font-mono after:font-normal after:text-xl after:leading-none after:text-faint after:transition-transform after:duration-200 group-open:after:rotate-45 motion-reduce:after:transition-none">{q}</summary>
+            <p class="-mt-1.5 mb-6 max-w-[40em] text-muted [&_code]:font-mono [&_code]:text-[13.5px] [&_code]:text-ink" set:html={a} />
+          </details>
+        ))}
+      </div>
+    </Chapter>
+
+    <Ending title={two(text.last.h2)}>
+      <a class="key primary" href={macUrl}>{text.downloadMac}</a>
+      <a class="key" href={here('/demo')}>{text.tryDemo}</a>
+      <div slot="after" class="grid tab:grid-cols-2 wide:grid-cols-4 max-w-[980px] mx-auto mt-14 tab:mt-20 border-y border-line text-left" aria-label={text.last.ways}>
+        {plats.map(([os, name, href], i) => (
+          <a class="group block py-[18px] tab:py-6 tab:pr-6 [&+&]:border-t tab:[&+&]:border-t-0 tab:max-wide:[&:nth-child(n+3)]:border-t tab:even:border-l tab:even:pl-6 wide:[&+&]:border-l wide:[&+&]:pl-6 border-line" data-os={os} href={href}>
+            <b class="flex items-baseline flex-wrap gap-2.5 font-semibold text-[22px] leading-none tracking-[-0.025em] group-hover:text-accent-text">{name} <em class="font-mono font-medium text-[11px] not-italic tracking-normal text-accent-text" hidden>{text.last.yours}</em></b>
+            <span class="block mt-3 font-mono text-[12.5px] leading-[1.7] text-faint wrap-anywhere">{text.last.plats[i][0]}<br />{text.last.plats[i][1]}</span>
+          </a>
+        ))}
+      </div>
+    </Ending>
+  </main>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+
+  <script type="application/json" id="home-data" set:html={JSON.stringify({ T, WORDS, SEASON }).replace(/</g, '\\u003c')} />
+  <script is:inline set:html={homeScript} />
 </Layout>

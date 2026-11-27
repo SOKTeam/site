@@ -328,6 +328,235 @@ const fr: Dict = {
       "credits": "© {year} SOKTeam. Les affiches et les fiches viennent de TMDB, TVDB, MusicBrainz, Open Library et IGDB. S.O.K n'est ni approuvé ni certifié par ces services."
     }
   },
+  landing: {
+    "label": "Gratuit et open source",
+    "h1": [
+      "Votre médiathèque,",
+      "rangée."
+    ],
+    "lead": "Films, séries, musique, livres et jeux, nommés et classés pour Plex, Jellyfin et Kodi.",
+    "downloadMac": "Télécharger pour macOS",
+    "tryDemo": "Essayer la démo",
+    "also": "Aussi pour Windows, Linux et en image Docker.",
+    "wallLabel": "Quelques œuvres d'une médiathèque rangée par S.O.K",
+    "was": "était",
+    "chapters": [
+      "Médias",
+      "Rangement",
+      "L'appli",
+      "Vie privée",
+      "Questions"
+    ],
+    "libs": {
+      "label": "Les médias",
+      "h2": [
+        "Cinq médiathèques.",
+        "Une seule appli."
+      ],
+      "p": "Chaque type de média se range à sa façon. S.O.K connaît chacune.",
+      "tabs": "Types de médias",
+      "recognized": "Reconnu avec {bases}",
+      "notes": [
+        "Les sous-titres suivent leur film.",
+        "Une saison par dossier, chaque épisode avec son titre.",
+        "Un dossier par album, les pistes dans l'ordre.",
+        "Un dossier par auteur, les accents à leur place.",
+        "Un dossier par console."
+      ]
+    },
+    "sorting": {
+      "label": "Le rangement",
+      "h2": [
+        "Ce qui arrive en vrac",
+        "repart à sa place."
+      ],
+      "steps": [
+        "Lire",
+        "Reconnaître",
+        "Ranger"
+      ],
+      "caps": [
+        "Des fichiers tels qu'ils arrivent, avec des noms illisibles.",
+        "Il lit chaque nom, garde le titre, l'année, l'épisode, et laisse tomber le reste : 1080p, BluRay, x264…",
+        "Il cherche chaque œuvre dans TMDB, MusicBrainz, IGDB… et note sa certitude {gauge}.",
+        "Chaque fichier part dans son dossier, au format que Plex, Jellyfin et Kodi attendent.",
+        "<b>{filed} rangés, 1 laissé.</b> Une vidéo inconnue reste où elle est : dans le doute, il ne touche à rien."
+      ],
+      "files": "{n} fichiers",
+      "read": "lus",
+      "found": "reconnus",
+      "filed": "rangés",
+      "left": "laissé",
+      "leftGroup": "Laissé",
+      "unknown": "Introuvable : il reste où il est.",
+      "field": "Quinze fichiers rangés par S.O.K"
+    },
+    "doubt": {
+      "label": "La confiance",
+      "h2": [
+        "Il vous dit",
+        "quand il doute."
+      ],
+      "p": "Chaque fichier reçoit une note sur cinq. Quand le nom ne suffit pas, S.O.K vous montre les œuvres possibles et attend votre choix.",
+      "noYear": "Aucune année dans le nom. À vérifier.",
+      "picked": "choisi",
+      "pick": "choisir"
+    },
+    "preview": {
+      "label": "L'aperçu",
+      "h2": [
+        "Rien ne bouge",
+        "sans vous."
+      ],
+      "p": "Vous voyez chaque nom avant et après. Un seul bouton range tout le lot.",
+      "cap": "9 films à ranger.",
+      "more": "+ 6 autres",
+      "button": "Ranger 9 films"
+    },
+    "history": {
+      "label": "L'historique",
+      "h3": [
+        "Une erreur ?",
+        "Annulée."
+      ],
+      "p": "Les 100 derniers rangements restent dans l'historique. Un fichier ou tout un lot reprend son ancien nom, à son ancienne place.",
+      "rows": [
+        [
+          "9 films rangés",
+          "Aujourd'hui, 14:02"
+        ],
+        [
+          "3 épisodes de Breaking Bad",
+          "Aujourd'hui, 11:40"
+        ],
+        [
+          "Random Access Memories, 13 pistes",
+          "Hier, 21:15"
+        ]
+      ],
+      "undo": "Annuler",
+      "undone": "annulé"
+    },
+    "server": {
+      "label": "S.O.K Server",
+      "h2": [
+        "Sur votre NAS,",
+        "il range seul."
+      ],
+      "p": "Il surveille vos dossiers, range les nouveaux fichiers et prévient Jellyfin ou Discord. Le même S.O.K, dans une image Docker, avec son interface web.",
+      "tbar": "Dossiers surveillés",
+      "info": "/downloads · toutes les 5 min · prévient Jellyfin, Discord",
+      "verbs": [
+        "passage",
+        "nouveau",
+        "reconnu",
+        "rangé",
+        "rangé",
+        "prévenu"
+      ],
+      "nothing": "rien de nouveau",
+      "episode": "Severance, saison 1, épisode 1",
+      "others": "5 autres fichiers · 0 erreur",
+      "told": "Jellyfin, bibliothèque à jour · Discord",
+      "image": "image",
+      "port": "port",
+      "data": "données"
+    },
+    "privacy": {
+      "label": "La vie privée",
+      "h2": [
+        "Vos fichiers",
+        "restent chez vous."
+      ],
+      "intro": "Voici tout ce qui quitte votre machine pour ranger un film. Rien d'autre.",
+      "aria": "Ce que S.O.K envoie",
+      "toSort": "Pour ranger",
+      "rows": [
+        [
+          "Le titre « Inception », dans votre langue.",
+          "à chaque recherche"
+        ],
+        [
+          "L'affiche, pour la poser à côté du film.",
+          "si vous l'activez"
+        ],
+        [
+          "« Y a-t-il une nouvelle version ? »",
+          "au lancement · désactivable"
+        ]
+      ],
+      "sent": "envoyé",
+      "received": "reçu",
+      "never": "Jamais",
+      "neverText": "le fichier, son nom complet, son chemin, le contenu de votre médiathèque.",
+      "pledges": [
+        "Aucun compte",
+        "Aucune télémétrie",
+        "Aucune publicité",
+        "Code ouvert, licence MIT"
+      ]
+    },
+    "faq": {
+      "label": "L'essentiel",
+      "h2": [
+        "Questions ?",
+        "Réponses."
+      ],
+      "items": [
+        [
+          "Combien coûte S.O.K ?",
+          "Rien. S.O.K est gratuit et open source, sous licence MIT. Pas d'abonnement, pas de version payante."
+        ],
+        [
+          "Faut-il des clés pour les bases ?",
+          "Presque jamais. Films, séries, musique et livres marchent tout de suite : TMDB et TheTVDB ont une clé intégrée, MusicBrainz, Deezer et Open Library n'en demandent pas. Seuls les jeux demandent une clé gratuite (IGDB ou RAWG), et le guide explique où la créer."
+        ],
+        [
+          "Et s'il ne reconnaît pas un fichier ?",
+          "Il le laisse où il est, sans le renommer. Vous pouvez le chercher vous-même dans l'appli et choisir la bonne œuvre."
+        ],
+        [
+          "Puis-je choisir la forme des noms ?",
+          "Oui. Chaque type de média a son format dans les réglages, par exemple <code>{title} ({year})</code> pour les films. Les formats par défaut suivent ce qu'attendent Plex, Jellyfin et Kodi."
+        ],
+        [
+          "Le serveur range-t-il sans me demander ?",
+          "Seulement si vous l'activez. Le rangement automatique est éteint au départ ; une fois allumé, il passe sur vos dossiers toutes les 5 minutes, et tout reste annulable depuis l'historique."
+        ],
+        [
+          "Dans quelles langues ?",
+          "Huit : Deutsch, English, Español, Français, Italiano, Polski, Português, Русский."
+        ]
+      ]
+    },
+    "last": {
+      "h2": [
+        "Votre médiathèque,",
+        "rangée."
+      ],
+      "yours": "votre système",
+      "ways": "Toutes les façons d'installer S.O.K",
+      "nas": "Sur un NAS",
+      "plats": [
+        [
+          "Apple Silicon",
+          ".dmg"
+        ],
+        [
+          "Installateur",
+          ".exe"
+        ],
+        [
+          "AppImage",
+          "x86_64 · aarch64"
+        ],
+        [
+          "Docker",
+          "interface web"
+        ]
+      ]
+    }
+  },
 };
 
 export default fr;

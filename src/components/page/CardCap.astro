@@ -1,0 +1,9 @@
+---
+// The title line of an app card: a name, and a quiet detail on the right.
+interface Props { title: string; detail?: string; as?: 'div' | 'label'; for?: string }
+const { title, detail, as: Tag = 'div', for: forId } = Astro.props;
+---
+
+<Tag for={forId} class="flex flex-col tab:flex-row tab:justify-between tab:items-baseline gap-1 tab:gap-4 mb-4 font-mono text-xs text-faint">
+  <b class="font-sans font-semibold text-[15px] tracking-[-0.01em] text-ink">{title}</b>{detail && <span>{detail}</span>}
+</Tag>

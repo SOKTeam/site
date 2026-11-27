@@ -1,0 +1,14 @@
+---
+// The last call of a page: a two-tone title (HTML) and its keys (slot),
+// then whatever comes under them (slot "after").
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<section class="relative overflow-x-clip border-t border-line py-24 tab:py-[136px] text-center">
+  <div class="wrap">
+    <h2 class="font-[650] text-[42px] tab:text-[64px] leading-none tracking-[-0.045em] text-balance" set:html={title} />
+    <div class="flex justify-center flex-wrap gap-2.5 mt-[34px]"><slot /></div>
+    <slot name="after" />
+  </div>
+</section>

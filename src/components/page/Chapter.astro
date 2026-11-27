@@ -1,0 +1,9 @@
+---
+// A chapter of a long page: a line above, a lot of air, the page column.
+interface Props { id?: string; class?: string }
+const { id, class: extra } = Astro.props;
+---
+
+<section id={id} class:list={['relative overflow-x-clip border-t border-line py-24 tab:py-[136px]', extra]}>
+  <div class="wrap"><slot /></div>
+</section>
