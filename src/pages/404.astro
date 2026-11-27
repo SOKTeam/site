@@ -1,44 +1,50 @@
 ---
+// One page for every unknown address: English here, then the script shows
+// the texts of the language of the address asked (/fr/… → French). The
+// address asked is shown like a file S.O.K could not recognise.
 import Layout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
 import { LANGUAGES, localize } from '../i18n/config';
 import { t } from '../i18n';
 
-// One page for every unknown address: English here, then the script shows
-// the texts of the language of the address asked (/fr/… → French).
 const text = t('en').notFound;
 const texts = Object.fromEntries(
   LANGUAGES.map((lang) => [
     lang,
-    { ...t(lang).notFound, homeHref: localize('/', lang), guideHref: localize('/guide', lang) },
+    { ...t(lang).notFound, unknown: t(lang).landing.sorting.unknown.split(':')[0].trim(), homeHref: localize('/', lang), guideHref: localize('/guide', lang) },
   ]),
 );
+const unknown = t('en').landing.sorting.unknown.split(':')[0].trim();
 ---
 
 <Layout title={text.title} description={text.description} noindex>
-  <div class="pt-32 pb-24 md:pt-40">
-    <div class="container mx-auto px-4 text-center max-w-xl">
-      <p class="text-7xl md:text-8xl font-bold tracking-tight text-[var(--color-text)] mb-4">404</p>
-      <h1 id="nf-heading" class="text-2xl md:text-3xl font-bold mb-4 text-[var(--color-text)]">{text.heading}</h1>
-      <p id="nf-text" class="text-[var(--color-secondary)] md:text-lg mb-10">
-        {text.text}
-      </p>
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-        <Button href="/" variant="primary" id="nf-home">{text.home}</Button>
-        <Button href="/guide" variant="secondary" id="nf-guide">{text.guide}</Button>
+  <div class="wrap">
+    <header class="pt-[72px] pb-24 tab:pt-32 tab:pb-40 text-center">
+      <p class="label">404</p>
+      <h1 class="mt-4 mx-auto max-w-[12em] font-[650] text-[40px] tab:text-[64px] leading-[1.04] tracking-[-0.045em] text-balance" id="nf-heading">{text.heading}.</h1>
+      <p class="mt-[22px] mx-auto max-w-[32em] text-base tab:text-lg text-muted text-balance" id="nf-text">{text.text}</p>
+      <div class="inline-flex flex-wrap tab:flex-nowrap justify-center items-center gap-3.5 max-w-full mt-11 px-[18px] py-3.5 rounded-[10px] bg-surface shadow-[inset_0_0_0_1px_var(--line-strong),0_30px_60px_-30px_var(--drop)]" aria-hidden="true">
+        <span class="gauge"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
+        <code class="font-mono text-sm leading-[normal] text-ink text-left wrap-anywhere" id="nf-path">/</code>
+        <em class="font-mono font-medium text-xs leading-[normal] not-italic text-caution whitespace-nowrap" id="nf-unknown">{unknown}</em>
       </div>
-    </div>
+      <div class="flex justify-center flex-wrap gap-2.5 mt-10">
+        <a class="key primary" href="/" id="nf-home">{text.home}</a>
+        <a class="key" href="/guide" id="nf-guide">{text.guide}</a>
+      </div>
+    </header>
   </div>
 </Layout>
 
 <script is:inline define:vars={{ texts }}>
   const lang = location.pathname.split('/')[1];
+  document.getElementById('nf-path').textContent = decodeURIComponent(location.pathname);
   const text = texts[lang];
   if (text && lang !== 'en') {
     document.documentElement.lang = lang;
     document.title = text.title;
-    document.getElementById('nf-heading').textContent = text.heading;
+    document.getElementById('nf-heading').textContent = text.heading + '.';
     document.getElementById('nf-text').textContent = text.text;
+    document.getElementById('nf-unknown').textContent = text.unknown;
     const home = document.getElementById('nf-home');
     home.textContent = text.home;
     home.setAttribute('href', text.homeHref);
