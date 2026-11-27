@@ -243,6 +243,7 @@ const fr: Dict = {
     label: "Guide d'utilisation",
     previous: '← Précédent',
     next: 'Suivant →',
+    onThisPage: "Sur cette page",
   },
   notFound: {
     title: 'Page introuvable - S.O.K',

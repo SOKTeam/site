@@ -244,6 +244,7 @@ const en = {
     label: 'User guide',
     previous: '← Previous',
     next: 'Next →',
+    onThisPage: "On this page",
   },
   notFound: {
     title: 'Page not found - S.O.K',

@@ -243,6 +243,7 @@ const pl: Dict = {
     label: 'Przewodnik',
     previous: '← Poprzednia',
     next: 'Następna →',
+    onThisPage: "Na tej stronie",
   },
   notFound: {
     title: 'Nie znaleziono strony - S.O.K',

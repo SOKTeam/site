@@ -243,6 +243,7 @@ const es: Dict = {
     label: 'Guía de uso',
     previous: '← Anterior',
     next: 'Siguiente →',
+    onThisPage: "En esta página",
   },
   notFound: {
     title: 'Página no encontrada - S.O.K',

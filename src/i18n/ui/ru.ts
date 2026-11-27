@@ -243,6 +243,7 @@ const ru: Dict = {
     label: 'Руководство',
     previous: '← Назад',
     next: 'Далее →',
+    onThisPage: "На этой странице",
   },
   notFound: {
     title: 'Страница не найдена - S.O.K',
