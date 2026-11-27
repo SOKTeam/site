@@ -201,6 +201,7 @@ const pl: Dict = {
     latest: 'Najnowsza',
     notes: 'Informacje o wydaniu',
     noInstaller: 'Brak instalatora',
+    cols: ["Wersja", "Data", "Pobieranie"],
   },
   roadmap: {
     title: 'Plan rozwoju - S.O.K',

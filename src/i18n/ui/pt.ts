@@ -202,6 +202,7 @@ const pt: Dict = {
     latest: 'Mais recente',
     notes: 'Notas de versão',
     noInstaller: 'Sem instalador',
+    cols: ["Versão", "Data", "Transferências"],
   },
   roadmap: {
     title: 'Roteiro - S.O.K',

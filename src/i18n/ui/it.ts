@@ -201,6 +201,7 @@ const it: Dict = {
     latest: 'Ultima',
     notes: 'Note di rilascio',
     noInstaller: 'Nessun installer',
+    cols: ["Versione", "Data", "Download"],
   },
   roadmap: {
     title: 'Roadmap - S.O.K',

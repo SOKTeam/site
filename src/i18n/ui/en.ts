@@ -204,6 +204,7 @@ const en = {
     latest: 'Latest',
     notes: 'Release notes',
     noInstaller: 'No installer',
+    cols: ["Version", "Date", "Downloads"],
   },
   roadmap: {
     title: 'Roadmap - S.O.K',

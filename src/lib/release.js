@@ -3,6 +3,9 @@
 // Falls back to known-good values if the API is unreachable during the build.
 
 const REPO = 'SOKTeam/S.O.K';
+// A token, when the build has one, lifts the limit of 60 calls an hour.
+const TOKEN = process.env.GITHUB_TOKEN;
+const HEADERS = { Accept: 'application/vnd.github+json', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
 
 const FALLBACK = {
   version: '1.5.0',
@@ -57,7 +60,7 @@ export function getLatestRelease() {
 async function loadLatestRelease() {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json' },
+      headers: HEADERS,
     });
     if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
 
@@ -88,7 +91,7 @@ export function getAllReleases() {
 async function loadAllReleases() {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {
-      headers: { Accept: 'application/vnd.github+json' },
+      headers: HEADERS,
     });
     if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
 

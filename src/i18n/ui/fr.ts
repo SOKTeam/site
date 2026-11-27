@@ -201,6 +201,7 @@ const fr: Dict = {
     latest: 'Dernière',
     notes: 'Notes de version',
     noInstaller: 'Pas d’installateur',
+    cols: ["Version", "Date", "Téléchargements"],
   },
   roadmap: {
     title: 'Roadmap - S.O.K',

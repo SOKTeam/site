@@ -1,111 +1,54 @@
 ---
+// The release archive: one row per published version, its date, its
+// downloads by type and its notes. The only page with version numbers.
 import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
 import { getAllReleases } from '../lib/release.js';
-
 import { langOf, LOCALES } from '../i18n/config';
-import { fill, rich, t } from '../i18n';
+import { rich, t } from '../i18n';
 
 // Pulled from the GitHub releases list at build time.
 const releases = await getAllReleases();
 const lang = langOf(Astro.url.pathname);
-const text = t(lang).releases;
-
-const dateFormatter = new Intl.DateTimeFormat(LOCALES[lang], {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
-
-const formatDate = (iso) => (iso ? dateFormatter.format(new Date(iso)) : '');
+const all = t(lang);
+const text = all.releases;
+const dateFormatter = new Intl.DateTimeFormat(LOCALES[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+const formatDate = (iso: string) => (iso ? dateFormatter.format(new Date(iso)) : '');
+// The last word of the heading is the muted one: "Anciennes <versions.>".
+const cut = text.heading.lastIndexOf(' ');
+const heading = cut < 0 ? `${text.heading}.` : `${text.heading.slice(0, cut)} <span>${text.heading.slice(cut + 1)}.</span>`;
+const downloads = (r: any) => [
+  r.windows && ['Windows .exe', r.windows.url],
+  r.macos && ['macOS .dmg', r.macos.url],
+  r.linux?.x86_64 && ['Linux Intel/AMD', r.linux.x86_64.url],
+  r.linux?.aarch64 && ['Linux ARM', r.linux.aarch64.url],
+].filter(Boolean) as [string, string][];
+// The columns of the table; on phones, version and date share a line.
+const cols = 'grid-cols-[minmax(0,1fr)_auto] tab:grid-cols-[170px_190px_minmax(0,1fr)_auto] gap-x-7 gap-y-2 items-baseline';
 ---
 
-<Layout
-  title={text.title}
-  description={text.description}
->
-  <div class="pt-32 pb-20">
-    <div class="container mx-auto px-4">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center text-[var(--color-text)] tracking-tight">
-        {text.heading}
-      </h1>
-      <p class="text-lg text-[var(--color-secondary)] mb-16 text-center max-w-2xl mx-auto">
-        <Fragment set:html={rich(text.intro, lang, "underline hover:text-[var(--color-text)] transition-colors")} />
-      </p>
+<Layout title={text.title} description={text.description}>
+  <PageHead label={all.chrome.res.releases} title={heading} lead={rich(text.intro, lang)} tight />
 
+  <main class="pb-30">
+    <div class="wrap">
       {releases.length === 0 ? (
-        <p class="text-center text-[var(--color-secondary)]">
-          <Fragment set:html={rich(text.unavailable, lang, "underline hover:text-[var(--color-text)] transition-colors")} />
-        </p>
+        <p class="text-center text-muted [&_a]:text-ink [&_a]:underline" set:html={rich(text.unavailable, lang)} />
       ) : (
-        <div class="max-w-3xl mx-auto space-y-4">
-          {releases.map((release, index) => (
-            <div class="glass-panel p-6 rounded-[var(--radius-default)] flex flex-col sm:flex-row sm:items-center gap-4">
-              <div class="flex-1">
-                <div class="flex items-center gap-3 flex-wrap">
-                  <h2 class="text-xl font-bold text-[var(--color-text)]">
-                    {fill(text.version, { version: release.version })}
-                  </h2>
-                  {index === 0 && (
-                    <span class="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-[var(--color-green)]/15 text-[var(--color-green)]">
-                      {text.latest}
-                    </span>
-                  )}
-                </div>
-                <p class="text-sm text-[var(--color-tertiary)] mt-1">
-                  {formatDate(release.date)}
-                </p>
-                <a
-                  href={release.notesUrl}
-                  class="text-sm text-[var(--color-secondary)] underline hover:text-[var(--color-text)] transition-colors mt-1 inline-block"
-                >
-                  {text.notes}
-                </a>
-              </div>
-
-              {release.windows || release.macos || release.linux ? (
-                <div class="shrink-0 flex flex-col sm:items-end gap-2">
-                  {release.windows && (
-                    <a
-                      href={release.windows.url}
-                      class="py-2.5 px-5 bg-[var(--color-text)] text-[var(--color-bg)] rounded-full font-bold text-center text-sm hover:opacity-90 transition-opacity"
-                    >
-                      Windows .exe <span class="font-medium opacity-70">• {release.windows.size}</span>
-                    </a>
-                  )}
-                  {release.macos && (
-                    <a
-                      href={release.macos.url}
-                      class="py-2.5 px-5 bg-[var(--color-text)] text-[var(--color-bg)] rounded-full font-bold text-center text-sm hover:opacity-90 transition-opacity"
-                    >
-                      macOS .dmg <span class="font-medium opacity-70">• {release.macos.size}</span>
-                    </a>
-                  )}
-                  {release.linux?.x86_64 && (
-                    <a
-                      href={release.linux.x86_64.url}
-                      class="py-2.5 px-5 bg-[var(--color-text)] text-[var(--color-bg)] rounded-full font-bold text-center text-sm hover:opacity-90 transition-opacity"
-                    >
-                      Linux Intel/AMD <span class="font-medium opacity-70">• {release.linux.x86_64.size}</span>
-                    </a>
-                  )}
-                  {release.linux?.aarch64 && (
-                    <a
-                      href={release.linux.aarch64.url}
-                      class="py-2.5 px-5 bg-[var(--color-text)] text-[var(--color-bg)] rounded-full font-bold text-center text-sm hover:opacity-90 transition-opacity"
-                    >
-                      Linux ARM <span class="font-medium opacity-70">• {release.linux.aarch64.size}</span>
-                    </a>
-                  )}
-                </div>
-              ) : (
-                <span class="shrink-0 py-2.5 px-5 text-sm text-[var(--color-tertiary)] border border-[var(--color-separator)] rounded-full">
-                  {text.noInstaller}
-                </span>
-              )}
+        <div class="max-w-[980px] mx-auto" role="table" aria-label={text.heading}>
+          <div class={`hidden tab:grid ${cols} pb-3.5 border-b border-line-strong font-semibold text-[11px] leading-none tracking-[0.12em] uppercase text-faint`} role="row">{text.cols.map((c) => <span role="columnheader">{c}</span>)}<span role="columnheader"></span></div>
+          {releases.map((r, i) => (
+            <div class:list={[`relative grid ${cols} py-[22px] border-b border-line`, { "tab:before:absolute tab:before:-left-6 tab:before:top-[26px] tab:before:size-1.5 tab:before:rounded-full tab:before:bg-accent": i === 0 }]} role="row">
+              <span class="flex items-baseline gap-2.5 font-semibold text-[22px] leading-none tracking-[-0.025em]" role="cell">{r.version}{i === 0 && <em class="font-mono font-medium text-[11px] not-italic tracking-normal text-accent-text">{text.latest}</em>}</span>
+              <span class="font-mono text-[13px] text-muted text-right tab:text-left" role="cell">{formatDate(r.date)}</span>
+              <span class="col-span-2 tab:col-span-1 flex flex-wrap gap-x-[18px] gap-y-1.5 text-[13.5px]" role="cell">
+                {downloads(r).length ? downloads(r).map(([label, href]) => <a class="text-ink hover:text-accent-text" href={href}>{label}</a>) : <span class="text-faint">{text.noInstaller}</span>}
+              </span>
+              <a class="col-span-2 tab:col-span-1 text-[13.5px] whitespace-nowrap text-ink underline decoration-line-strong underline-offset-[3px] hover:text-accent-text" href={r.notesUrl} role="cell">{text.notes}</a>
             </div>
           ))}
         </div>
       )}
     </div>
-  </div>
+  </main>
 </Layout>

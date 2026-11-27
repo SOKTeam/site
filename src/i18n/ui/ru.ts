@@ -201,6 +201,7 @@ const ru: Dict = {
     latest: 'Последняя',
     notes: 'Примечания к выпуску',
     noInstaller: 'Нет установщика',
+    cols: ["Версия", "Дата", "Загрузки"],
   },
   roadmap: {
     title: 'Планы - S.O.K',
