@@ -211,21 +211,18 @@ const en = {
     description:
       'What is available, in progress and planned for S.O.K, the free media organizer for movies, TV shows, music, books and games.',
     heading: 'Development Roadmap',
+    h1: ["Development", "roadmap."],
+    lead: "What is available, in progress and planned for S.O.K.",
     available: 'Available',
     next: 'Next',
     later: 'Later',
     // Same content as the Roadmap section of the S.O.K README.
     availableItems: [
-      'Movies, TV shows, music, books and games',
-      'Windows, macOS (Apple Silicon) and Linux (AppImage) apps',
-      'Built-in updates',
-      'Automatic detection of the media type',
-      'A more reliable "Ready" status: the title and year must match',
-      'History of renamed files, with undo',
-      'Move, hard link or copy; subtitles follow their video',
-      'S.O.K Server: a Docker image with a web interface in the look of the app (light, orange and dark themes), hard links by default, several destination folders per media type, files already processed left out',
-      'S.O.K Server sorts new files automatically once downloaded, then notifies Discord, Jellyfin, Plex, a webhook or a script',
-      'A live demo of S.O.K Server on the website',
+      "Movies, TV shows, music, books and games, recognized automatically",
+      "Apps for Windows, macOS (Apple Silicon) and Linux, with built-in updates",
+      "A reliable “Ready” status and a history with undo; move, hard link or copy, and subtitles follow their video",
+      "S.O.K Server: a Docker image with a web interface that sorts new files on its own and tells Discord, Jellyfin, Plex, a webhook or a script",
+      "A live demo of S.O.K Server on the site",
     ],
     nextItems: [
       'S.O.K Server: a new season joins the series already in your library, even when its folder is named differently',

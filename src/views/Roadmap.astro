@@ -1,60 +1,51 @@
 ---
-import Layout from "../layouts/BaseLayout.astro";
-import { langOf } from "../i18n/config";
-import { t } from "../i18n";
+// The roadmap: available, next and later, as calm lines. An item that
+// starts with "S.O.K Server:" or another short prefix gets a small tag.
+// Same content as the Roadmap section of the S.O.K README.
+import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { langOf } from '../i18n/config';
+import { t } from '../i18n';
 
 const text = t(langOf(Astro.url.pathname)).roadmap;
-// Same content as the Roadmap section of the S.O.K README.
 const stages = [
-  {
-    title: text.available,
-    dot: "bg-[var(--color-green)]",
-    items: text.availableItems,
-  },
-  {
-    title: text.next,
-    dot: "bg-[var(--color-bg)] border-2 border-[var(--color-accent)]",
-    items: text.nextItems,
-  },
-  {
-    title: text.later,
-    dot: "bg-[var(--color-bg)] border-2 border-[var(--color-tertiary)]",
-    items: text.laterItems,
-  },
-];---
+  { key: 'now', title: text.available, items: text.availableItems },
+  { key: 'next', title: text.next, items: text.nextItems },
+  { key: 'later', title: text.later, items: text.laterItems },
+];
+// "S.O.K Server: a new season…" → tag "Server", text "A new season…".
+function split(item: string) {
+  const m = item.match(/^([^:]{3,22}?)\s?:\s(.+)$/);
+  if (!m) return { tag: '', text: item };
+  return { tag: m[1] === 'S.O.K Server' ? 'Server' : m[1], text: m[2].charAt(0).toUpperCase() + m[2].slice(1) };
+}
+---
 
-<Layout
-  title={text.title}
-  description={text.description}
->
-  <div class="pt-32 pb-20">
-    <div class="container mx-auto px-4">
-      <h1 class="text-4xl font-bold mb-12 text-center text-[var(--color-text)]">
-        {text.heading}
-      </h1>
+<Layout title={text.title} description={text.description}>
+  <PageHead label={t(langOf(Astro.url.pathname)).chrome.res.roadmap} title={`${text.h1[0]} <span>${text.h1[1]}</span>`} lead={text.lead} tight />
 
-      <div class="max-w-3xl mx-auto space-y-8">
-        {
-          stages.map((stage) => (
-            <div class="relative pl-8 border-l-2 border-[var(--color-separator)]">
-              <div
-                class={`absolute -left-[9px] top-0 w-4 h-4 rounded-full ${stage.dot}`}
-              />
-              <h3 class="text-xl font-bold text-[var(--color-text)] mb-2">
-                {stage.title}
-              </h3>
-              {stage.intro && (
-                <p class="text-[var(--color-secondary)] mb-2">{stage.intro}</p>
-              )}
-              <ul class="list-disc pl-5 space-y-1 text-[var(--color-secondary)]">
-                {stage.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
+  <main class="pb-30">
+    <div class="wrap max-w-[1000px]!">
+      {stages.map((stage) => (
+        <section class="grid tab:grid-cols-[240px_minmax(0,1fr)] gap-5 tab:gap-x-12 py-8 tab:py-10 border-t border-line-strong last:border-b">
+          <div class="tab:sticky tab:top-8 self-start">
+            <h2 class="flex items-center gap-3 font-[650] text-[30px] leading-[1.1] tracking-[-0.035em]">
+              <i class:list={['flex-none size-2.5 rounded-full', stage.key === 'now' ? 'bg-accent' : stage.key === 'next' ? 'shadow-[inset_0_0_0_2px_var(--accent)]' : 'shadow-[inset_0_0_0_2px_var(--faint)]']} aria-hidden="true"></i>{stage.title}
+            </h2>
+            <span class="block mt-2.5 ml-[22px] font-mono text-xs text-faint">{stage.items.length}</span>
+          </div>
+          <ul>
+            {stage.items.map((item) => {
+              const { tag, text: rest } = split(item);
+              return (
+                <li class:list={['flex flex-col tab:flex-row tab:items-baseline gap-1 tab:gap-3.5 py-[13px] first:pt-1 border-b border-line last:border-b-0 text-base', stage.key === 'later' ? 'text-muted' : 'text-ink']}>
+                  <em class="flex-none tab:w-[78px] font-mono font-medium text-[11px] not-italic text-faint empty:hidden tab:empty:block">{tag}</em><span>{rest}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
-  </div>
+  </main>
 </Layout>
