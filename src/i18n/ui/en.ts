@@ -254,6 +254,81 @@ const en = {
     home: 'Back to home',
     guide: 'Read the guide',
   },
+  chrome: {
+    "home": "S.O.K, home",
+    "media": "Media",
+    "features": "Features",
+    "guide": "Guide",
+    "resources": "Resources",
+    "download": "Download",
+    "language": "Language",
+    "github": "Code on GitHub",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Main menu",
+    "chapters": "Chapters",
+    "languages": "Languages",
+    "mediaWords": [
+      "Movies",
+      "TV shows",
+      "Music",
+      "Books",
+      "Games"
+    ],
+    "dl": {
+      "yours": "Your system",
+      "mac": "For Apple Silicon Macs.",
+      "win": "An installer for Windows 10 and 11.",
+      "linux": "An AppImage, nothing to install.",
+      "nasTitle": "On a NAS",
+      "nas": "S.O.K sorts on its own and tells Jellyfin.",
+      "demoTitle": "Without installing anything",
+      "demo": "The demo runs in your browser.",
+      "tryDemo": "Try the demo",
+      "allVersions": "All versions"
+    },
+    "res": {
+      "learn": "Learn",
+      "develop": "Develop",
+      "follow": "Follow",
+      "guideSub": "Install, set up, sort",
+      "formats": "Output formats",
+      "formatsSub": "Every name, your way",
+      "featuresSub": "Everything S.O.K does",
+      "docs": "Docs",
+      "docsSub": "Python API reference",
+      "source": "Source code",
+      "sourceSub": "GitHub, MIT license",
+      "issues": "Report a problem",
+      "issuesSub": "GitHub issues",
+      "roadmap": "Roadmap",
+      "roadmapSub": "What comes next",
+      "releases": "Releases",
+      "releasesSub": "The notes of every version",
+      "downloadAll": "Download",
+      "downloadSub": "Every file, every system",
+      "team": "S.O.K is a SOKTeam project.",
+      "teamSoon": "website coming"
+    },
+    "sheet": {
+      "featuresSmall": "5 media",
+      "guideSmall": "8 languages",
+      "downloadSmall": "4 ways",
+      "demo": "The demo",
+      "releasesSmall": "history",
+      "teamLine": "A SOKTeam project"
+    },
+    "foot": {
+      "tagline": "Movies, TV shows, music, books and games, sorted for Plex, Jellyfin and Kodi.",
+      "team": "A SOKTeam project",
+      "help": "Help",
+      "code": "Code",
+      "nas": "On a NAS",
+      "demo": "The demo",
+      "license": "MIT license",
+      "credits": "© {year} SOKTeam. Posters and details come from TMDB, TVDB, MusicBrainz, Open Library and IGDB. S.O.K is not endorsed or certified by these services."
+    }
+  },
 };
 
 export default en;

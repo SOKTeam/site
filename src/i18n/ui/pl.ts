@@ -253,6 +253,81 @@ const pl: Dict = {
     home: 'Wróć na stronę główną',
     guide: 'Przeczytaj przewodnik',
   },
+  chrome: {
+    "home": "S.O.K, strona główna",
+    "media": "Media",
+    "features": "Funkcje",
+    "guide": "Przewodnik",
+    "resources": "Zasoby",
+    "download": "Pobierz",
+    "language": "Język",
+    "github": "Kod na GitHubie",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "menu": "Menu główne",
+    "chapters": "Rozdziały",
+    "languages": "Języki",
+    "mediaWords": [
+      "Filmy",
+      "Seriale",
+      "Muzyka",
+      "Książki",
+      "Gry"
+    ],
+    "dl": {
+      "yours": "Twój system",
+      "mac": "Dla Maców z Apple Silicon.",
+      "win": "Instalator dla Windows 10 i 11.",
+      "linux": "AppImage, bez instalacji.",
+      "nasTitle": "Na serwerze NAS",
+      "nas": "S.O.K porządkuje sam i powiadamia Jellyfin.",
+      "demoTitle": "Bez instalowania czegokolwiek",
+      "demo": "Demo działa w przeglądarce.",
+      "tryDemo": "Wypróbuj demo",
+      "allVersions": "Wszystkie wersje"
+    },
+    "res": {
+      "learn": "Nauka",
+      "develop": "Rozwój",
+      "follow": "Śledzenie",
+      "guideSub": "Instalacja, ustawienia, porządki",
+      "formats": "Formaty wyjściowe",
+      "formatsSub": "Każda nazwa po swojemu",
+      "featuresSub": "Wszystko, co robi S.O.K",
+      "docs": "Docs",
+      "docsSub": "Dokumentacja API Pythona",
+      "source": "Kod źródłowy",
+      "sourceSub": "GitHub, licencja MIT",
+      "issues": "Zgłoś problem",
+      "issuesSub": "Zgłoszenia na GitHubie",
+      "roadmap": "Plan rozwoju",
+      "roadmapSub": "Co będzie dalej",
+      "releases": "Wersje",
+      "releasesSub": "Informacje o każdej wersji",
+      "downloadAll": "Pobieranie",
+      "downloadSub": "Wszystkie pliki, wszystkie systemy",
+      "team": "S.O.K to projekt SOKTeam.",
+      "teamSoon": "strona w przygotowaniu"
+    },
+    "sheet": {
+      "featuresSmall": "5 rodzajów mediów",
+      "guideSmall": "8 języków",
+      "downloadSmall": "4 sposoby",
+      "demo": "Demo",
+      "releasesSmall": "historia",
+      "teamLine": "Projekt SOKTeam"
+    },
+    "foot": {
+      "tagline": "Filmy, seriale, muzyka, książki i gry, uporządkowane dla Plex, Jellyfin i Kodi.",
+      "team": "Projekt SOKTeam",
+      "help": "Pomoc",
+      "code": "Kod",
+      "nas": "Na serwerze NAS",
+      "demo": "Demo",
+      "license": "Licencja MIT",
+      "credits": "© {year} SOKTeam. Plakaty i opisy pochodzą z TMDB, TVDB, MusicBrainz, Open Library i IGDB. S.O.K nie jest wspierany ani certyfikowany przez te serwisy."
+    }
+  },
 };
 
 export default pl;

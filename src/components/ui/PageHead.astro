@@ -1,0 +1,20 @@
+---
+// The head of an inner page: a small label, a two-tone title, a lead.
+// `title` and `lead` may hold HTML (a muted <span>, a link).
+interface Props {
+  label: string;
+  title: string;
+  lead?: string;
+  // less space under the head, for pages that start with a table or a block
+  tight?: boolean;
+}
+const { label, title, lead, tight = false } = Astro.props;
+---
+
+<div class="wrap">
+  <header class:list={['phead text-center pt-14 tab:pt-24', tight ? 'pb-12 tab:pb-[72px]' : 'pb-[72px] tab:pb-28']}>
+    <p class="label">{label}</p>
+    <h1 class="mt-4 font-[650] text-[44px] tab:text-[72px] leading-[1.02] tracking-[-0.045em] text-balance" set:html={title} />
+    {lead && <p class="mt-[22px] mx-auto max-w-[34em] text-base tab:text-lg text-muted text-balance [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px] [&_a:hover]:text-accent-text" set:html={lead} />}
+  </header>
+</div>

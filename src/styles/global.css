@@ -1,48 +1,95 @@
+/* The S.O.K identity (SOKTeam art direction) for Tailwind: the colours are
+   CSS variables that follow the system (dark first, light when asked) and
+   become the Tailwind theme (bg-surface, text-muted, font-mono…). Pages are
+   written with utility classes; what would be unreadable as classes lives
+   in a few small files next to this one. */
 @import "tailwindcss";
 
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+@property --lit { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0); }
+
+:root {
+  --bg: #080808; --surface: #121211; --raised: #1a1a19; --key: #2e2d2a; --key-hover: #353431;
+  --line: rgba(255,255,255,0.07); --line-strong: rgba(255,255,255,0.14); --hi: rgba(255,255,255,0.08);
+  --ink: #f3f2ef; --muted: #a9a7a1; --faint: #8e8c86;
+  --accent: #fb6048; --accent-hover: #ff7259; --on-accent: #1f0702; --accent-text: #fb6048; --caution: #ffb86c;
+  --halo: 0.5; --drop: rgba(0,0,0,0.85); --wall-dim: 0.78; --scrim: rgba(0,0,0,0.45);
+  --ui: "Geist", "SF Pro Text", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f3ef; --surface: #ffffff; --raised: #ecebe6; --key: #e6e5e0; --key-hover: #deddd7;
+    --line: rgba(27,27,25,0.08); --line-strong: rgba(27,27,25,0.18); --hi: rgba(255,255,255,0.7);
+    --ink: #1b1b19; --muted: #5d5c57; --faint: #6b6a64; --accent-text: #c2381f; --caution: #a3470f;
+    --halo: 0.3; --drop: rgba(60,40,20,0.3); --wall-dim: 1; --scrim: rgba(27,27,25,0.18); color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-key: var(--key);
+  --color-key-hover: var(--key-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hi: var(--hi);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-caution: var(--caution);
+  --color-drop: var(--drop);
+  --color-scrim: var(--scrim);
+  --font-sans: var(--ui);
+  --font-ui: var(--ui);
+  --font-mono: var(--mono);
+}
+@theme {
+  /* The breakpoints of the design: phone, the burger, the narrow desktop. */
+  --breakpoint-tab: 47.5rem;
+  --breakpoint-nav: 56.25rem;
+  --breakpoint-mid: 60rem;
+  --breakpoint-wide: 68.75rem;
+}
+
 @layer base {
-  *, ::before, ::after {
-    @apply transition-colors duration-300 ease-in-out;
-  }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  /* Two-tone titles: the second part is muted. */
+  h1 span, h2 span, h3 span { color: var(--muted); }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .glass-panel {
-    @apply backdrop-blur-xl border border-[var(--color-separator)];
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.8s ease-out forwards;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .anim-delay-100 { animation-delay: 100ms; }
-  .anim-delay-200 { animation-delay: 200ms; }
-  .anim-delay-300 { animation-delay: 300ms; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+@layer components {
+  /* The page column. */
+  .wrap { max-width: 1280px; margin-inline: auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  /* The small uppercase label above a title. */
+  .label { font: 600 11px/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0; }
+  /* Keys: 1px, lit from above. Also built by the scripts of the home page. */
+  .key { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--ui); padding: 15px 18px; border-radius: 10px; border: 0; cursor: pointer;
+    background: var(--key); color: var(--ink); box-shadow: inset 0 1px 0 var(--hi), 0 1px 0 rgba(0,0,0,0.35); white-space: nowrap; }
+  .key:hover { background: var(--key-hover); }
+  .key:active { transform: scale(0.985); }
+  .key.primary { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 1px 0 rgba(0,0,0,0.35); }
+  .key.primary:hover { background: var(--accent-hover); }
+  .key.small { padding: 9px 12px; font-size: 13px; border-radius: 8px; }
+  /* The confidence gauge: five notches. Also built by the scripts. */
+  .gauge { display: inline-flex; gap: 2px; vertical-align: -1px; }
+  .gauge i { width: 2.5px; height: 11px; border-radius: 1px; background: var(--accent); }
+  .gauge i.off { background: var(--line-strong); }
+  .gauge.mid i:not(.off) { background: var(--caution); }
+  /* Panels that fade in when JS adds .open, and fade out before hiding. */
+  .reveal { opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 220ms; }
+  .reveal.fade { transform: none; }
+  .reveal.open { opacity: 1; visibility: visible; transform: none; transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.8,.2,1); }
+  @media (prefers-reduced-motion: reduce) { .key:active { transform: none; } .reveal { transition: none !important; } }
 }

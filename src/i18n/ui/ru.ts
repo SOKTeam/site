@@ -253,6 +253,81 @@ const ru: Dict = {
     home: 'На главную',
     guide: 'Читать руководство',
   },
+  chrome: {
+    "home": "S.O.K, главная",
+    "media": "Медиа",
+    "features": "Возможности",
+    "guide": "Руководство",
+    "resources": "Ресурсы",
+    "download": "Скачать",
+    "language": "Язык",
+    "github": "Код на GitHub",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "menu": "Главное меню",
+    "chapters": "Разделы",
+    "languages": "Языки",
+    "mediaWords": [
+      "Фильмы",
+      "Сериалы",
+      "Музыка",
+      "Книги",
+      "Игры"
+    ],
+    "dl": {
+      "yours": "Ваша система",
+      "mac": "Для Mac на Apple Silicon.",
+      "win": "Установщик для Windows 10 и 11.",
+      "linux": "AppImage, без установки.",
+      "nasTitle": "На NAS",
+      "nas": "S.O.K сам наводит порядок и сообщает Jellyfin.",
+      "demoTitle": "Ничего не устанавливая",
+      "demo": "Демо работает в браузере.",
+      "tryDemo": "Открыть демо",
+      "allVersions": "Все версии"
+    },
+    "res": {
+      "learn": "Изучить",
+      "develop": "Разработка",
+      "follow": "Следить",
+      "guideSub": "Установка, настройка, порядок",
+      "formats": "Форматы имён",
+      "formatsSub": "Каждое имя — как вам удобно",
+      "featuresSub": "Всё, что умеет S.O.K",
+      "docs": "Docs",
+      "docsSub": "Справочник Python API",
+      "source": "Исходный код",
+      "sourceSub": "GitHub, лицензия MIT",
+      "issues": "Сообщить о проблеме",
+      "issuesSub": "Issues на GitHub",
+      "roadmap": "Планы",
+      "roadmapSub": "Что будет дальше",
+      "releases": "Версии",
+      "releasesSub": "Заметки к каждой версии",
+      "downloadAll": "Загрузка",
+      "downloadSub": "Все файлы, все системы",
+      "team": "S.O.K — проект SOKTeam.",
+      "teamSoon": "сайт скоро"
+    },
+    "sheet": {
+      "featuresSmall": "5 типов медиа",
+      "guideSmall": "8 языков",
+      "downloadSmall": "4 способа",
+      "demo": "Демо",
+      "releasesSmall": "история",
+      "teamLine": "Проект SOKTeam"
+    },
+    "foot": {
+      "tagline": "Фильмы, сериалы, музыка, книги и игры, разложенные для Plex, Jellyfin и Kodi.",
+      "team": "Проект SOKTeam",
+      "help": "Помощь",
+      "code": "Код",
+      "nas": "На NAS",
+      "demo": "Демо",
+      "license": "Лицензия MIT",
+      "credits": "© {year} SOKTeam. Постеры и описания взяты из TMDB, TVDB, MusicBrainz, Open Library и IGDB. S.O.K не одобрен и не сертифицирован этими сервисами."
+    }
+  },
 };
 
 export default ru;

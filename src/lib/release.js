@@ -5,22 +5,22 @@
 const REPO = 'SOKTeam/S.O.K';
 
 const FALLBACK = {
-  version: '1.3.0',
+  version: '1.5.0',
   windows: {
-    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.3.0/SOK_Setup_v1.3.0.exe',
+    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Setup_v1.5.0.exe',
     size: '32 MB',
   },
   macos: {
-    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.3.0/SOK_macOS_v1.3.0.dmg',
+    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_macOS_v1.5.0.dmg',
     size: '50 MB',
   },
   linux: {
     x86_64: {
-      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.3.0/SOK_Linux_v1.3.0_x86_64.AppImage',
+      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_x86_64.AppImage',
       size: '69 MB',
     },
     aarch64: {
-      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.3.0/SOK_Linux_v1.3.0_aarch64.AppImage',
+      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_aarch64.AppImage',
       size: '66 MB',
     },
   },
@@ -47,7 +47,14 @@ function platformAssets(assets = []) {
   };
 }
 
-export async function getLatestRelease() {
+// Asked once per build: every page shows the download links in its header.
+let latest;
+export function getLatestRelease() {
+  latest ??= loadLatestRelease();
+  return latest;
+}
+
+async function loadLatestRelease() {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -72,7 +79,13 @@ export async function getLatestRelease() {
 
 // Fetches every published release so the archive page can list past versions.
 // Drafts and pre-releases are kept out; returns [] if the API is unreachable.
-export async function getAllReleases() {
+let every;
+export function getAllReleases() {
+  every ??= loadAllReleases();
+  return every;
+}
+
+async function loadAllReleases() {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {
       headers: { Accept: 'application/vnd.github+json' },
