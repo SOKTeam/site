@@ -4,7 +4,7 @@ description: Renommez vos épisodes et rangez-les dans des dossiers de série et
 order: 2
 ---
 
-La page **Séries** prend un dossier d'épisodes et en fait une bibliothèque rangée par série et par saison.
+La page **Séries** prend des épisodes, d'une série ou de plusieurs, et en fait une bibliothèque rangée par série et par saison.
 
 ## Avant de commencer
 
@@ -16,40 +16,31 @@ S.O.K trouve le numéro de saison et d'épisode dans chaque nom de fichier. Les 
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Les fichiers sans numéro de saison et d'épisode gardent leur nom d'origine.
+Un fichier dont S.O.K ne sait pas lire le nom peut être décrit dans [Réglages → Formats d'entrée](/fr/guide/settings#formats-dentrée).
 
 **Formats pris en charge :** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Étape par étape
 
-### 1. Ajoutez vos dossiers sources
+### 1. Ajoutez vos épisodes
 
-Glissez-déposez un ou plusieurs dossiers sur **Dossiers sources**, ou cliquez sur la zone pour les choisir. S.O.K parcourt aussi les sous-dossiers.
+Déposez un ou plusieurs dossiers sur la fenêtre, ou cliquez sur **Choisir un dossier**. S.O.K regarde aussi dans les sous-dossiers. Il regroupe les épisodes par série : un dossier de téléchargements avec plusieurs séries convient très bien, la phrase sous le titre indique alors *Répartis dans 2 séries.*
 
-Le titre de l'aperçu indique combien de fichiers ont été trouvés, par exemple *Aperçu (10 fichiers de Season 1)*.
+### 2. Vérifiez chaque série
 
-### 2. Choisissez la série
+Chaque série est une ligne : son affiche, son titre, ses saisons et son nombre d'épisodes (*Saison 1 · 3 épisodes*). Sous la série choisie, ses épisodes sont listés avec leur nouveau nom (*S01E01 Chute libre*) et ce que chaque fichier était.
 
-S.O.K lit le nom du premier fichier, devine la série et choisit tout seul le premier résultat de la recherche.
+La scène montre l'affiche de la série et, pour chaque saison, un carré par épisode : ceux que vous avez sont allumés, par exemple *3 épisodes trouvés sur 7*.
 
-Si ce n'est pas la bonne série :
-
-1. Tapez son nom dans le champ de recherche. La recherche démarre à partir de 2 caractères.
-2. Cliquez sur le bon résultat dans la liste. L'affiche et l'année aident à distinguer les remakes.
-
-Une fois la série choisie, S.O.K télécharge la liste de ses épisodes. Le message *Chargement des épisodes...* s'affiche un instant.
+Si S.O.K n'est pas sûr de la série, ou n'a rien trouvé, la scène demande **Quelle série est-ce ?** Tapez le titre et cliquez sur le bon résultat (vérifiez l'année pour distinguer les remakes). **Ce n'est pas ça** relance la recherche pour une série fausse, et **Laisser ce fichier** la retire de la liste : ses fichiers restent là où ils sont.
 
 ### 3. Choisissez la destination
 
-Glissez-déposez un dossier sur **Destination**, ou cliquez dessus pour le choisir. C'est en général la racine de votre bibliothèque de séries (par exemple `D:\Médias\Séries`).
+La destination des séries est celle de [Réglages → Destinations](/fr/guide/settings#destinations), en général la racine de votre bibliothèque de séries (par exemple `D:\Médias\Séries`). Pour la changer, cliquez sur **Changer de dossier** en bas.
 
-### 4. Vérifiez l'aperçu
+### 4. Rangez
 
-Le panneau **Aperçu** montre le nom actuel de chaque fichier et son nouveau nom. Seuls les 15 premiers fichiers sont listés ; une ligne comme *+ 12 autres...* résume le reste.
-
-### 5. Rangez
-
-Cliquez sur **Organiser les fichiers**, puis confirmez. Une barre de progression montre chaque fichier au fur et à mesure.
+Cliquez sur **Ranger les épisodes** (<kbd>Cmd</kbd>+<kbd>R</kbd> sur Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> sur Windows et Linux). Il n'y a pas de confirmation : la liste montre chaque fichier pendant qu'il bouge, et **Arrêter** s'arrête après le fichier en cours. À la fin, **Annuler le rangement** remet chaque fichier là où il était.
 
 ## Résultat
 
@@ -65,8 +56,6 @@ Séries/
         └── ...
 ```
 
-Vous pouvez changer le format des noms de fichiers dans [Réglages → Formats de sortie](/fr/guide/settings#formats-de-sortie). Le message de fin propose un bouton **Annuler le renommage**, et chaque rangement est listé sur la page [Historique](/fr/guide/history).
+Le mot *Saison* suit la langue de l'app (*Season*, *Staffel*…). Quand la série a déjà des dossiers de saison dans son dossier, une nouvelle saison est nommée comme eux : `Saison 05` à côté de `Saison 01`.
 
-## Créer les dossiers de la série
-
-Une fois la série et la destination choisies, le bouton **Créer les dossiers de la série** apparaît. Il crée le dossier de la série et un dossier vide par saison, sans déplacer aucun fichier. C'est utile pour préparer une bibliothèque avant d'y ajouter des épisodes.
+Vous pouvez changer le format des noms dans [Réglages → Noms de fichiers](/fr/guide/settings#noms-de-fichiers). Chaque rangement est listé sur la page [Historique](/fr/guide/history).

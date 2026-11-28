@@ -23,7 +23,7 @@ const es: Dict = {
       'S.O.K identifica sus archivos multimedia, les da nombres limpios y los ordena en una biblioteca que los servidores multimedia entienden.',
     before: 'Antes',
     after: 'Después',
-    formatsAnchor: 'formatos-de-salida',
+    formatsAnchor: 'nombres-de-archivo',
     highlights: [
       {
         title: 'Series, ordenadas por serie y temporada',

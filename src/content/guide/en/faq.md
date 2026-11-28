@@ -16,7 +16,7 @@ Yes: [S.O.K Server](/guide/server) is a Docker image with a web interface. It or
 
 ### Does S.O.K copy or move my files?
 
-By default it **moves** them: after an organization, the files are no longer in the source folder. In [Settings → Behavior](/guide/settings#behavior), the file mode can **copy** them, or make **hard links**: the original stays where it is (a torrent keeps seeding) without taking more space. Check the preview before you confirm. If something went wrong, undo the rename from the message shown at the end or from the [History](/guide/history) page.
+By default it **moves** them: after an organization, the files are no longer in the source folder. In [Settings → Behavior](/guide/settings#behavior), the file mode can **copy** them, or make **hard links**: the original stays where it is (a torrent keeps seeding) without taking more space. Check the new names in the list before you sort. If something went wrong, click **Undo the renaming** at the end of the page, or undo it from the [History](/guide/history) page.
 
 ### Is my library compatible with Plex, Jellyfin or Kodi?
 
@@ -24,7 +24,7 @@ Yes. The default names and folders (`Series/Season 1/Series S01E01 Title.mkv`, `
 
 ### Do I need an account or an API key?
 
-No, not for TV shows and movies: TMDB and TVDB come with a built-in key. Only some services need a connection (Spotify, IGDB) or a personal key (OMDb, Last.fm). See [Settings → API keys](/guide/settings#api-keys).
+No, not for movies, TV shows, music and books: TMDB and TVDB come with a built-in key, and Deezer, MusicBrainz, Google Books and Open Library are free. Games need a free personal key (RAWG) or a connection (IGDB). See [Settings → Sources](/guide/settings#sources).
 
 ### Does S.O.K need an internet connection?
 
@@ -32,51 +32,50 @@ Yes, to search the databases. Renaming and moving files happen on your computer.
 
 ## Problems
 
-### "No files found"
+### "No media file recognized"
 
-- Check that the folder contains files in a [supported format](/guide/tv-shows#before-you-start).
-- Check that you are on the right page: a video folder added to the *Music* page finds nothing.
+- Check that the folder contains files in a [supported format](/guide/tv-shows#before-you-start). The message lists the extensions S.O.K accepts.
+- Archives, programs and text documents are only accepted on the page of their type.
 
 ### The search does not find my media
 
-- Type at least 2 characters.
 - Search for the original title, or the title in the language selected in *Settings*.
 - On the *Movies* page, add the year to the search text: `Dune 2021`.
 - Check your internet connection.
 
 ### A file name is read wrong
 
-The title, year or track number shown is not the right one: S.O.K does not know how your files are named. Add a pattern in [Settings → Input formats](/guide/settings#input-formats) and check it with **Test**.
+The title, year or track number shown is not the right one: S.O.K does not know how your files are named. Add a pattern in [Settings → Input formats](/guide/settings#input-formats) and check it with a file name.
 
-### The wrong series or movie was selected automatically
+### The wrong series or movie was found
 
-S.O.K selects the first result for the name it guessed from the file. Type another name in the search field and click the right result. The preview updates immediately.
+Select its line, click **This is not it** on the scene, type another title and click the right result. The new name updates immediately.
 
-### Some episodes keep their original name
+### Some episodes are not recognized
 
 The file name has no season and episode number that S.O.K can read. Describe how your files are named in [Settings → Input formats](/guide/settings#input-formats), for example `{title} - Episode {episode}`, or rename the file so it contains `S01E02` or `1x02`. Then add the folder again.
 
-### "Finished with errors"
+### The sort key is greyed
 
-Some files could not be moved. The most common causes:
+Nothing is recognized yet, or the page has no destination: click **Change folder** and choose one, or set it in [Settings → Destinations](/guide/settings#destinations).
 
-- **A file is open in another program** (a media player, for example). Close it and try again.
+### "1 file could not move"
+
+The file is marked *did not move* in the list. The most common causes:
+
+- **A file is open in another program** (a media player, for example). Close it and sort again.
 - **You do not have permission** to write to the destination folder.
 - **The destination drive is full or was disconnected** during the move.
 
-> When a file with the same name already exists in the destination, S.O.K replaces it, unless *Skip duplicates* is on (it is by default). To keep the old file when it is replaced, turn on *Backup before rename* in [Settings → Behavior](/guide/settings#behavior).
+> When a file with the same name already exists in the destination, S.O.K leaves yours where it is, as long as *Skip duplicates* is on (it is by default). With it off, the file is replaced; to keep a copy of the replaced file, turn on *Backup before rename* in [Settings → Behavior](/guide/settings#behavior).
 
-### "Files left in place" after an undo
+### Files left in place after an undo
 
 These files were moved or deleted since the rename, or another file now has their old name. S.O.K never replaces a file. See [History and undo](/guide/history#what-an-undo-does).
 
-### "Please select a destination folder."
+### A service says "To set up"
 
-The *Destination* area is empty, or the folder no longer exists. Choose it again.
-
-### A service shows "⚠️ Missing key"
-
-This service needs a key or a connection. Configure it in [Settings → API keys](/guide/settings#api-keys), or choose another service in *Preferred API*.
+This service needs a key or a connection. Set it up in [Settings → Sources](/guide/settings#sources), or choose another service in *Searched first*.
 
 ### Windows says the installer is unsafe
 

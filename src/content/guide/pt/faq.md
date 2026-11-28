@@ -8,75 +8,74 @@ order: 7
 
 ### O S.O.K é gratuito?
 
-Sim. O S.O.K é gratuito e de código aberto, com licença MIT. O código-fonte está no [GitHub](https://github.com/SOKTeam/S.O.K).
+Sim. O S.O.K é livre e gratuito, com licença MIT. O código-fonte está no [GitHub](https://github.com/SOKTeam/S.O.K).
 
-### O S.O.K funciona num NAS ou num servidor doméstico?
+### O S.O.K pode funcionar num NAS ou num servidor doméstico?
 
-Sim: o [S.O.K Server](/pt/guide/server) é uma imagem Docker com interface web. Arruma as suas transferências com ligações físicas, para que os torrents continuem a ser partilhados, e pode arrumar sozinho as novas transferências.
+Sim: o [S.O.K Server](/pt/guide/server) é uma imagem Docker com uma interface web. Arruma as suas transferências com ligações físicas, para que os torrents continuem a ser partilhados, e pode arrumar sozinho as novas transferências.
 
 ### O S.O.K copia ou move os meus ficheiros?
 
-Por predefinição, **move-os**: depois de uma arrumação, os ficheiros já não estão na pasta de origem. Em [Definições → Comportamento](/pt/guide/settings#comportamento), o modo de ficheiro pode **copiá-los** ou criar **ligações físicas**: o original fica onde está (um torrent continua a ser partilhado) sem ocupar mais espaço. Verifique a pré-visualização antes de confirmar. Se algo correu mal, anule a renomeação a partir da mensagem final ou da página [Histórico](/pt/guide/history).
+Por predefinição, **move-os**: depois de uma arrumação, os ficheiros já não estão na pasta de origem. Em [Definições → Comportamento](/pt/guide/settings#comportamento), o modo de ficheiro pode **copiá-los**, ou criar **ligações físicas**: o original fica onde está (um torrent continua a ser partilhado) sem ocupar mais espaço. Verifique os novos nomes na lista antes de arrumar. Se algo correu mal, clique em **Anular a arrumação** no fim da página, ou anule-a a partir da página [Histórico](/pt/guide/history).
 
-### A minha biblioteca é compatível com Plex, Jellyfin ou Kodi?
+### A minha biblioteca é compatível com o Plex, o Jellyfin ou o Kodi?
 
-Sim. Os nomes e as pastas predefinidos (`Série/Temporada 1/Série S01E01 Título.mkv`, `Filme (Ano).mkv`) seguem as convenções que estes servidores multimédia esperam.
+Sim. Os nomes e pastas predefinidos (`Série/Temporada 1/Série S01E01 Título.mkv`, `Filme (Ano).mkv`) seguem as convenções esperadas por estes servidores multimédia.
 
-### Preciso de uma conta ou de uma chave API?
+### É preciso uma conta ou uma chave de API?
 
-Não, não para séries e filmes: o TMDB e o TVDB incluem uma chave integrada. Só alguns serviços precisam de uma ligação (Spotify, IGDB) ou de uma chave pessoal (OMDb, Last.fm). Veja [Definições → Chaves API](/pt/guide/settings#chaves-api).
+Não, não para filmes, séries, música e livros: o TMDB e o TVDB têm uma chave incluída, e o Deezer, o MusicBrainz, o Google Books e o Open Library são gratuitos. Os jogos precisam de uma chave pessoal gratuita (RAWG) ou de uma ligação (IGDB). Consulte [Definições → Fontes](/pt/guide/settings#fontes).
 
 ### O S.O.K precisa de ligação à internet?
 
-Sim, para pesquisar nas bases de dados. A renomeação e a deslocação dos ficheiros acontecem no seu computador.
+Sim, para consultar as bases de dados. A renomeação e a deslocação dos ficheiros fazem-se no seu computador.
 
 ## Problemas
 
-### «Nenhum ficheiro encontrado»
+### «Nenhum ficheiro multimédia reconhecido»
 
-- Verifique se a pasta contém ficheiros num [formato suportado](/pt/guide/tv-shows#antes-de-começar).
-- Verifique se está na página certa: uma pasta de vídeos adicionada à página *Música* não encontra nada.
+- Verifique se a pasta contém ficheiros num [formato suportado](/pt/guide/tv-shows#antes-de-começar). A mensagem lista as extensões aceites pelo S.O.K.
+- Ficheiros comprimidos, programas e documentos de texto só são aceites na página do seu tipo.
 
 ### A pesquisa não encontra o meu conteúdo
 
-- Escreva pelo menos 2 caracteres.
-- Pesquise o título original, ou o título no idioma escolhido nas *Definições*.
-- Na página *Filmes*, junte o ano ao texto de pesquisa: `Dune 2021`.
+- Procure o título original, ou o título no idioma escolhido nas *Definições*.
+- Na página *Filmes*, acrescente o ano ao texto de pesquisa: `Dune 2021`.
 - Verifique a sua ligação à internet.
 
 ### Um nome de ficheiro é mal lido
 
-O título, o ano ou o número de faixa mostrado não é o certo: o S.O.K não sabe como se chamam os seus ficheiros. Adicione um padrão em [Definições → Formatos de entrada](/pt/guide/settings#formatos-de-entrada) e verifique-o com **Testar**.
+O título, o ano ou o número de faixa mostrado não é o certo: o S.O.K não sabe como os seus ficheiros se chamam. Acrescente um padrão em [Definições → Formatos de entrada](/pt/guide/settings#formatos-de-entrada) e verifique-o com um nome de ficheiro.
 
-### Foi escolhida automaticamente a série ou o filme errado
+### Foi encontrada a série ou o filme errado
 
-O S.O.K escolhe o primeiro resultado para o nome deduzido do ficheiro. Escreva outro nome no campo de pesquisa e clique no resultado certo. A pré-visualização é atualizada de imediato.
+Escolha a sua linha, clique em **Não é isto** na cena, escreva outro título e clique no resultado certo. O novo nome atualiza-se de imediato.
 
-### Alguns episódios mantêm o nome original
+### Alguns episódios não são reconhecidos
 
-O nome do ficheiro não tem um número de temporada e de episódio que o S.O.K consiga ler. Descreva como se chamam os seus ficheiros em [Definições → Formatos de entrada](/pt/guide/settings#formatos-de-entrada), por exemplo `{title} - Episode {episode}`, ou renomeie o ficheiro para que contenha `S01E02` ou `1x02`. Depois adicione a pasta de novo.
+O nome do ficheiro não tem um número de temporada e de episódio que o S.O.K saiba ler. Descreva como os seus ficheiros se chamam em [Definições → Formatos de entrada](/pt/guide/settings#formatos-de-entrada), por exemplo `{title} - Episode {episode}`, ou renomeie o ficheiro para que contenha `S01E02` ou `1x02`. Depois adicione a pasta de novo.
 
-### «Terminado com erros»
+### A tecla para arrumar está cinzenta
 
-Alguns ficheiros não puderam ser movidos. As causas mais comuns:
+Ainda nada foi reconhecido, ou a página não tem destino: clique em **Mudar de pasta** e escolha um, ou defina-o em [Definições → Destinos](/pt/guide/settings#destinos).
 
-- **Um ficheiro está aberto noutro programa** (um leitor multimédia, por exemplo). Feche-o e tente de novo.
+### «1 ficheiro não conseguiu mudar de lugar.»
+
+O ficheiro aparece como *não mudou* na lista. As causas mais frequentes:
+
+- **Um ficheiro está aberto noutro programa** (um leitor multimédia, por exemplo). Feche-o e arrume de novo.
 - **Não tem permissão** para escrever na pasta de destino.
 - **O disco de destino está cheio ou foi desligado** durante a deslocação.
 
-> Quando já existe um ficheiro com o mesmo nome no destino, o S.O.K substitui-o, a não ser que *Ignorar duplicados* esteja ativado (está, por predefinição). Para manter o ficheiro antigo quando é substituído, ative *Cópia de segurança antes de renomear* em [Definições → Comportamento](/pt/guide/settings#comportamento).
+> Quando já existe no destino um ficheiro com o mesmo nome, o S.O.K deixa o seu onde está, desde que *Ignorar duplicados* esteja ativado (está, por predefinição). Se estiver desativado, o ficheiro é substituído; para guardar uma cópia do ficheiro substituído, ative *Cópia de segurança antes de renomear* em [Definições → Comportamento](/pt/guide/settings#comportamento).
 
-### «Ficheiro(s) deixado(s) no lugar» depois de uma anulação
+### Ficheiros deixados no lugar depois de uma anulação
 
-Estes ficheiros foram movidos ou eliminados desde a renomeação, ou outro ficheiro tem agora o seu nome antigo. O S.O.K nunca substitui um ficheiro. Veja [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação).
+Estes ficheiros foram movidos ou eliminados depois da arrumação, ou outro ficheiro tem agora o seu nome antigo. O S.O.K nunca substitui um ficheiro. Consulte [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação).
 
-### «Por favor selecione uma pasta de destino.»
+### Um serviço mostra «Por configurar»
 
-A zona *Destino* está vazia, ou a pasta já não existe. Escolha-a de novo.
-
-### Um serviço mostra «⚠️ Chave em falta»
-
-Este serviço precisa de uma chave ou de uma ligação. Configure-o em [Definições → Chaves API](/pt/guide/settings#chaves-api), ou escolha outro serviço em *API preferida*.
+Este serviço precisa de uma chave ou de uma ligação. Configure-o em [Definições → Fontes](/pt/guide/settings#fontes), ou escolha outro serviço em *Procurado primeiro*.
 
 ### O Windows diz que o instalador não é seguro
 

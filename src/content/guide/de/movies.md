@@ -4,49 +4,45 @@ description: Benennen Sie viele Filmdateien auf einmal um, jede mit ihrem eigene
 order: 3
 ---
 
-Die Seite **Filme** benennt einen ganzen Stapel Filme auf einmal um. Anders als bei Serien wird jede Datei ihrem eigenen Film zugeordnet.
+Die Seite **Filme** benennt einen ganzen Stapel Filme auf einmal um: Jede Datei bekommt ihren eigenen Film.
 
 **Unterstützte Formate:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Schritt für Schritt
 
-### 1. Filme hinzufügen
+### 1. Fügen Sie Ihre Filme hinzu
 
-Ziehen Sie Ihre Videodateien oder Ordner auf **Quelldateien**, oder klicken Sie auf den Bereich, um Dateien auszuwählen. S.O.K sucht Videos in den abgelegten Ordnern, auch in Unterordnern. Weitere fügen Sie später mit **+ Weitere Filme hinzufügen** hinzu.
+Legen Sie Ihre Videodateien oder Ordner im Fenster ab, oder klicken Sie auf **Ordner wählen**. S.O.K sucht Videos in den Ordnern, auch in ihren Unterordnern. Sie können jederzeit weitere Dateien ablegen: Sie kommen zur Liste dazu.
 
-S.O.K sucht dann jede Datei von selbst, anhand ihres Namens.
+S.O.K sucht dann jede Datei selbstständig, anhand ihres Namens.
 
-### 2. Jeden Treffer prüfen
+### 2. Prüfen Sie die Liste
 
-Jede Datei bekommt eine Zeile mit:
+Jeder Film ist eine Zeile: sein Poster, der gefundene Titel und das Jahr, und darunter, was die Datei **war**, ihr ursprünglicher Name. Rechts die aus dem Namen gelesene Qualität (`4K`, `1080p`…) und eine Anzeige mit fünf Stufen: wie sicher sich S.O.K beim Treffer ist.
 
-- dem **Suchtext**, den Sie ändern können (Titel, mit Jahr, wenn Sie es kennen);
-- einer **Liste der Treffer** aus der Datenbank;
-- einem **Status**.
+Klicken Sie auf eine Zeile, oder bewegen Sie sich mit den Tasten <kbd>↑</kbd> und <kbd>↓</kbd>, um sie auf der Bühne zu sehen: ihr Poster, ihr Format, ihre Größe, die Datenbank, mit der sie erkannt wurde, und den vollständigen Pfad, unter dem sie **abgelegt wird**.
 
-| Status | Bedeutung | Was zu tun ist |
-| --- | --- | --- |
-| ✓ **Bereit** | Ein Treffer hat den Titel der Datei und, wenn die Datei eines nennt, ihr Jahr. | Nichts. |
-| ⚠ **Auswählen** | Es gibt Treffer, aber keiner oder mehrere passen genau. Der wahrscheinlichste ist ausgewählt. | Öffnen Sie die Liste und wählen Sie den richtigen Film. |
-| ✗ **Fehlend** | Kein Treffer gefunden. | Korrigieren Sie den Suchtext und klicken Sie dann auf die Schaltfläche für die erneute Suche in der Zeile. |
+Der Satz unter dem Titel fasst die Liste zusammen, zum Beispiel *6 erkannt. 1 wartet auf deine Antwort.* Ein Film ist erkannt, wenn ein Treffer den Titel der Datei hat und, falls die Datei eines nennt, ihr Jahr. Die anderen warten auf Sie:
 
-> **Tipp:** Mit dem Jahr im Suchtext (zum Beispiel `Dune 2021`) vermeiden Sie die meisten Verwechslungen zwischen Neuverfilmungen.
+- **Mehrere Treffer kommen in Frage**, oder **nichts wurde gefunden** (der Titel zeigt *Unbekannter Titel*): Die Bühne fragt **Welcher Film ist es?** Geben Sie den Titel ins Suchfeld ein (mit dem Jahr unterscheiden Sie Remakes: `Dune 2021`) und klicken Sie auf das richtige Ergebnis. **Abbrechen** führt zurück zur Bühne.
+- **Der Treffer ist falsch**: Klicken Sie auf der Bühne auf **Das ist er nicht**, suchen Sie dann und wählen Sie den richtigen.
+- **Die Datei ist kein Film**, oder Sie wollen sie heraushalten: Klicken Sie auf **Datei liegen lassen**. Sie verlässt die Liste und bleibt, wo sie ist.
 
-**Alle erneut suchen** startet die Suche für alle Dateien neu.
+### 3. Wählen Sie das Ziel
 
-### 3. Ziel wählen
+Das Ziel der Filme ist das aus [Einstellungen → Ziele](/de/guide/settings#ziele). Um es zu ändern, klicken Sie unten auf **Ordner ändern**. Die Zeile unter den Tasten zeigt, wohin die Filme kommen und wie viele nicht erkannte Dateien bleiben, wo sie sind.
 
-Ziehen Sie einen Ordner auf **Ziel**, oder klicken Sie darauf, um einen auszuwählen.
+### 4. Sortieren Sie
 
-### 4. Umbenennen
+Klicken Sie auf **Filme sortieren**: Die Zahl darauf ist die Zahl der erkannten Filme. Das Tastenkürzel ist <kbd>Cmd</kbd>+<kbd>R</kbd> auf dem Mac, <kbd>Strg</kbd>+<kbd>R</kbd> unter Windows und Linux.
 
-Klicken Sie auf **Alle umbenennen** und bestätigen Sie. Nur die Zeilen *Bereit* werden umbenannt: Die noch auszuwählenden Zeilen bleiben in der Tabelle, damit Sie sie fertigstellen können. Als *Fehlend* markierte Dateien bleiben, wo sie sind.
+Nur die erkannten Filme werden umbenannt; die anderen bleiben in der Liste. Es gibt keine Bestätigung: Die Liste zeigt jede Datei, während sie bewegt wird, und **Stoppen** hält nach der laufenden Datei an (was schon sortiert ist, bleibt sortiert). Sie können währenddessen auf eine andere Seite wechseln.
 
-Die Meldung am Ende hat eine Schaltfläche **Umbenennung rückgängig machen**. Die umbenannten Dateien kehren dann in ihren Ordner und in die Tabelle zurück.
+Am Ende zeigt die Seite *5 Filme sortiert.*, mit jedem neuen Pfad, der benötigten Zeit und dem, was liegen blieb. **Ordner öffnen** zeigt das Ziel; **Umbenennung rückgängig machen** legt jede Datei genau dorthin zurück, wo sie war. Eine Datei, die noch wartet, hat eine Taste **Wählen**: Wählen Sie ihren Film und sortieren Sie erneut.
 
 ## Ergebnis
 
-Mit dem Standardformat heißt jede Datei `Titel (Jahr)` und wird in den Zielordner verschoben:
+Mit dem Standardformat wird jede Datei im Zielordner in `Titel (Jahr)` umbenannt:
 
 ```text
 Filme/
@@ -54,5 +50,4 @@ Filme/
 ├── Inception (2010).mp4
 └── Matrix (1999).mkv
 ```
-
-Das Format ändern Sie unter [Einstellungen → Ausgabeformate](/de/guide/settings#ausgabeformate), zum Beispiel um die Qualität mit `{quality}` hinzuzufügen.
+Sie können das Format unter [Einstellungen → Dateinamen](/de/guide/settings#dateinamen) ändern, zum Beispiel um mit `{quality}` die Qualität hinzuzufügen. Untertitel folgen ihrem Film (siehe [Einstellungen → Verhalten](/de/guide/settings#verhalten)).

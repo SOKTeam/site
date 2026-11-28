@@ -4,32 +4,37 @@ description: Veja as renomeações que fez e reponha os ficheiros onde estavam.
 order: 6
 ---
 
-O S.O.K lembra-se das suas 100 últimas renomeações. Cada uma pode ser anulada, inteira ou ficheiro a ficheiro.
+O S.O.K guarda as suas últimas 100 arrumações. Cada uma pode ser anulada, por inteiro ou ficheiro a ficheiro.
 
-## Logo depois de uma renomeação
+## Logo após uma arrumação
 
-A mensagem mostrada no fim de uma renomeação tem um botão **Anular a renomeação**. Clique nele e os ficheiros voltam para a sua pasta com o nome anterior. Nas páginas *Filmes*, *Livros*, *Jogos* e *Faixas*, voltam também para a tabela, para que possa escolher outro resultado e renomeá-los de novo.
+No fim de uma arrumação, a página tem a tecla **Anular a arrumação**. Clique nela e os ficheiros voltam para a sua pasta, com o nome antigo. Voltam também à lista: pode escolher outro resultado e arrumá-los de novo.
+
+A página inicial também recorda a sua última arrumação numa faixa, com **Anular esta arrumação**.
 
 ## A página Histórico
 
-Abra **Histórico** na barra lateral, acima de *Definições* (no Mac, também em **Ver → Histórico** ou <kbd>Cmd</kbd>+<kbd>Y</kbd>). Cada renomeação é um cartão com a página onde foi feita, o número de ficheiros e a data.
+Clique no relógio no canto superior direito da janela (no Mac, também **Ver → Histórico** ou <kbd>Cmd</kbd>+<kbd>Y</kbd>). As arrumações estão agrupadas por dia (hoje, ontem, mais cedo este mês); os meses mais antigos estão recolhidos numa linha cada. Cada linha indica a hora, as capas, o que foi arrumado (*5 ficheiros arrumados*), de onde e para onde, e o tamanho.
 
-- **Anular** repõe todos os ficheiros da renomeação, após confirmação.
-- Clique no cartão para ver os seus ficheiros, nome anterior → novo nome. O botão **↺** junto a um ficheiro repõe apenas esse ficheiro.
-- Uma renomeação anulada fica marcada como *Anulado*, ou *Anulado em parte* quando só alguns dos seus ficheiros voltaram.
-- **Limpar o histórico** esquece todas as renomeações, após confirmação. Os ficheiros ficam onde estão, mas as renomeações deixam de poder ser anuladas.
+Clique numa arrumação para a ver na cena: de onde veio e para onde foi, a transferência (movidos, ligações físicas ou copiados), o tamanho e os seus ficheiros, cada um com o que **era**. Aponte para um caminho para o ler por inteiro.
+
+- **Anular** repõe todos os ficheiros da arrumação, depois de uma confirmação.
+- A tecla ao lado de um ficheiro (**Repor este ficheiro**) repõe apenas esse ficheiro. Quando uma arrumação tem muitos ficheiros, clique em *e mais N ficheiros* para os listar todos.
+- **Abrir a pasta** mostra para onde foram os ficheiros.
+- Uma arrumação anulada fica marcada como *Anulado*, ou *Anulado em parte* quando só alguns dos seus ficheiros voltaram. Quando houve ficheiros movidos entretanto, a linha indica-o.
+- **Limpar o histórico**, em baixo, esquece todas as arrumações, depois de uma confirmação. Os ficheiros ficam onde estão, mas as arrumações deixam de poder ser anuladas.
 
 ## O que faz a anulação
 
-- Cada ficheiro volta para a pasta anterior, com o nome anterior. As suas legendas voltam com ele.
-- Um ficheiro renomeado com uma **ligação física** ou uma **cópia** é eliminado, se o original ainda lá estiver: o original nunca se mexeu.
-- Se uma renomeação substituiu um ficheiro e *Cópia de segurança antes de renomear* estava ativado, o ficheiro substituído é reposto.
-- Os cartazes e as capas guardados pela renomeação são eliminados quando todos os seus ficheiros tiverem voltado. As imagens que já lá estavam nunca são tocadas.
-- As pastas criadas pela renomeação são eliminadas quando ficam vazias.
+- Cada ficheiro volta para a pasta antiga, com o nome antigo. As suas legendas voltam com ele.
+- Um ficheiro arrumado com uma **ligação física** ou uma **cópia** é eliminado, se o original ainda estiver lá: o original nunca se moveu.
+- Se uma arrumação substituiu um ficheiro e *Cópia de segurança antes de renomear* estava ativa, o ficheiro substituído é reposto.
+- Os cartazes e capas guardados pela arrumação são eliminados quando todos os seus ficheiros voltaram. As imagens que já lá estavam nunca são tocadas.
+- As pastas criadas pela arrumação são eliminadas se ficarem vazias.
 
 Uma anulação **nunca substitui um ficheiro**. Um ficheiro fica onde está, e aparece na mensagem com o motivo, quando:
 
-- foi **movido ou eliminado** desde a renomeação;
-- **outro ficheiro tem o seu nome antigo** na pasta anterior.
+- foi **movido ou eliminado** depois da arrumação;
+- **outro ficheiro tem o seu nome antigo** na pasta antiga.
 
 Mova ou renomeie esse ficheiro e clique de novo em **Anular**: os ficheiros que já voltaram são ignorados.

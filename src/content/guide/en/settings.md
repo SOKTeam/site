@@ -1,59 +1,30 @@
 ---
 title: Settings
-description: Theme, language, output and input formats, databases, API keys and behavior options.
+description: Destinations, file names, sources and API keys, theme, language, behavior and input formats.
 order: 5
 ---
 
-Open **Settings** at the bottom of the sidebar. Every change is saved right away: there is no *Save* button.
+Click the gear at the top right of the window. The settings are one page of sections: **Destinations**, **File names**, **Sources**, **Appearance**, **Behavior**, **Input formats** and **About**. Every change is saved right away: there is no *Save* button.
 
-## API keys
+At the right, the **live preview** shows an example file before and after, with the name model you are editing.
 
-S.O.K gets its information from online databases. This section lists them by category (video, music, books, games, artwork) with their status.
+## Destinations
 
-| Type | Services | What you need to do |
-| --- | --- | --- |
-| **Built-in key** | TMDB, TVDB, Fanart.tv | Nothing. A key is included. You can enter your own key in the *Custom key (Optional)* field. |
-| **Free** | Deezer, MusicBrainz, Google Books, Open Library | Nothing. |
-| **Connection** | Spotify, IGDB | Click **Connect** and follow the steps. |
-| **Personal key** | OMDb (IMDb), Last.fm, RAWG | Create a free key on the service's website, then paste it. |
+The folder of each of your libraries: **Movies**, **TV Shows**, **Music**, **Books** and **Games**. Click **Change** to choose one.
 
-### Adding a personal key
+Each page starts with its destination; you can still choose another one there with **Change folder**. TV shows go with the movies until they get a folder of their own.
 
-1. Click **Get** next to the service. S.O.K opens the page where you can create a key.
-2. Copy the key and paste it into the field. It is saved when you press <kbd>Enter</kbd> or leave the field; empty the field to remove it.
-3. Click **Test**. The status changes to *Operational* if the key works, or *Invalid key* if it does not.
+## File names
 
-### Connecting an account
-
-1. Click **Connect** next to Spotify or IGDB.
-2. S.O.K asks for the API key (and the secret, if the service needs one) and can open the service's page to create it.
-3. When it succeeds, the status changes to *Connected*.
-
-To remove the connection, click **Disconnect**.
-
-> Your keys are stored encrypted on your computer.
-
-## Preferred API
-
-For each category, choose which database S.O.K uses first. A ⚠️ warning appears if the chosen service still needs a key.
-
-## Default folders
-
-Records the folder of each of your libraries (videos, music, books, games). Click **Browse** to choose one.
-
-When a page opens with an empty *Destination*, S.O.K fills it with the default folder for that media type. You can still choose another folder.
-
-## Output formats
-
-Defines how files are renamed. Type a new pattern in the field. Words between braces are replaced with the media's information.
+Defines how files are renamed. Click a line to edit its model: words between braces are replaced with the information of the media, and the variables of the type are listed under the field. The preview at the right follows what you type. A model is saved when the field loses the focus, and only if it can be used (closed braces, only the variables of its type).
 
 | Media | Default format | Available variables |
 | --- | --- | --- |
-| **TV series** | `{title} S{season}E{episode} {episode_title}` | `{title}`, `{season}`, `{episode}`, `{episode_title}` |
 | **Movies** | `{title} ({year})` | `{title}`, `{year}`, `{quality}` |
+| **TV Shows** | `{title} S{season}E{episode} {episode_title}` | `{title}`, `{season}`, `{episode}`, `{episode_title}`, `{season_num}`, `{episode_num}` |
 | **Music** | `{artist} - {album}/{track} - {title}` | `{artist}`, `{album}`, `{track}`, `{title}`, `{year}` |
-| **Book** | `{author} - {title} ({year})` | `{author}`, `{title}`, `{year}`, `{series}`, `{series_number}` |
-| **Game** | `{title} {tags}` | `{title}`, `{year}`, `{platform}`, `{tags}` |
+| **Books** | `{author} - {title} ({year})` | `{author}`, `{title}`, `{year}`, `{series}`, `{series_number}` |
+| **Games** | `{title} {tags}` | `{title}`, `{year}`, `{platform}`, `{tags}` |
 
 **Examples:**
 
@@ -61,26 +32,37 @@ Defines how files are renamed. Type a new pattern in the field. Words between br
 - `{title} ({year}) [{quality}]` gives `Inception (2010) [1080p].mkv`
 - `{artist}/{year} - {album}/{track}. {title}` gives `Daft Punk/2001 - Discovery/01. One More Time.mp3`
 
-In the music format, each `/` makes a folder. A value that a file does not have is left out with what surrounds it: without a year, `{title} ({year})` gives `Title`. `{series}` and `{series_number}` come from the original name of the book (`Author - [Dune 2] - Title`). `{tags}` are the tags of the original name of the game, such as `(USA) (Rev 1)`.
+In the music format, each `/` makes a folder. A value that a file does not have is left out with what surrounds it: without a year, `{title} ({year})` gives `Title`. `{season_num}` and `{episode_num}` are not padded (`1` instead of `01`). `{series}` and `{series_number}` come from the original name of the book (`Author - [Dune 2] - Title`). `{tags}` are the tags of the original name of the game, such as `(USA) (Rev 1)`.
 
 Characters that Windows forbids in file names (`< > : " / \ | ? *`) are removed.
 
-## Input formats
+## Sources
 
-Describes how **your** files are named, so S.O.K reads names it does not know. Use the variables of the output formats:
+The online databases S.O.K searches, by type of media (movies and TV shows, music, books, games, posters and covers).
 
-1. Choose the type (TV series, Movies, Music, Book, Game).
-2. Type a pattern, for example `{artist} - {year} - {album} - {track} - {title}`, and click **Add**.
-3. Check it with **Test**: paste a file name, with its extension, and S.O.K shows what it reads and which pattern it used.
+For a type with several services, the first line, **Searched first**, lists them: click one to search it first. Then each service has a line with its state:
 
-Your patterns are tried before the forms S.O.K already knows. Hover the **ⓘ** next to the title to see those forms and the variables of each type.
+| State | Services | What you need to do |
+| --- | --- | --- |
+| **Built-in key** | TMDB, TVDB, Fanart.tv | Nothing. A key is included; you can still enter your own. |
+| **Free** | Deezer, MusicBrainz, Google Books, Open Library | Nothing. |
+| **To set up** | OMDb, Last.fm, RAWG | Add a free personal key (see below). The state then says **Your key**. |
+| **Not connected** | Spotify, IGDB | Connect an account (see below). The state then says **Connected**. |
 
-- Spaces, dots and underscores are the same separator: `{title} {year}` also reads `The.Matrix.1999`.
-- `{ignore}` skips a part of the name, such as the quality or the release group: `{title} {year} {ignore}` reads `Dune.2021.1080p.BluRay-GROUP`.
-- `{year}` takes four digits, and the season, episode, track and disc numbers take digits.
-- A TV series pattern needs `{episode}`, the others need `{title}`.
+The state shows in the caution color when the service searched first still needs its key.
 
-A video read by a TV series pattern counts as an episode on the home page, and one read by a Movies pattern as a movie.
+### Adding a personal key
+
+1. Click the line of the service, then **Get**: S.O.K opens the page where you can create a free key.
+2. Copy the key and paste it into the field. It is saved when you press <kbd>Enter</kbd> or leave the field; empty the field to remove it.
+
+### Connecting an account
+
+1. Click the line of Spotify or IGDB, then **Connect**.
+2. S.O.K asks for the API key (and the secret, if the service needs one) and can open the service's page to create it.
+3. When it succeeds, the state changes to *Connected*. **Disconnect** removes the connection.
+
+> Your keys are stored encrypted on your computer.
 
 ## Appearance
 
@@ -92,12 +74,37 @@ A video read by a TV series pattern counts as an episode on the home page, and o
 | Option | Effect |
 | --- | --- |
 | **File mode** | **Move** (the default): the files leave the source folder. **Hard link**: the original stays where it is, so torrents keep seeding, without using more space; the destination must be on the same drive. **Copy**: the original stays, and the copy takes the space twice. |
-| **Move subtitles with videos** | Subtitles named like their video (`Movie.srt`, `Movie.fr.srt`, `Movie.en.forced.srt`) are renamed and moved with it: `Dune (2021).fr.srt`. On by default. |
 | **Create missing folders** | Creates the series and season folders in the destination when they do not exist. |
 | **Download posters** | After a rename, saves the poster or cover of each item where Plex, Jellyfin and Kodi look for it: `Movie (Year)-poster.jpg` next to a movie, `poster.jpg` in a series folder, `cover.jpg` in an album or book folder. An image already there is kept. Games get none. Off by default. |
 | **Backup before rename** | If a file with the same name already exists in the destination, keeps a copy of it with the `.backup` extension before replacing it. |
 | **Skip duplicates** | If a file with the same name already exists in the destination, leaves the source file where it is instead of replacing it. |
+| **Move subtitles with videos** | The subtitles of a video are renamed and moved with it. On by default. See below. |
 | **Log operations** | Writes every move to the log file. |
+
+### Subtitles
+
+With **Move subtitles with videos** on, a subtitle file (`.srt`, `.ass`, `.ssa`, `.sub`, `.idx`, `.vtt`) named like its video follows it, with the language it gives: `Movie.fr.srt` becomes `Dune (2021).fr.srt`, `Movie.en.forced.srt` becomes `Dune (2021).en.forced.srt`.
+
+When the name gives no language, S.O.K reads the text of the subtitle and adds its language, only when it is sure: `Movie.srt` written in French becomes `Dune (2021).fr.srt`.
+
+The subtitles of a **`Subs`** folder (or `Subtitles`) next to the video follow it too: those of `Subs/<name of the episode>/` for an episode, those right in `Subs/` for a movie alone in its folder. They are named from their language, `2_English.srt` becomes `Dune (2021).en.srt`, and numbered when two have the same one (`Dune (2021).en.2.srt`).
+
+## Input formats
+
+Describes how **your** files are named, so S.O.K reads names it does not know. Use the variables of the file names:
+
+1. Choose the **Kind** (TV Series, Movie, Music, Book, Game).
+2. Type a pattern, for example `{artist} - {year} - {album} - {track} - {title}`, and click **Add**.
+3. Check it: paste a file name, with its extension, in the field under it. S.O.K shows what it reads and which pattern it used.
+
+Your patterns are tried before the forms S.O.K already knows, listed under the field (*Recognized by default*).
+
+- Spaces, dots and underscores are the same separator: `{title} {year}` also reads `The.Matrix.1999`.
+- `{ignore}` skips a part of the name, such as the quality or the release group: `{title} {year} {ignore}` reads `Dune.2021.1080p.BluRay-GROUP`.
+- `{year}` takes four digits, and the season, episode, track and disc numbers take digits.
+- A TV series pattern needs `{episode}`, the others need `{title}`.
+
+A video read by a TV series pattern counts as an episode on the home page, and one read by a Movie pattern as a movie.
 
 ## About
 

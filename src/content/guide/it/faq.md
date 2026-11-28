@@ -8,75 +8,74 @@ order: 7
 
 ### S.O.K è gratuito?
 
-Sì. S.O.K è gratuito e open source, con licenza MIT. Il codice sorgente è su [GitHub](https://github.com/SOKTeam/S.O.K).
+Sì. S.O.K è libero e gratuito, con licenza MIT. Il codice sorgente è su [GitHub](https://github.com/SOKTeam/S.O.K).
 
-### S.O.K funziona su un NAS o un server domestico?
+### S.O.K può funzionare su un NAS o un server domestico?
 
-Sì: [S.O.K Server](/it/guide/server) è un'immagine Docker con interfaccia web. Riordina i Suoi download con collegamenti fisici, così i torrent continuano a essere condivisi, e può ordinare da solo i nuovi download.
+Sì: [S.O.K Server](/it/guide/server) è un'immagine Docker con un'interfaccia web. Riordina i Suoi download con collegamenti fisici, così i torrent continuano a essere condivisi, e può sistemare da solo i nuovi download.
 
 ### S.O.K copia o sposta i miei file?
 
-Per impostazione predefinita li **sposta**: dopo un riordino, i file non sono più nella cartella sorgente. In [Impostazioni → Comportamento](/it/guide/settings#comportamento), la modalità file può **copiarli** o creare **collegamenti fisici**: l'originale resta dov'è (un torrent continua a essere condiviso) senza occupare altro spazio. Controlli l'anteprima prima di confermare. Se qualcosa è andato storto, annulli la rinomina dal messaggio finale o dalla pagina [Cronologia](/it/guide/history).
+Per impostazione predefinita li **sposta**: dopo un riordino, i file non sono più nella cartella di origine. In [Impostazioni → Comportamento](/it/guide/settings#comportamento), la modalità file può **copiarli**, o creare **collegamenti fisici**: l'originale resta dov'è (un torrent continua a essere condiviso) senza occupare altro spazio. Controlli i nuovi nomi nell'elenco prima di sistemare. Se qualcosa è andato storto, clicchi su **Annulla il riordino** alla fine della pagina, o lo annulli dalla pagina [Cronologia](/it/guide/history).
 
 ### La mia libreria è compatibile con Plex, Jellyfin o Kodi?
 
-Sì. I nomi e le cartelle predefiniti (`Serie/Stagione 1/Serie S01E01 Titolo.mkv`, `Film (Anno).mkv`) seguono le convenzioni attese da questi server multimediali.
+Sì. I nomi e le cartelle predefiniti (`Serie/Stagione 1/Serie S01E01 Titolo.mkv`, `Film (Anno).mkv`) seguono le convenzioni attese da questi media server.
 
 ### Servono un account o una chiave API?
 
-No, non per serie TV e film: TMDB e TVDB hanno una chiave integrata. Solo alcuni servizi richiedono una connessione (Spotify, IGDB) o una chiave personale (OMDb, Last.fm). Veda [Impostazioni → Chiavi API](/it/guide/settings#chiavi-api).
+No, non per film, serie, musica e libri: TMDB e TVDB hanno una chiave integrata, e Deezer, MusicBrainz, Google Books e Open Library sono gratuiti. I giochi richiedono una chiave personale gratuita (RAWG) o una connessione (IGDB). Veda [Impostazioni → Fonti](/it/guide/settings#fonti).
 
-### S.O.K ha bisogno di una connessione a internet?
+### S.O.K ha bisogno di una connessione internet?
 
 Sì, per interrogare i database. La rinomina e lo spostamento dei file avvengono sul Suo computer.
 
 ## Problemi
 
-### «Nessun file trovato»
+### «Nessun file multimediale riconosciuto»
 
-- Verifichi che la cartella contenga file in un [formato supportato](/it/guide/tv-shows#prima-di-iniziare).
-- Verifichi di essere sulla pagina giusta: una cartella di video aggiunta alla pagina *Musica* non trova nulla.
+- Verifichi che la cartella contenga file in un [formato supportato](/it/guide/tv-shows#prima-di-iniziare). Il messaggio elenca le estensioni accettate da S.O.K.
+- Archivi, programmi e documenti di testo sono accettati solo nella pagina del loro tipo.
 
 ### La ricerca non trova il mio media
 
-- Digiti almeno 2 caratteri.
 - Cerchi il titolo originale, o il titolo nella lingua scelta nelle *Impostazioni*.
 - Nella pagina *Film*, aggiunga l'anno al testo di ricerca: `Dune 2021`.
-- Verifichi la Sua connessione a internet.
+- Verifichi la Sua connessione internet.
 
 ### Un nome di file viene letto male
 
-Il titolo, l'anno o il numero di traccia mostrato non è quello giusto: S.O.K non sa come sono chiamati i Suoi file. Aggiunga uno schema in [Impostazioni → Formati di ingresso](/it/guide/settings#formati-di-ingresso) e lo verifichi con **Prova**.
+Il titolo, l'anno o il numero di traccia mostrato non è quello giusto: S.O.K non sa come sono nominati i Suoi file. Aggiunga un modello in [Impostazioni → Formati di ingresso](/it/guide/settings#formati-di-ingresso) e lo verifichi con un nome di file.
 
-### È stata scelta automaticamente la serie o il film sbagliato
+### È stata trovata la serie o il film sbagliato
 
-S.O.K sceglie il primo risultato per il nome dedotto dal file. Digiti un altro nome nel campo di ricerca e clicchi sul risultato giusto. L'anteprima si aggiorna subito.
+Scelga la sua riga, clicchi su **Non è questo** sulla scena, scriva un altro titolo e clicchi sul risultato giusto. Il nuovo nome si aggiorna subito.
 
-### Alcuni episodi mantengono il nome originale
+### Alcuni episodi non vengono riconosciuti
 
-Il nome del file non ha un numero di stagione e di episodio che S.O.K sa leggere. Descriva come sono chiamati i Suoi file in [Impostazioni → Formati di ingresso](/it/guide/settings#formati-di-ingresso), per esempio `{title} - Episode {episode}`, oppure rinomini il file perché contenga `S01E02` o `1x02`. Poi aggiunga di nuovo la cartella.
+Il nome del file non ha un numero di stagione e di episodio che S.O.K sappia leggere. Descriva come sono nominati i Suoi file in [Impostazioni → Formati di ingresso](/it/guide/settings#formati-di-ingresso), per esempio `{title} - Episode {episode}`, oppure rinomini il file in modo che contenga `S01E02` o `1x02`. Poi aggiunga di nuovo la cartella.
 
-### «Terminato con errori»
+### Il tasto per sistemare è grigio
 
-Alcuni file non sono stati spostati. Le cause più comuni:
+Non è ancora stato riconosciuto nulla, oppure la pagina non ha una destinazione: clicchi su **Cambia cartella** e ne scelga una, o la imposti in [Impostazioni → Destinazioni](/it/guide/settings#destinazioni).
 
-- **Un file è aperto in un altro programma** (un lettore multimediale, per esempio). Lo chiuda e riprovi.
+### «1 file non è stato spostato.»
+
+Il file è segnato *non spostato* nell'elenco. Le cause più frequenti:
+
+- **Un file è aperto in un altro programma** (un lettore multimediale, per esempio). Lo chiuda e sistemi di nuovo.
 - **Non ha il permesso** di scrivere nella cartella di destinazione.
 - **Il disco di destinazione è pieno o è stato scollegato** durante lo spostamento.
 
-> Quando nella destinazione esiste già un file con lo stesso nome, S.O.K lo sostituisce, a meno che *Salta duplicati* non sia attivo (lo è per impostazione predefinita). Per tenere il vecchio file quando viene sostituito, attivi *Backup prima della rinomina* in [Impostazioni → Comportamento](/it/guide/settings#comportamento).
+> Quando nella destinazione esiste già un file con lo stesso nome, S.O.K lascia il Suo dov'è, finché *Salta duplicati* è attivo (lo è per impostazione predefinita). Se è disattivato, il file viene sostituito; per conservare una copia del file sostituito, attivi *Backup prima della rinomina* in [Impostazioni → Comportamento](/it/guide/settings#comportamento).
 
-### «File lasciati al loro posto» dopo un annullamento
+### File lasciati al loro posto dopo un annullamento
 
-Questi file sono stati spostati o eliminati dopo la rinomina, oppure un altro file ora ha il loro nome precedente. S.O.K non sostituisce mai un file. Veda [Cronologia e annullamento](/it/guide/history#cosa-fa-lannullamento).
+Questi file sono stati spostati o eliminati dopo il riordino, oppure un altro file ha ora il loro vecchio nome. S.O.K non sostituisce mai un file. Veda [Cronologia e annullamento](/it/guide/history#cosa-fa-lannullamento).
 
-### «Si prega di selezionare una cartella di destinazione.»
+### Un servizio mostra «Da configurare»
 
-La zona *Destinazione* è vuota, o la cartella non esiste più. La scelga di nuovo.
-
-### Un servizio mostra «⚠️ Chiave mancante»
-
-Questo servizio richiede una chiave o una connessione. Lo configuri in [Impostazioni → Chiavi API](/it/guide/settings#chiavi-api), oppure scelga un altro servizio in *API preferita*.
+Questo servizio ha bisogno di una chiave o di una connessione. Lo configuri in [Impostazioni → Fonti](/it/guide/settings#fonti), oppure scelga un altro servizio in *Cercato per primo*.
 
 ### Windows dice che il programma di installazione non è sicuro
 

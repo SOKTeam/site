@@ -4,9 +4,9 @@ description: Installieren Sie S.O.K mit Docker auf einem NAS oder Heimserver und
 order: 7
 ---
 
-S.O.K Server ist dieselbe Engine wie die App, in einem Docker-Image mit Weboberfläche. Installieren Sie es auf einem NAS oder Heimserver, geben Sie ihm Ihre Download-Ordner und ordnen Sie sie von jedem Browser aus: Es erkennt jede Datei, zeigt die neuen Namen in einer Tabelle und benennt alles auf einmal oder Zeile für Zeile um. Oder lassen Sie es [neue Downloads von selbst sortieren](#automatische-sortierung) und Discord, Jellyfin oder Plex benachrichtigen.
+S.O.K Server ist dieselbe Engine wie die App, in einem Docker-Image mit einer Weboberfläche. Installieren Sie es auf einem NAS oder Heimserver, nennen Sie ihm Ihre Download-Ordner und ordnen Sie sie in jedem Browser, auf einem Computer, einem Tablet oder einem Handy: Es findet heraus, was jede Datei ist, zeigt die neuen Namen und ordnet alles auf einmal oder Zeile für Zeile ein. Oder lassen Sie es [neue Downloads selbst sortieren](#automatische-sortierung) und Discord, Jellyfin oder Plex Bescheid geben.
 
-Standardmäßig nutzt es **Hardlinks**: Die umbenannte Datei und der Download sind dieselbe Datei auf der Platte, also werden Ihre Torrents weiter geseedet, ohne zusätzlichen Platz zu belegen.
+Es verwendet standardmäßig **Hardlinks**: Die umbenannte Datei und der Download sind dieselbe Datei auf dem Laufwerk, Ihre Torrents werden also weiter geteilt, ohne mehr Platz zu belegen.
 
 **[Demo ausprobieren](/demo?lang=de)**: die echte Oberfläche in Ihrem Browser, mit einer Beispielbibliothek. Nichts zu installieren, und keine Datei wird umbenannt.
 
@@ -49,87 +49,133 @@ Getrennt eingebunden (`/mnt/storage/downloads:/downloads` und `/mnt/storage/medi
 
 ## Erster Besuch
 
-Die erste Seite bittet Sie, Ihr Konto anzulegen: ein Benutzername und ein Passwort mit mindestens 8 Zeichen. Die Oberfläche übernimmt die Sprache Ihres Browsers; ändern Sie sie unter **Einstellungen → Erscheinungsbild**.
+Ein Assistent stellt eine Frage nach der anderen:
 
-Sie bleiben in diesem Browser 30 Tage angemeldet. Nach 5 falschen Passwörtern warten die nächsten Versuche 30 Sekunden.
+1. **Konto**: ein Name und ein Passwort mit mindestens 8 Zeichen. Es ist das einzige Konto des Servers, für den Zugang von jedem Gerät aus.
+2. **Downloads**: die Ordner, in die Ihr Torrent- oder Usenet-Client seine Downloads legt, so wie der Server sie sieht (`/data/downloads`, nicht der Pfad Ihres NAS). Wählen Sie sie in den Ordnern des Servers.
+3. **Mediathek**: wohin jeder Typ kommt (Filme, Serien, Musik, Bücher, Spiele). Klicken Sie auf einen Ordner, um ihn zu ändern; ein Typ, den Sie nicht haben, kann ohne Ordner bleiben.
+4. **Und das Original**: **als harte Links** (Standard), **als Kopien** oder **verschoben**.
+5. **Von selbst sortieren**: ja oder nein, und wie oft (siehe [Automatische Sortierung](#automatische-sortierung)).
+
+**Fertig** fasst dann zusammen, wohin die Dateien gehen, und **Erste Analyse starten** öffnet die Oberfläche. Alles lässt sich später in den Einstellungen ändern.
+
+Die Oberfläche übernimmt die Sprache Ihres Browsers. Sie bleiben 30 Tage in diesem Browser angemeldet. Nach 5 falschen Passwörtern warten die nächsten Versuche 30 Sekunden.
 
 **Passwort vergessen?** Fügen Sie `SOK_RESET_PASSWORD=1` und Ihr neues Passwort in `SOK_PASSWORD` zum `environment` der Compose-Datei hinzu und starten Sie den Container neu (`docker compose up -d`). Melden Sie sich mit dem neuen Passwort an und entfernen Sie dann beide Zeilen. Ihre Einstellungen, Ihr Verlauf und Ihre Auswahl bleiben erhalten.
 
-## Einstellungen
+## Die Oberfläche
 
-Öffnen Sie **Einstellungen** unten in der Seitenleiste. Sie haben fünf Reiter, und jede Änderung wird sofort gespeichert.
-
-- **Ordner**: Ihre **Quellordner** (die Downloads) und die **Zielordner** jedes Typs (Filme, Serien, Musik, Bücher, Spiele). Klicken Sie auf **Ordner hinzufügen…** und geben Sie den Pfad so ein, wie der Server ihn sieht (`/data/downloads`, nicht den Pfad Ihres NAS), oder klicken Sie auf **Durchsuchen…**, um ihn in den Ordnern des Servers auszuwählen. Mit mehreren Zielen für einen Typ kann jede Zeile seines Reiters eines wählen.
-  Darunter der **Dateimodus**: **Hardlink** (Standard), **Kopieren** oder **Verschieben**. Macht ein hinzugefügter Ordner (oder der Modus selbst) im Hardlink-Modus einen Hardlink unmöglich, erklärt ein Fenster, warum und was zu ändern ist, mit einer Schaltfläche zum Wechsel auf **Kopieren**; eine Zeile unter der Auswahl öffnet es erneut, solange das Problem besteht.
-- **Automatisierung**: die [automatische Sortierung](#automatische-sortierung) und die [Benachrichtigungen](#benachrichtigungen).
-- **Umbenennung**: das **Verhalten** und die **Ausgabeformate**, wie in der App (siehe [Einstellungen](/de/guide/settings)).
-- **API-Schlüssel**: Anders als die App hat das Image **keinen eingebauten Schlüssel**. TMDB (Filme und Serien) braucht Ihren eigenen Schlüssel, kostenlos auf [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz und Open Library funktionieren ohne. Fügen Sie einen Schlüssel ein, klicken Sie auf **Speichern** und dann auf **Testen**. Schlüssel werden verschlüsselt gespeichert und nie wieder angezeigt. Jeder Typ hat oben in seiner Gruppe seine **bevorzugte API**.
-- **Erscheinungsbild**: die **Sprache** und das **Design**: **Dunkel** (Standard), **Hell** oder **System**, das dem hellen oder dunklen Modus Ihres Geräts folgt. Das Design wird pro Browser gespeichert.
-
-Schlüssel können Sie auch über Umgebungsvariablen setzen, etwa `API_KEY_TMDB_V4`: Sie erscheinen dann als *Durch eine Umgebungsvariable gesetzt* und lassen sich in der Oberfläche nicht ändern.
+Oben, wie in der App: Der Würfel führt zur **Analyse**, dann **Filme**, **Serien**, **Musik**, **Bücher** und **Spiele**, jeweils mit der Zahl der Dateien, die zu sortieren sind. Rechts der **Verlauf**, die **Einstellungen** und die Taste zum Abmelden. Auf einem Handy ersetzt sie ein Menü.
 
 ## Downloads analysieren
 
-Klicken Sie auf der Seite **Analyse** auf **Analysieren**. S.O.K sortiert die Dateien Ihrer Quellordner nach Typ und sucht dann jede einzelne; der Fortschritt wird live angezeigt, und Sie können die Seite währenddessen schließen.
+Klicken Sie auf der Seite **Analyse** auf **Analysieren**. S.O.K sortiert die Dateien Ihrer Quellordner nach Typ und sucht dann jede; der Fortschritt erscheint live, und Sie können währenddessen die Seite wechseln.
 
-Oben zeigt ein Streifen Ihre Quellordner, die letzte Analyse und die automatische Sortierung; ein Problem (ein fehlender Schlüssel, ein aufgebrauchtes Kontingent, ein nicht gefundener Ordner) erscheint direkt darunter. Dann zeigt eine Tabelle für jeden Typ seine Dateien und wie viele **Bereit**, **Auszuwählen** und **Fehlend** sind: **Öffnen** führt zu seinem Reiter. **Zu prüfende Dateien** sind Dateien, deren Typ nur vermutet wird (ein Disc-Image, ein Video zwischen Folgen…): Bestätigen Sie den Typ oder wählen Sie einen anderen: Die Datei kommt in ihren Reiter und wird sofort gesucht, und die nächsten Analysen merken es sich.
+Die Seite zeigt dann, wie viele Dateien zu sortieren sind, mit einer Zeile pro Typ: wie viele erkannt, auszuwählen und nicht gefunden sind, und **Ansehen**, um seinen Bildschirm zu öffnen. Rechts Ihre Quellordner und **Deine Laufwerke**, mit dem belegten und freien Platz.
 
-Jede neue Analyse behält Ihre Auswahl: den Treffer, den Suchtext und das Ziel einer wiedergefundenen Zeile.
+**Zu prüfen** listet die Dateien, deren Typ eine Vermutung ist (ein Disc-Image, ein Video zwischen Folgen…), mit dem Grund: Klicken Sie auf den richtigen Typ. Die Datei kommt zu ihrem Bildschirm und wird sofort gesucht, und die nächsten Analysen merken es sich.
 
-## Prüfen und umbenennen
+Jede neue Analyse behält, was Sie gewählt haben: den Treffer, den Suchtext und das Ziel einer wiedergefundenen Zeile.
 
-Jeder Typ hat seinen Reiter, mit Dateimodus und Ziel unter dem Titel. Die Zeilen bilden eine Tabelle: das Poster, der Titel und die Datei, der **neue Name** (grün, wenn er Bereit ist) und der Status. Eine Zeile ist ein Film, ein Titel, ein Buch oder ein Spiel, oder eine ganze Serie oder ein ganzes Album mit seinen Dateien; die Reiter über der Tabelle zeigen die Zeilen eines Status.
+## Prüfen und einordnen
+
+Jeder Typ hat seinen Bildschirm: einen Satz (*9 Filme zum Sortieren.*), Filter (**Alle**, **Bereit**, **Auszuwählen**, **Nicht gefunden**) und die Liste. Jede Zeile hat das Poster, den gefundenen Titel, was die Datei **war**, und die Anzeige mit fünf Stufen, wie sicher sich S.O.K ist. Eine Serie ist eine Zeile mit ihren Folgen; klicken Sie erneut darauf, um sie ein- oder auszuklappen.
+
+Klicken Sie auf eine Zeile, um sie rechts auf der Bühne zu sehen: ihr Poster, ihre Größe, den Dateimodus, die Datenbank, mit der sie erkannt wurde, und wohin sie **abgelegt wird**. Gibt es für den Typ mehrere Zielordner, klicken Sie auf den, in den sie soll.
 
 | Status | Bedeutung |
 | --- | --- |
-| **Bereit** | Ein sicherer Treffer: Titel und Jahr (oder Autor, Künstler) passen. |
-| **Auswählen** | Mehrere Ergebnisse kommen infrage. Klicken Sie auf die Zeile, um sie mit Poster und Zusammenfassung zu sehen, und wählen Sie das richtige. |
-| **Fehlend** | Nichts gefunden. Klicken Sie auf das Suchsymbol und geben Sie einen anderen Titel ein. |
+| **Bereit** | Ein sicherer Treffer: Titel und Jahr (oder Autor, Interpret) stimmen. |
+| **Auszuwählen** | Mehrere Ergebnisse kommen in Frage, oder eine Frage wartet (der Ordner einer Serie, die Sprache einer Spur). Die Bühne zeigt die Ergebnisse mit ihrem Poster: Klicken Sie auf das richtige. |
+| **Nicht gefunden** | Nichts gefunden. Suchen Sie auf der Bühne einen anderen Titel, oder lassen Sie die Datei, wo sie ist. |
 
-Unter dem neuen Namen steht sein Ordner; klappen Sie eine Serie auf, um jede Folge mit ihrem neuen Namen zu sehen.
+**Das ist es nicht** auf der Bühne sucht eine falsche Zeile erneut.
 
-Klicken Sie oben auf **Fertige umbenennen**, oder haken Sie Zeilen an (das Kästchen der Kopfzeile hakt alle an) und klicken Sie unter der Tabelle auf **Auswahl umbenennen**. Eine Bestätigung nennt die Anzahl der Dateien und den Dateimodus. Die umbenannten Zeilen verlassen die Tabelle; eine Datei, die nicht umbenannt werden konnte, bleibt mit dem Grund in ihrer Zeile.
+Klicken Sie unten auf **Filme ordnen** (oder die Folgen, die Titel…), um alle bereiten Zeilen einzuordnen. Um nur einige einzuordnen, klicken Sie Zeilen mit <kbd>Cmd</kbd> oder <kbd>Strg</kbd> an (<kbd>Umschalt</kbd>-Klick für einen Bereich, langes Drücken auf einem Handy) und dann auf **Auswahl ordnen**. Die Zeile unter der Taste nennt den Dateimodus und wohin die Dateien gehen.
 
-Untertitel folgen ihrem Video (`Film.de.srt` wird zu `Dune (2021).de.srt`), wie in der App.
+Vor dem Start prüft der Server den Platz auf den Laufwerken (siehe *Auf jedem Laufwerk frei halten* in den [Einstellungen](#einstellungen)) und im Hardlink-Modus, ob die Links funktionieren. Die eingeordneten Zeilen verlassen die Liste; eine Datei, die nicht eingeordnet werden konnte, bleibt mit dem Grund auf ihrer Zeile. Am Ende legt **Rückgängig machen** die Dateien zurück.
+
+### Eine Serie, die schon in Ihrer Bibliothek ist
+
+Hat eine Serie schon einen Ordner in Ihrer Serienbibliothek, kommen ihre neuen Folgen dorthin, auch wenn der Ordner anders heißt: S.O.K erkennt ihn an einer ID in seinem Namen oder in seiner `tvshow.nfo`, daran, wohin es die Serie schon einmal gelegt hat, oder an einem der Titel der Serie (ihrem Originaltitel, einer anderen Sprache). Die Bühne sagt, wie es ihn gefunden hat und welche Staffeln und Folgen schon da sind. Der Ordner wird nie umbenannt, und eine neue Staffel wird wie die anderen benannt (`Staffel 05` neben `Staffel 01`).
+
+Hat die Serie mehrere Ordner, wartet die Zeile: Die Bühne fragt **In welchen Ordner?** Wählen Sie einen, oder **Neuer Ordner**.
+
+### Untertitel
+
+Untertitel folgen ihrem Video (`Film.de.srt` wird zu `Dune (2021).de.srt`), wie in der App: auch die eines Ordners `Subs`, und S.O.K liest den Text von Untertiteln ohne Sprache, um sie hinzuzufügen (siehe [Einstellungen → Verhalten](/de/guide/settings#untertitel)).
+
+## Die Videos selbst
+
+Drei Schalter unter **Einstellungen → Verhalten** verändern die Videos, nur im Modus **Kopieren** oder **Verschieben**: Mit Hardlinks ist die Datei die des Torrents und darf sich nicht ändern. Sie sind standardmäßig aus.
+
+### Videos in MKV umwandeln
+
+MP4-, M4V-, MOV- und TS-Videos werden beim Einordnen zu MKV. Nur der Container ändert sich: Es geht keine Qualität verloren. Das neue MKV wird geprüft (seine Spuren und seine Dauer), bevor es seinen Platz einnimmt; bei einem Problem bleibt das Original unberührt und die Datei auf ihrer Zeile. Im Modus **Verschieben** wird das Original gelöscht, sobald das MKV an seinem Platz ist. AVI-Videos werden nicht umgewandelt.
+
+### Spursprachen ergänzen
+
+Eine Audio- oder Untertitelspur ohne Sprache lässt Jellyfin, Plex oder einen Fernseher die falsche wählen. S.O.K liest die Spuren der Videos bei der Analyse, und die Bühne zeigt **Audio ohne Sprache** und **Untertitel ohne Sprache**. Mit dem Schalter schreibt es die Sprachen, bei denen es sich sicher ist: aus dem Namen der Spur (*German AC3 5.1*), aus dem Text eines Untertitels, oder bei einer einzigen Audiospur aus dem Namen der Datei (`GERMAN`, `VOSTFR`…) oder der Originalsprache des Films.
+
+Klicken Sie auf der Bühne auf **Audio ohne Sprache** oder **Untertitel ohne Sprache**, um jede Spur zu sehen, was S.O.K ihr gibt und warum, und ihre Sprache selbst zu wählen (bei einer Serie gilt eine Wahl für alle Folgen). Ihre Wahl wird auch bei ausgeschaltetem Schalter geschrieben.
+
+**Unsichere Sprache** legt fest, was geschieht, wenn eine Spur keine Sprache hat, bei der S.O.K sich sicher ist: **Trotzdem einsortieren** (Standard), **Bei Audio warten** oder **Bei allem warten**. Eine wartende Zeile ist *auszuwählen*: Die Bühne fragt **Welche Sprache?**, mit **Sprachen wählen** und **Ohne diese Sprachen einsortieren**.
+
+### Infos in die Dateien schreiben
+
+S.O.K schreibt die Informationen des Films oder der Folge in sein Video: Titel, Jahr, Regie, Genres, Zusammenfassung und Poster (bei einer Folge Serie, Staffel, Nummer und Titel der Folge). Ein Player, der Windows-Explorer oder der Finder zeigen dann den echten Titel und das Poster statt des Namens des Downloads. Das funktioniert bei MKV- und MP4-Videos und ersetzt die schon vorhandenen Informationen.
 
 ## Automatische Sortierung
 
-S.O.K Server kann all das von selbst erledigen. Aktivieren Sie unter **Einstellungen → Automatisierung** die Option **Neue Dateien automatisch sortieren**: Es fragt erst nach, denn die Zeilen Bereit werden ohne Sie umbenannt, auch die schon in den Reitern.
+S.O.K Server kann all das selbst erledigen. Schalten Sie unter **Einstellungen → Automatische Sortierung** die Option **Neue Dateien automatisch sortieren** ein: Es fragt vorher nach, weil die bereiten Zeilen ohne Sie eingeordnet werden, auch die schon angezeigten.
 
-- Alle **5 Minuten** (änderbar, von 1 bis 1440) schaut der Server in Ihre Quellordner.
-- Eine Datei wird übernommen, **sobald ihr Download fertig ist**: wenn sie dieselbe Größe wie bei der vorigen Prüfung hat. Dateien, die noch geladen werden (`.part`, `.!qB`, `.crdownload`…), werden ausgelassen.
-- Neue fertige Dateien starten eine Analyse, dann werden die Zeilen **Bereit** umbenannt. Die auszuwählenden Zeilen, die fehlenden und die zu prüfenden Dateien **warten auf Sie** in den Reitern, wie nach einem Klick auf **Analysieren**.
-- Der Streifen der Seite **Analyse** zeigt, dass sie aktiv ist, und ihre letzte Sortierung (die umbenannten Dateien; ihre letzte Prüfung, wenn Sie darauf zeigen), und was sie gestoppt hat, erscheint darunter (ein Typ ohne Zielordner, ein fehlender Schlüssel…).
+- Alle **5 Minuten** (einstellbar, von 1 bis 1440) schaut der Server in Ihre Quellordner.
+- Eine Datei wird genommen, **sobald ihr Download fertig ist**: dieselbe Größe wie beim Blick davor. Dateien, die noch laden (`.part`, `.!qB`, `.crdownload`…), bleiben außen vor.
+- Neue fertige Dateien starten eine Analyse, dann werden die **bereiten** Zeilen eingeordnet. Die auszuwählenden, die nicht gefundenen Zeilen und die zu prüfenden Dateien **warten auf Sie**, wie nach einem Klick auf **Analysieren**.
+- Eine Zeile, die Sie selbst bereit machen (ein gewähltes Ergebnis, ein gewählter Ordner, eine angegebene Sprache), wird beim nächsten Blick eingeordnet, auch ohne neue Datei.
+- Die Seite Analyse zeigt, dass sie eingeschaltet ist, und die Einstellungen zeigen ihren letzten Blick und was sie eingeordnet hat.
 
-Alles, was sie umbenennt, steht im **Verlauf**, markiert als *automatisch*, und lässt sich wie der Rest rückgängig machen.
+Alles, was sie einordnet, steht im **Verlauf**, als von der automatischen Sortierung eingeordnet markiert, und lässt sich wie der Rest rückgängig machen.
 
 ## Benachrichtigungen
 
-Nach jeder Umbenennung, manuell oder automatisch, kann S.O.K Server Ihre anderen Apps informieren. Richten Sie sie unter **Einstellungen → Automatisierung** ein, unter der automatischen Sortierung, und klicken Sie dann auf **Testen**:
+Nach jeder Sortierung, von Hand oder automatisch, kann S.O.K Server Ihren anderen Apps Bescheid geben. Richten Sie sie unter **Einstellungen → Benachrichtigungen** ein: Klicken Sie auf eine Zeile, füllen Sie sie aus, **Speichern**, dann **Testen**:
 
 | Ziel | Was anzugeben ist | Was es tut |
 | --- | --- | --- |
 | **Discord** | Die Adresse eines Webhooks eines Kanals (Kanaleinstellungen → Integrationen → Webhooks) | Postet die umbenannten Dateien |
-| **Jellyfin** | Seine Adresse (`http://jellyfin:8096`) und ein API-Schlüssel (Dashboard → API-Schlüssel) | Aktualisiert die Bibliotheken |
+| **Jellyfin** | Seine Adresse (`http://jellyfin:8096`) und einen API-Schlüssel (Dashboard → API-Schlüssel) | Aktualisiert die Bibliotheken |
 | **Plex** | Seine Adresse (`http://plex:32400`) und Ihr Plex-Token | Aktualisiert die Bibliotheken |
-| **Webhook** | Eine beliebige Adresse | Sendet die Umbenennung als JSON (Home Assistant, n8n…) |
+| **Webhook** | Eine beliebige Adresse | Sendet die Sortierung als JSON (Home Assistant, n8n…) |
 
-Die Webhook-Adressen, der Schlüssel und der Token werden nach dem Speichern nie wieder angezeigt.
+Die Webhook-Adressen, der Schlüssel und das Token werden nach dem Speichern nie wieder angezeigt. Kann die automatische Sortierung Dateien aus Platzmangel nicht einordnen, werden Discord, der Webhook und das Skript ebenfalls benachrichtigt.
 
-**Ein Skript** kann ebenfalls nach jeder Umbenennung laufen, mit der Umbenennung als JSON auf seiner Eingabe und `SOK_MEDIA_TYPE`, `SOK_RENAMED` und `SOK_AUTO` in seiner Umgebung. Aus Sicherheitsgründen lässt es sich nicht auf der Webseite einrichten: Legen Sie das Skript in einen eingebundenen Ordner und geben Sie seinen Pfad im `environment` des Containers an, zum Beispiel `SOK_AFTER_RENAME=/config/after-rename.sh`.
+**Ein Skript** kann nach jeder Sortierung ebenfalls laufen, mit der Sortierung als JSON auf seiner Eingabe und `SOK_MEDIA_TYPE`, `SOK_RENAMED` und `SOK_AUTO` in seiner Umgebung. Aus Sicherheitsgründen lässt es sich nicht über die Webseite festlegen: Legen Sie das Skript in einen eingebundenen Ordner und geben Sie seinen Pfad im `environment` des Containers an, zum Beispiel `SOK_AFTER_RENAME=/config/after-rename.sh`.
+
+## Einstellungen
+
+Die Einstellungen sind eine einzige Seite mit Blöcken, und jede Änderung wird sofort gespeichert. Rechts zeigt die Live-Vorschau eine Datei vorher und nachher, mit dem Namensmodell, das Sie bearbeiten.
+
+- **Ordner**: Ihre **Quellen** (überwacht) und die **Ziele** jedes Typs; das erste eines Typs ist sein Standard. Klicken Sie auf **Durchsuchen…**, um einen Ordner des Servers zu wählen.
+- **Verhalten**: der **Dateimodus** (**Hardlink**, Standard, **Kopieren** oder **Verschieben**), dann dieselben Schalter wie in der App (siehe [Einstellungen](/de/guide/settings#verhalten)), die [drei Schalter der Videos](#die-videos-selbst), **Unsichere Sprache** und **Auf jedem Laufwerk frei halten** (standardmäßig 1 GB): Vor dem Einordnen prüft der Server, dass die Laufwerke, die Kopien erhalten, diesen Platz behalten; sonst bewegt sich nichts, und er sagt, wie viel fehlt. Im Hardlink-Modus prüft er, ob die Links zwischen Ihren Ordnern funktionieren, und sagt sonst, was zu ändern ist, mit einer Taste für **Kopieren**.
+- **Automatische Sortierung** und **Benachrichtigungen**: siehe oben.
+- **Dateinamen**: die Namensmodelle, dieselben wie in der App (siehe [Einstellungen → Dateinamen](/de/guide/settings#dateinamen)).
+- **Quellen**: die zuerst gesuchten Dienste jedes Typs und ihre Schlüssel. Anders als die App hat das Image **keinen integrierten Schlüssel**: TMDB (Filme und Serien) braucht Ihren eigenen Schlüssel, kostenlos auf [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz und Open Library funktionieren ohne. Klicken Sie auf einen Dienst, fügen Sie den Schlüssel ein, **Speichern**, dann **Testen**. Schlüssel werden verschlüsselt gespeichert und nie wieder angezeigt. Schlüssel aus Umgebungsvariablen, etwa `API_KEY_TMDB_V4`, erscheinen als *Durch eine Umgebungsvariable gesetzt* und lassen sich in der Oberfläche nicht ändern.
+- **Erscheinungsbild**: das **Design**, **Dunkel** (Standard), **Hell** oder **System**, in jedem Browser gespeichert, und die **Sprache** der Oberfläche und der Ordnernamen.
+- **Konto** und **Über**: wer angemeldet ist, die Version, der Datenordner und die Dokumentation.
 
 ## Verlauf und Rückgängig
 
-Der **Verlauf** listet Ihre Umbenennungen nach Tagen, mit Uhrzeit, Typ, Dateien und Dateimodus. **Rückgängig** legt alle Dateien einer Umbenennung zurück; öffnen Sie eine Umbenennung, um jede Datei mit ihrem neuen Namen zu sehen, und klicken Sie auf **Zurücklegen**, um nur eine Datei zurückzulegen (mit ihren Untertiteln).
+Der **Verlauf** listet Ihre Sortierungen nach Tag, mit Uhrzeit, Typ, Dateien, woher und wohin. Klicken Sie auf eine, um ihre Dateien mit dem zu sehen, was jede war: **Rückgängig machen** legt nach einer Bestätigung alle Dateien der Sortierung zurück; **Zurücklegen** legt nur eine Datei zurück (mit ihren Untertiteln). Nach einem teilweisen Rückgängig schließt **Den Rest rückgängig machen** es ab.
 
-- Ein **Hardlink** oder eine **Kopie** wird gelöscht: Das Original hat sich nie bewegt.
+- Ein **Hardlink** oder eine **Kopie** wird gelöscht: Das Original hat sich nie bewegt. Eine in MKV umgewandelte Kopie, oder eine, in die Sprachen oder Infos geschrieben wurden, wird ebenfalls gelöscht, solange ihr Original da ist.
 - Eine **verschobene** Datei kehrt in ihren alten Ordner zurück.
 
 Rückgängig ersetzt nie eine Datei, wie in der App (siehe [Verlauf und Rückgängig](/de/guide/history#was-rückgängig-bewirkt)).
 
 ### Bereits verarbeitete Dateien
 
-Mit Hardlinks bleibt eine umbenannte Datei in Ihren Downloads. S.O.K merkt sie sich und lässt sie bei den nächsten Analysen aus, solange sie sich nicht ändert. Der Reiter **Bereits verarbeitet** der Seite Verlauf listet sie auf; haken Sie eine an und klicken Sie auf **Auswahl erneut analysieren**, um sie noch einmal umzubenennen. Eine rückgängig gemachte Datei wird ebenfalls wieder analysiert.
+Mit Hardlinks bleibt eine umbenannte Datei in Ihren Downloads. S.O.K merkt sie sich und lässt sie bei den nächsten Analysen außen vor, solange sie sich nicht ändert: Die Seite Analyse sagt, wie viele beiseitegelassen werden, mit **Anzeigen**. Die Liste **Bereits verarbeitet** des Verlaufs zeigt sie; wählen Sie die, die Sie zurückholen wollen (die Markierung eines Vorschaubilds, <kbd>Cmd</kbd>/<kbd>Strg</kbd>-Klick oder langes Drücken), und klicken Sie auf **Erneut analysieren**: Die nächste Analyse nimmt sie, als wären sie gerade angekommen. Eine Datei, deren Sortierung rückgängig gemacht wurde, wird ebenfalls erneut analysiert.
 
 ## Aktualisieren
 

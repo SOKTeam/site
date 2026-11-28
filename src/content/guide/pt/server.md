@@ -4,11 +4,11 @@ description: Instale o S.O.K num NAS ou num servidor doméstico com Docker e arr
 order: 7
 ---
 
-O S.O.K Server é o mesmo motor da app, numa imagem Docker com interface web. Instale-o num NAS ou num servidor doméstico, indique-lhe as suas pastas de transferências e arrume-as a partir de qualquer navegador: identifica cada ficheiro, mostra os novos nomes numa tabela e renomeia tudo de uma vez ou linha a linha. Ou deixe-o [arrumar sozinho as novas transferências](#organização-automática) e avisar o Discord, o Jellyfin ou o Plex.
+O S.O.K Server é o mesmo motor da app, numa imagem Docker com uma interface web. Instale-o num NAS ou num servidor doméstico, indique-lhe as suas pastas de transferências e arrume-as a partir de qualquer navegador, num computador, num tablet ou num telemóvel: descobre o que é cada ficheiro, mostra os novos nomes e arruma tudo de uma vez ou linha a linha. Ou deixe-o [arrumar sozinho as novas transferências](#organização-automática) e avisar o Discord, o Jellyfin ou o Plex.
 
 Usa **ligações físicas** por predefinição: o ficheiro renomeado e a transferência são o mesmo ficheiro no disco, por isso os seus torrents continuam a ser partilhados sem ocupar mais espaço.
 
-**[Experimentar a demo](/demo?lang=pt)**: a verdadeira interface no seu navegador, com uma biblioteca de exemplo. Nada para instalar, e nenhum ficheiro é renomeado.
+**[Experimentar a demo](/demo?lang=pt)**: a interface real no seu navegador, com uma biblioteca de exemplo. Nada a instalar, e nenhum ficheiro é renomeado.
 
 ## Instalá-lo
 
@@ -49,87 +49,133 @@ Montá-las separadamente (`/mnt/storage/downloads:/downloads` e `/mnt/storage/me
 
 ## Primeira visita
 
-A primeira página pede-lhe que crie a sua conta: um nome de utilizador e uma palavra-passe com 8 caracteres ou mais. A interface usa o idioma do seu navegador; altere-o em **Definições → Aparência**.
+Um assistente faz uma pergunta de cada vez:
 
-A sessão mantém-se 30 dias nesse navegador. Após 5 palavras-passe erradas, as tentativas seguintes esperam 30 segundos.
+1. **Conta**: um nome e uma palavra-passe com 8 caracteres ou mais. É a única conta do servidor, para entrar a partir de qualquer dispositivo.
+2. **Transferências**: as pastas onde o seu cliente de torrents ou Usenet coloca o que transfere, tal como o servidor as vê (`/data/downloads`, não o caminho do seu NAS). Escolha-as nas pastas do servidor.
+3. **Biblioteca**: para onde vai cada tipo (filmes, séries, música, livros, jogos). Clique numa pasta para a mudar; um tipo que não tem pode ficar sem pasta.
+4. **E o original**: **como ligações físicas** (predefinido), **como cópias** ou **movidos**.
+5. **Arrumar sozinho**: sim ou não, e com que frequência (consulte [Organização automática](#organização-automática)).
 
-**Esqueceu-se da palavra-passe?** Adicione `SOK_RESET_PASSWORD=1` e a nova palavra-passe em `SOK_PASSWORD` ao `environment` do ficheiro compose e reinicie o contentor (`docker compose up -d`). Inicie sessão com a nova palavra-passe e depois retire as duas linhas. As suas definições, o seu histórico e as suas escolhas são mantidos.
+**Está pronto** resume então para onde vão os ficheiros, e **Lançar a primeira análise** abre a interface. Tudo se pode mudar mais tarde nas definições.
 
-## Definições
+A interface usa o idioma do seu navegador. Mantém a sessão iniciada durante 30 dias nesse navegador. Depois de 5 palavras-passe erradas, as tentativas seguintes esperam 30 segundos.
 
-Abra **Definições** no fundo da barra lateral. Têm cinco separadores, e cada alteração é guardada de imediato.
+**Esqueceu a palavra-passe?** Acrescente `SOK_RESET_PASSWORD=1` e a nova palavra-passe em `SOK_PASSWORD` ao `environment` do ficheiro compose e reinicie o contentor (`docker compose up -d`). Inicie sessão com a nova palavra-passe e depois retire as duas linhas. As suas definições, o seu histórico e as suas escolhas são mantidos.
 
-- **Pastas**: as suas **pastas de origem** (as transferências) e as **pastas de destino** de cada tipo (filmes, séries, música, livros, jogos). Clique em **Adicionar uma pasta…** e escreva o caminho tal como o servidor o vê (`/data/downloads`, não o caminho do seu NAS), ou clique em **Procurar…** para o escolher entre as pastas do servidor. Com vários destinos para um tipo, cada linha do seu separador pode escolher um.
-  Por baixo, o **modo de ficheiro**: **Ligação física** (predefinição), **Copiar** ou **Mover**. No modo de ligação física, se uma pasta que adiciona (ou o próprio modo) tornar impossível uma ligação física, uma janela explica porquê e o que alterar, com um botão para passar a **Copiar**; uma linha por baixo das opções volta a abri-la enquanto o problema persistir.
-- **Automatização**: a [organização automática](#organização-automática) e as [notificações](#notificações).
-- **Renomeação**: o **comportamento** e os **formatos de saída**, os mesmos da app (veja [Definições](/pt/guide/settings)).
-- **Chaves API**: ao contrário da app, a imagem **não tem chave integrada**. O TMDB (filmes e séries) precisa da sua própria chave, gratuita em [themoviedb.org](https://www.themoviedb.org/settings/api). O Deezer, o MusicBrainz e o Open Library funcionam sem ela. Cole uma chave, clique em **Guardar** e depois em **Testar**. As chaves são guardadas cifradas e nunca mais são mostradas. Cada tipo tem a sua **API preferida** no topo do seu grupo.
-- **Aparência**: o **idioma** e o **tema**: **Escuro** (predefinição), **Claro** ou **Sistema**, que segue o modo claro ou escuro do seu dispositivo. O tema é guardado em cada navegador.
+## A interface
 
-Também pode fornecer as chaves através de variáveis de ambiente, como `API_KEY_TMDB_V4`: aparecem então como *Definida por uma variável de ambiente* e não podem ser alteradas na interface.
+No topo, como na app: o cubo leva à **Análise**, depois **Filmes**, **Séries**, **Música**, **Livros** e **Jogos**, cada um com o número de ficheiros que tem por arrumar. À direita, o **Histórico**, as **Definições** e a tecla para terminar sessão. Num telemóvel, um menu substitui-os.
 
 ## Analisar as suas transferências
 
-Na página **Análise**, clique em **Analisar**. O S.O.K ordena por tipo os ficheiros das suas pastas de origem e depois pesquisa cada um; o progresso aparece em direto, e pode fechar a página entretanto.
+Na página **Análise**, clique em **Analisar**. O S.O.K ordena os ficheiros das suas pastas de origem por tipo e depois procura cada um; o progresso aparece em direto, e pode mudar de página entretanto.
 
-No topo, uma faixa mostra as suas pastas de origem, a última análise e a organização automática; um problema (uma chave em falta, uma quota esgotada, uma pasta não encontrada) aparece logo por baixo. Depois, uma tabela indica, para cada tipo, os seus ficheiros e quantos estão **Prontos**, **A escolher** e **Em falta**: **Abrir** leva ao seu separador. Os **Ficheiros a verificar** são ficheiros cujo tipo é uma suposição (uma imagem de disco, um vídeo entre episódios…): confirme o tipo ou escolha outro: o ficheiro passa para o seu separador e é pesquisado de imediato, e as análises seguintes lembram-se disso.
+A página indica depois quantos ficheiros há por arrumar, com uma linha por tipo: quantos estão reconhecidos, a escolher e não encontrados, e **Ver** para abrir o seu ecrã. À direita, as suas pastas de origem e **Os teus discos**, com o espaço usado e livre.
 
-Cada nova análise mantém as suas escolhas: o resultado, o texto de pesquisa e o destino de uma linha encontrada de novo.
+**Por verificar** lista os ficheiros cujo tipo é uma suposição (uma imagem de disco, um vídeo no meio de episódios…), com o motivo: clique no tipo certo. O ficheiro junta-se ao seu ecrã e é procurado de imediato, e as análises seguintes lembram-se disso.
 
-## Verificar e renomear
+Cada nova análise mantém o que escolheu: o resultado, o texto de pesquisa e o destino de uma linha reencontrada.
 
-Cada tipo tem o seu separador, com o modo de ficheiro e o destino por baixo do título. As linhas formam uma tabela: o cartaz, o título e o ficheiro, o **novo nome** (a verde quando está Pronto) e o estado. Uma linha é um filme, uma faixa, um livro ou um jogo, ou então uma série inteira ou um álbum inteiro com os seus ficheiros; os separadores por cima da tabela mostram as linhas de um estado.
+## Verificar e arrumar
+
+Cada tipo tem o seu ecrã: uma frase (*9 filmes por arrumar.*), filtros (**Todos**, **Prontos**, **A escolher**, **Não encontrados**) e a lista. Cada linha tem o cartaz, o título encontrado, o que o ficheiro **era** e o indicador de cinco marcas do grau de certeza do S.O.K. Uma série é uma só linha com os seus episódios; clique de novo nela para os recolher ou expandir.
+
+Clique numa linha para a ver na cena à direita: o cartaz, o tamanho, o modo de ficheiro, a base que a reconheceu e onde **será arrumado**. Com várias pastas de destino para o tipo, clique naquela para onde deve ir.
 
 | Estado | Significado |
 | --- | --- |
-| **Pronto** | Um único resultado seguro: o título e o ano (ou o autor, o artista) correspondem. |
-| **Escolher** | Vários resultados podem servir. Clique na linha para os ver, com o cartaz e o resumo, e escolha o certo. |
-| **Em falta** | Não foi encontrado nada. Clique no ícone de pesquisa e escreva outro título. |
+| **Pronto** | Um resultado seguro: o título e o ano (ou o autor, o artista) correspondem. |
+| **A escolher** | Vários resultados possíveis, ou uma pergunta pendente (a pasta de uma série, o idioma de uma faixa). A cena mostra os resultados, com o cartaz: clique no certo. |
+| **Não encontrado** | Nada encontrado. Procure outro título na cena, ou deixe o ficheiro onde está. |
 
-Por baixo do novo nome aparece a sua pasta; expanda uma série para ver cada episódio com o novo nome.
+**Não é isto**, na cena, volta a procurar uma linha errada.
 
-Clique em **Renomear os prontos**, no topo, ou marque algumas linhas (a caixa do cabeçalho marca-as todas) e clique em **Renomear a seleção**, por baixo da tabela. Uma confirmação indica o número de ficheiros e o modo de ficheiro. As linhas renomeadas saem da tabela; um ficheiro que não foi possível renomear fica na sua linha com o motivo.
+Clique em **Arrumar os filmes** (ou os episódios, as faixas…), em baixo, para arrumar todas as linhas prontas. Para arrumar só algumas, faça <kbd>Cmd</kbd>-clique ou <kbd>Ctrl</kbd>-clique nas linhas (<kbd>Shift</kbd>-clique para um intervalo, um toque longo num telemóvel) e depois clique em **Arrumar a seleção**. A linha por baixo da tecla indica o modo de ficheiro e para onde vão os ficheiros.
 
-As legendas seguem o seu vídeo (`Filme.pt.srt` passa a `Dune (2021).pt.srt`), como na app.
+Antes de começar, o servidor verifica o espaço nos discos (consulte *Manter livre em cada disco* nas [Definições](#definições)) e, no modo de ligação física, se as ligações podem funcionar. As linhas arrumadas saem da lista; um ficheiro que não pôde ser arrumado fica na sua linha, com o motivo. No fim, **Anular isto** repõe os ficheiros.
+
+### Uma série que já está na sua biblioteca
+
+Quando uma série já tem uma pasta na sua biblioteca de séries, os novos episódios vão para lá, mesmo que a pasta tenha outro nome: o S.O.K reconhece-a por um identificador no nome ou no `tvshow.nfo`, pelo sítio onde já arrumou a série antes, ou por um dos títulos da série (o título original, outro idioma). A cena diz como a encontrou e que temporadas e episódios já lá estão. A pasta nunca é renomeada, e uma temporada nova recebe o estilo das outras (`Temporada 05` ao lado de `Temporada 01`).
+
+Quando a série tem várias pastas, a linha espera: a cena pergunta **Em que pasta?** Escolha uma, ou **Pasta nova**.
+
+### Legendas
+
+As legendas seguem o seu vídeo (`Filme.pt.srt` passa a `Dune (2021).pt.srt`), como na app: também as de uma pasta `Subs`, e o S.O.K lê o texto das legendas sem idioma para o acrescentar (consulte [Definições → Comportamento](/pt/guide/settings#legendas)).
+
+## Os próprios vídeos
+
+Três interruptores de **Definições → Comportamento** alteram os vídeos, só no modo **Copiar** ou **Mover**: com ligações físicas, o ficheiro é o do torrent e não pode mudar. Estão desativados por predefinição.
+
+### Converter os vídeos para MKV
+
+Os vídeos MP4, M4V, MOV e TS passam a MKV enquanto são arrumados. Só o contentor muda: não se perde qualidade. O novo MKV é verificado (as faixas e a duração) antes de ocupar o seu lugar; ao menor problema, o original não é tocado e o ficheiro fica na sua linha. No modo **Mover**, o original é eliminado quando o MKV está no lugar. Os vídeos AVI não são convertidos.
+
+### Completar os idiomas das faixas
+
+Uma faixa de áudio ou de legendas sem idioma faz o Jellyfin, o Plex ou um televisor escolher a errada. O S.O.K lê as faixas dos vídeos durante a análise, e a cena mostra **Áudio sem idioma** e **Legendas sem idioma**. Com o interruptor ativado, escreve os idiomas de que tem a certeza: pelo nome da faixa (*Portuguese AC3 5.1*), pelo texto de uma legenda ou, para uma única faixa de áudio, pelo nome do ficheiro (`PT`, `VOSTFR`…) ou pelo idioma original do filme.
+
+Clique em **Áudio sem idioma** ou **Legendas sem idioma** na cena para ver cada faixa, o que o S.O.K lhe atribui e porquê, e escolher o idioma (para uma série, uma escolha vale para todos os episódios). As suas escolhas são escritas mesmo com o interruptor desativado.
+
+**Idioma incerto** diz o que acontece quando uma faixa não tem um idioma de que o S.O.K tenha a certeza: **Arrumar na mesma** (predefinido), **Esperar pelo áudio** ou **Esperar por tudo**. Uma linha que espera fica *a escolher*: a cena pergunta **Que idioma?**, com **Escolher os idiomas** e **Arrumar sem estes idiomas**.
+
+### Escrever as informações nos ficheiros
+
+O S.O.K escreve as informações do filme ou do episódio no seu vídeo: o título, o ano, os realizadores, os géneros, a sinopse e o cartaz (para um episódio, a série, a temporada, o número e o título do episódio). Um leitor, o Explorador do Windows ou o Finder mostram então o título real e o cartaz em vez do nome da transferência. Funciona com vídeos MKV e MP4, e substitui as informações já existentes.
 
 ## Organização automática
 
-O S.O.K Server pode fazer tudo isto sozinho. Em **Definições → Automatização**, ative **Organizar automaticamente os novos ficheiros**: pede confirmação antes, porque as linhas Pronto serão renomeadas sem si, incluindo as que já estão nos separadores.
+O S.O.K Server pode fazer tudo isto sozinho. Em **Definições → Organização automática**, ative **Organizar automaticamente os novos ficheiros**: pede confirmação primeiro, porque as linhas prontas vão ser arrumadas sem si, incluindo as já mostradas.
 
-- A cada **5 minutos** (pode alterar, de 1 a 1440), o servidor olha para as suas pastas de origem.
-- Um ficheiro é tratado **quando a transferência termina**: quando tem o mesmo tamanho que na verificação anterior. Os ficheiros ainda em transferência (`.part`, `.!qB`, `.crdownload`…) são ignorados.
-- Os novos ficheiros terminados lançam uma análise, e depois as linhas **Pronto** são renomeadas. As linhas a escolher, as em falta e os ficheiros a verificar **ficam à sua espera** nos separadores, como depois de um clique em **Analisar**.
-- A faixa da página **Análise** mostra que está ativada e a sua última arrumação (os ficheiros renomeados; a última verificação ao passar o rato), e o que a parou aparece por baixo (um tipo sem pasta de destino, uma chave em falta…).
+- A cada **5 minutos** (pode mudar, de 1 a 1440), o servidor olha para as suas pastas de origem.
+- Um ficheiro é considerado **quando a transferência termina**: o mesmo tamanho que na passagem anterior. Os ficheiros ainda em transferência (`.part`, `.!qB`, `.crdownload`…) ficam de fora.
+- Novos ficheiros terminados lançam uma análise, e depois as linhas **prontas** são arrumadas. As linhas a escolher, as não encontradas e os ficheiros por verificar **esperam por si**, como depois de um clique em **Analisar**.
+- Uma linha que o utilizador deixa pronta (um resultado escolhido, uma pasta escolhida, um idioma indicado) é arrumada na passagem seguinte, mesmo sem ficheiros novos.
+- A página Análise indica que está ativa, e as definições mostram a última passagem e o que arrumou.
 
-Tudo o que renomeia fica no **Histórico**, marcado como *automática*, e pode ser anulado como o resto.
+Tudo o que arruma está no **Histórico**, marcado como arrumado pela organização automática, e anula-se como o resto.
 
 ## Notificações
 
-Depois de cada renomeação, manual ou automática, o S.O.K Server pode avisar as suas outras apps. Configure-as em **Definições → Automatização**, por baixo da organização automática, e clique em **Testar**:
+Depois de cada arrumação, manual ou automática, o S.O.K Server pode avisar as suas outras aplicações. Configure-as em **Definições → Notificações**: clique numa linha, preencha-a, **Guardar** e depois **Testar**:
 
 | Destino | O que indicar | O que faz |
 | --- | --- | --- |
 | **Discord** | O endereço de um webhook de um canal (definições do canal → Integrações → Webhooks) | Publica os ficheiros renomeados |
-| **Jellyfin** | O seu endereço (`http://jellyfin:8096`) e uma chave API (Painel de controlo → Chaves de API) | Atualiza as bibliotecas |
+| **Jellyfin** | O seu endereço (`http://jellyfin:8096`) e uma chave de API (Painel → Chaves de API) | Atualiza as bibliotecas |
 | **Plex** | O seu endereço (`http://plex:32400`) e o seu token do Plex | Atualiza as bibliotecas |
-| **Webhook** | Qualquer endereço | Envia a renomeação em JSON (Home Assistant, n8n…) |
+| **Webhook** | Qualquer endereço | Envia a arrumação em JSON (Home Assistant, n8n…) |
 
-Os endereços dos webhooks, a chave e o token nunca mais são mostrados depois de guardados.
+Os endereços dos webhooks, a chave e o token nunca mais são mostrados depois de guardados. Quando a organização automática não consegue arrumar ficheiros por falta de espaço, o Discord, o webhook e o script também são avisados.
 
-**Um script** também pode correr depois de cada renomeação, com a renomeação em JSON na sua entrada e `SOK_MEDIA_TYPE`, `SOK_RENAMED` e `SOK_AUTO` no seu ambiente. Por segurança, não pode ser definido na página web: coloque o script numa pasta montada e indique o seu caminho no `environment` do contentor, por exemplo `SOK_AFTER_RENAME=/config/after-rename.sh`.
+**Um script** também pode ser executado depois de cada arrumação, com a arrumação em JSON na entrada e `SOK_MEDIA_TYPE`, `SOK_RENAMED` e `SOK_AUTO` no ambiente. Por segurança, não se define a partir da página web: coloque o script numa pasta montada e indique o caminho no `environment` do contentor, por exemplo `SOK_AFTER_RENAME=/config/after-rename.sh`.
+
+## Definições
+
+As definições cabem numa só página de blocos, e cada alteração é guardada de imediato. À direita, a pré-visualização em direto mostra um ficheiro antes e depois, com o modelo de nome que está a editar.
+
+- **Pastas**: as suas **origens** (vigiadas) e os **destinos** de cada tipo; o primeiro de um tipo é o predefinido. Clique em **Procurar…** para escolher uma pasta do servidor.
+- **Comportamento**: o **modo de ficheiro** (**Ligação física**, predefinido, **Copiar** ou **Mover**), depois os mesmos interruptores da app (consulte [Definições](/pt/guide/settings#comportamento)), os [três interruptores dos vídeos](#os-próprios-vídeos), **Idioma incerto** e **Manter livre em cada disco** (1 GB por predefinição): antes de arrumar, o servidor verifica se os discos que recebem cópias mantêm esse espaço; caso contrário, nada se move e indica quanto falta. No modo de ligação física, verifica se as ligações funcionam entre as suas pastas e, se não, diz o que mudar, com uma tecla para passar a **Copiar**.
+- **Organização automática** e **Notificações**: veja acima.
+- **Nomes de ficheiros**: os modelos de nome, os mesmos da app (consulte [Definições → Nomes de ficheiros](/pt/guide/settings#nomes-de-ficheiros)).
+- **Origens**: os serviços procurados primeiro para cada tipo, e as suas chaves. Ao contrário da app, a imagem **não tem nenhuma chave incluída**: o TMDB (filmes e séries) precisa da sua própria chave, gratuita em [themoviedb.org](https://www.themoviedb.org/settings/api). O Deezer, o MusicBrainz e o Open Library funcionam sem chave. Clique num serviço, cole a chave, **Guardar** e depois **Testar**. As chaves são guardadas cifradas e nunca mais são mostradas. As chaves dadas por variáveis de ambiente, como `API_KEY_TMDB_V4`, aparecem como *Definida por uma variável de ambiente* e não podem ser alteradas na interface.
+- **Aparência**: o **tema**, **Escuro** (predefinido), **Claro** ou **Sistema**, guardado em cada navegador, e o **idioma** da interface e dos nomes das pastas.
+- **Conta** e **Sobre**: quem tem sessão iniciada, a versão, a pasta dos dados e a documentação.
 
 ## Histórico e anulação
 
-O **Histórico** lista as suas renomeações por dia, com a hora, o tipo, os ficheiros e o modo de ficheiro. **Anular** repõe todos os ficheiros de uma renomeação; abra uma renomeação para ver cada ficheiro com o novo nome, e clique em **Repor** para repor um único ficheiro (com as suas legendas).
+O **Histórico** lista as suas arrumações por dia, com a hora, o tipo, os ficheiros, de onde e para onde. Clique numa para ver os seus ficheiros com o que cada um era: **Anular isto** repõe todos os ficheiros da arrumação, depois de uma confirmação; **Repor** repõe um só ficheiro (com as legendas). Depois de uma anulação parcial, **Anular o resto** termina-a.
 
-- Uma **ligação física** ou uma **cópia** é eliminada: o original nunca se mexeu.
-- Um ficheiro **movido** volta para a pasta anterior.
+- Uma **ligação física** ou uma **cópia** é eliminada: o original nunca se moveu. Uma cópia convertida para MKV, ou em que foram escritos idiomas ou informações, também é eliminada enquanto o original lá estiver.
+- Um ficheiro **movido** volta para a pasta antiga.
 
-Uma anulação nunca substitui um ficheiro, como na app (veja [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação)).
+Uma anulação nunca substitui um ficheiro, como na app (consulte [Histórico e anulação](/pt/guide/history#o-que-faz-a-anulação)).
 
 ### Ficheiros já processados
 
-Com as ligações físicas, um ficheiro renomeado fica nas suas transferências. O S.O.K lembra-se dele e deixa-o fora das análises seguintes, enquanto não mudar. O separador **Já processados** da página Histórico lista-os; marque um e clique em **Analisar a seleção de novo** para o renomear outra vez. Um ficheiro cuja renomeação foi anulada também volta a ser analisado.
+Com ligações físicas, um ficheiro renomeado fica nas suas transferências. O S.O.K lembra-se dele e deixa-o de fora das análises seguintes, enquanto não mudar: a página Análise indica quantos ficam de lado, com **Mostrá-los**. A lista **Já processados** do Histórico mostra-os; escolha os que quer retomar (a marca de uma miniatura, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-clique ou um toque longo) e clique em **Analisar de novo**: a próxima análise considera-os como se tivessem acabado de chegar. Um ficheiro cuja arrumação foi anulada também é analisado de novo.
 
 ## Atualizar
 

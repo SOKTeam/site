@@ -4,7 +4,7 @@ description: Renombre muchos archivos de película de una vez, cada uno con su p
 order: 3
 ---
 
-La página **Películas** renombra todo un lote de películas de una vez. A diferencia de las series, cada archivo se asocia a su propia película.
+La página **Películas** renombra todo un lote de películas de una vez: cada archivo se asocia con su propia película.
 
 **Formatos compatibles:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
@@ -12,41 +12,37 @@ La página **Películas** renombra todo un lote de películas de una vez. A dife
 
 ### 1. Añada sus películas
 
-Arrastre y suelte sus archivos de vídeo o carpetas en **Archivos de origen**, o haga clic en la zona para elegir archivos. S.O.K busca vídeos dentro de las carpetas que suelte, subcarpetas incluidas. Puede añadir más después con **+ Añadir más películas**.
+Suelte sus archivos de vídeo o sus carpetas en la ventana, o haga clic en **Elegir una carpeta**. S.O.K busca vídeos dentro de las carpetas, subcarpetas incluidas. Puede soltar más archivos en cualquier momento: se suman a la lista.
 
-Luego S.O.K busca cada archivo por sí solo, según su nombre.
+S.O.K busca entonces cada archivo por sí solo, a partir de su nombre.
 
-### 2. Compruebe cada resultado
+### 2. Revise la lista
 
-Cada archivo tiene una fila con:
+Cada película es una línea: su póster, el título y el año encontrados, y debajo lo que el archivo **era**, su nombre original. A la derecha, la calidad leída en el nombre (`4K`, `1080p`…) y un indicador de cinco muescas: lo seguro que está S.O.K del resultado.
 
-- el **texto de búsqueda**, que puede editar (el título, con el año si lo conoce);
-- una **lista de resultados** encontrados en la base de datos;
-- un **estado**.
+Haga clic en una línea, o muévase con las teclas <kbd>↑</kbd> y <kbd>↓</kbd>, para verla en la escena: su póster, su formato, su tamaño, la base que la ha reconocido y la ruta completa donde **se guardará**.
 
-| Estado | Significado | Qué hacer |
-| --- | --- | --- |
-| ✓ **Listo** | Un resultado tiene el título del archivo y, si el archivo indica uno, su año. | Nada. |
-| ⚠ **Elige uno** | Se encontraron resultados, pero ninguno o varios coinciden exactamente. Se selecciona el más probable. | Abra la lista y elija la película correcta. |
-| ✗ **Falta** | No se encontró ningún resultado. | Corrija el texto de búsqueda y haga clic en el botón de nueva búsqueda de la fila. |
+La frase bajo el título resume la lista, por ejemplo *6 reconocidos. 1 espera tu respuesta.* Una película está reconocida cuando un resultado tiene el título del archivo y, si el archivo indica uno, su año. Las demás esperan su respuesta:
 
-> **Consejo:** añadir el año al texto de búsqueda (por ejemplo `Dune 2021`) evita la mayoría de las confusiones entre remakes.
-
-**Reescanear todo** vuelve a lanzar la búsqueda de todos los archivos.
+- **Varios resultados posibles**, o **no se encontró nada** (el título muestra *Título desconocido*): la escena pregunta **¿Qué película es?** Escriba el título en el campo de búsqueda (añada el año para distinguir los remakes: `Dune 2021`) y haga clic en el resultado correcto. **Cancelar** vuelve a la escena.
+- **El resultado es incorrecto**: haga clic en **No es esto** en la escena, luego busque y elija el correcto.
+- **El archivo no es una película**, o quiere dejarlo fuera: haga clic en **Dejar este archivo**. Sale de la lista y se queda donde está.
 
 ### 3. Elija el destino
 
-Arrastre y suelte una carpeta en **Destino**, o haga clic en ella para elegir una.
+El destino de las películas es el de [Ajustes → Destinos](/es/guide/settings#destinos). Para cambiarlo, haga clic en **Cambiar de carpeta** abajo. La línea bajo las teclas indica adónde van las películas y cuántos archivos no reconocidos se quedan donde están.
 
-### 4. Renombre
+### 4. Ordene
 
-Haga clic en **Renombrar todo** y confirme. Solo se renombran las filas *Listo*: las filas por elegir se quedan en la tabla para que pueda terminarlas. Los archivos marcados como *Falta* se quedan donde están.
+Haga clic en **Ordenar las películas**: su número es el de películas reconocidas. El atajo es <kbd>Cmd</kbd>+<kbd>R</kbd> en un Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> en Windows y Linux.
 
-El mensaje final tiene un botón **Deshacer el renombrado**. Los archivos renombrados vuelven entonces a su carpeta y a la tabla.
+Solo se renombran las películas reconocidas; las demás se quedan en la lista. No hay confirmación: la lista muestra cada archivo mientras se mueve, y **Detener** se detiene tras el archivo en curso (lo ya ordenado sigue ordenado). Mientras tanto puede ir a otra página.
+
+Al final, la página dice *5 películas ordenadas.*, con cada nueva ruta, el tiempo empleado y lo que se quedó en su sitio. **Abrir la carpeta** muestra el destino; **Deshacer el orden** devuelve cada archivo exactamente a donde estaba. Un archivo que aún espera tiene una tecla **Elegir**: elija su película y vuelva a ordenar.
 
 ## Resultado
 
-Con el formato por defecto, cada archivo se renombra a `Título (Año)` y se mueve a la carpeta de destino:
+Con el formato por defecto, cada archivo se renombra como `Título (Año)` en la carpeta de destino:
 
 ```text
 Películas/
@@ -54,5 +50,4 @@ Películas/
 ├── Origen (2010).mp4
 └── Matrix (1999).mkv
 ```
-
-Puede cambiar el formato en [Ajustes → Formatos de salida](/es/guide/settings#formatos-de-salida), por ejemplo para añadir la calidad con `{quality}`.
+Puede cambiar el formato en [Ajustes → Nombres de archivo](/es/guide/settings#nombres-de-archivo), por ejemplo para añadir la calidad con `{quality}`. Los subtítulos siguen a su película (vea [Ajustes → Comportamiento](/es/guide/settings#comportamiento)).

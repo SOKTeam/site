@@ -4,7 +4,7 @@ description: Renombre sus episodios y ordénelos en carpetas de serie y de tempo
 order: 2
 ---
 
-La página **Series** toma una carpeta de episodios y la convierte en una biblioteca ordenada por serie y temporada.
+La página **Series** toma episodios, de una serie o de varias, y los convierte en una biblioteca ordenada por serie y temporada.
 
 ## Antes de empezar
 
@@ -16,40 +16,31 @@ S.O.K encuentra el número de temporada y de episodio en cada nombre de archivo.
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Los archivos sin número de temporada y de episodio conservan su nombre original.
+Un archivo cuyo nombre S.O.K no sabe leer puede describirse en [Ajustes → Formatos de entrada](/es/guide/settings#formatos-de-entrada).
 
 **Formatos compatibles:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Paso a paso
 
-### 1. Añada sus carpetas de origen
+### 1. Añada sus episodios
 
-Arrastre y suelte una o varias carpetas en **Carpetas de origen**, o haga clic en la zona para elegirlas. S.O.K también recorre las subcarpetas.
+Suelte una o varias carpetas en la ventana, o haga clic en **Elegir una carpeta**. S.O.K también mira en las subcarpetas. Agrupa los episodios por serie, así que una carpeta de descargas con varias series no es problema: la frase bajo el título dice entonces *Repartidos en 2 series.*
 
-El título de la vista previa indica cuántos archivos se han encontrado, por ejemplo *Vista previa (10 archivos de Season 1)*.
+### 2. Revise cada serie
 
-### 2. Elija la serie
+Cada serie es una línea: su póster, su título, sus temporadas y su número de episodios (*Temporada 1 · 3 episodios*). Bajo la serie elegida aparecen sus episodios con su nuevo nombre (*S01E01 Piloto*) y lo que era cada archivo.
 
-S.O.K lee el nombre del primer archivo, deduce la serie y elige por sí solo el primer resultado de la búsqueda.
+La escena muestra el póster de la serie y, para cada temporada, un cuadrado por episodio: los que usted tiene están encendidos, por ejemplo *3 episodios encontrados de 7*.
 
-Si no es la serie correcta:
-
-1. Escriba su nombre en el campo de búsqueda. La búsqueda empieza a partir de 2 caracteres.
-2. Haga clic en el resultado correcto de la lista. El póster y el año ayudan a distinguir los remakes.
-
-Una vez elegida la serie, S.O.K descarga su lista de episodios. El mensaje *Cargando episodios...* aparece un momento.
+Si S.O.K no está seguro de la serie, o no encontró nada, la escena pregunta **¿Qué serie es?** Escriba el título y haga clic en el resultado correcto (el año ayuda a distinguir los remakes). **No es esto** vuelve a buscar una serie incorrecta, y **Dejar este archivo** la quita de la lista: sus archivos se quedan donde están.
 
 ### 3. Elija el destino
 
-Arrastre y suelte una carpeta en **Destino**, o haga clic en ella para elegirla. Suele ser la raíz de su biblioteca de series (por ejemplo `D:\Medios\Series`).
+El destino de las series es el de [Ajustes → Destinos](/es/guide/settings#destinos), normalmente la raíz de su biblioteca de series (por ejemplo `D:\Medios\Series`). Para cambiarlo, haga clic en **Cambiar de carpeta** abajo.
 
-### 4. Compruebe la vista previa
+### 4. Ordene
 
-El panel **Vista previa** muestra el nombre actual de cada archivo y su nuevo nombre. Solo se listan los 15 primeros archivos; una línea como *+ 12 otros...* resume el resto.
-
-### 5. Organice
-
-Haga clic en **Organizar archivos** y confirme. Una barra de progreso muestra cada archivo a medida que se mueve.
+Haga clic en **Ordenar los episodios** (<kbd>Cmd</kbd>+<kbd>R</kbd> en un Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> en Windows y Linux). No hay confirmación: la lista muestra cada archivo mientras se mueve, y **Detener** se detiene tras el archivo en curso. Al final, **Deshacer el orden** devuelve cada archivo a donde estaba.
 
 ## Resultado
 
@@ -64,9 +55,6 @@ Series/
     └── Temporada 2/
         └── ...
 ```
+La palabra *Temporada* sigue el idioma de la app (*Season*, *Saison*…). Cuando la serie ya tiene carpetas de temporada en su carpeta, una temporada nueva se nombra como ellas: `Temporada 05` junto a `Temporada 01`.
 
-Puede cambiar el formato de los nombres de archivo en [Ajustes → Formatos de salida](/es/guide/settings#formatos-de-salida). El mensaje final tiene un botón **Deshacer el renombrado**, y cada organización aparece en la página [Historial](/es/guide/history).
-
-## Crear carpetas de la serie
-
-Una vez elegidos la serie y el destino, aparece el botón **Crear carpetas de la serie**. Crea la carpeta de la serie y una carpeta vacía por temporada, sin mover ningún archivo. Es útil para preparar una biblioteca antes de añadirle episodios.
+Puede cambiar el formato de los nombres en [Ajustes → Nombres de archivo](/es/guide/settings#nombres-de-archivo). Cada orden aparece en la página [Historial](/es/guide/history).

@@ -44,38 +44,44 @@ S.O.K funciona sin configuración: las bases de datos principales (TMDB, TVDB) i
 
 ## La interfaz
 
-La ventana tiene dos zonas:
+Arriba de la ventana está la navegación:
 
-- **Barra lateral (izquierda)**: permite pasar de una página a otra. Haga clic en el icono de menú de arriba para plegarla o desplegarla.
-  - **Biblioteca**: *Inicio*, *Series*, *Películas*, *Música*, *Libros*, *Juegos*
-  - **General**: *Historial*, *Ajustes*
-- **Zona principal (derecha)**: la página elegida.
+- el cubo **S.O.K** vuelve a la página de inicio;
+- **Películas**, **Series**, **Música**, **Libros** y **Juegos** abren la página de cada tipo. Un pequeño número junto a una página indica cuántos archivos tiene por ordenar;
+- a la derecha, el reloj abre el [Historial](/es/guide/history) y el engranaje los [Ajustes](/es/guide/settings).
 
-### Página de inicio
+En un Mac, el menú **Visualización** también abre las páginas: <kbd>Cmd</kbd>+<kbd>1</kbd> para el inicio, de <kbd>Cmd</kbd>+<kbd>2</kbd> a <kbd>Cmd</kbd>+<kbd>6</kbd> para los cinco tipos, <kbd>Cmd</kbd>+<kbd>Y</kbd> para el Historial.
 
-- **La zona para soltar**: suelte en ella cualquier archivo o carpeta. S.O.K los clasifica por tipo (películas, series, álbumes, canciones, libros, juegos) y muestra un grupo por serie, por álbum y por tipo. Haga clic en **Abrir** para enviar un grupo a su página; cuando todos los archivos son del mismo tipo, su página se abre directamente. Los archivos cuyo tipo es una suposición, como una imagen de disco que puede ser un juego o un vídeo, aparecen en *Por revisar* con el motivo: elija su tipo y haga clic en **Añadir**.
-- **Monitores de disco** muestra el espacio libre de cada disco (en Mac, el disco de arranque y los volúmenes montados; en Linux, el disco del sistema y los discos montados en `/media`, `/run/media` o `/mnt`). El icono se pone verde con más del 20 % libre, naranja por debajo del 20 % y rojo por debajo del 10 %.
-- **Acceso rápido** tiene una tarjeta por tipo de medio. Haga clic en una tarjeta para abrir su página.
+Todas las páginas tienen la misma disposición: a la izquierda lo que hay por ordenar, y a la derecha la **escena**, que muestra el elemento elegido (su póster o su portada, lo que S.O.K ha encontrado y adónde irá).
+
+### La página de inicio
+
+La página de inicio dice **Suelta todo aquí.** Suelte archivos o carpetas en cualquier parte de la ventana, o haga clic en **Elegir una carpeta** (<kbd>Cmd</kbd>+<kbd>O</kbd> en un Mac, <kbd>Ctrl</kbd>+<kbd>O</kbd> en Windows y Linux).
+
+S.O.K ordena los archivos por tipo y envía cada uno a su página, que los busca enseguida. La página de inicio muestra entonces una línea por tipo, con cuántos archivos se han reconocido y cuántos esperan su respuesta; **Ver** abre la página.
+
+De algunos archivos S.O.K solo puede suponer el tipo, como una imagen de disco (¿un juego o un vídeo?) o un vídeo entre episodios (¿un extra?). Aparecen bajo los tipos, con el motivo: elija su tipo y haga clic en **Añadir**.
+
+A la derecha, **Tus discos** muestra el espacio usado y libre en cada disco de su ordenador. Una banda recuerda su último orden, con **Deshacer este orden**.
 
 ## Su primera organización
 
-La forma más rápida de ver S.O.K en acción es con una serie:
+La forma más rápida de ver S.O.K en acción es una serie:
 
-1. Abra **Series** en la barra lateral.
-2. **Arrastre y suelte** la carpeta de sus episodios en **Carpetas de origen**, o haga clic en ella para elegirla.
-3. S.O.K deduce el nombre de la serie a partir del primer archivo y lanza una búsqueda por sí solo. Si el primer resultado no es el correcto, escriba otro nombre y haga clic en el resultado correcto.
-4. **Arrastre y suelte** una carpeta en **Destino**, o haga clic en ella para elegirla. Ahí se creará su biblioteca.
-5. Compruebe la **Vista previa** de la derecha, haga clic en **Organizar archivos** y confirme.
+1. Abra **Series**.
+2. Suelte la carpeta de sus episodios en la ventana, o haga clic en **Elegir una carpeta**. S.O.K agrupa los episodios por serie y busca cada serie.
+3. Haga clic en **Cambiar de carpeta** abajo y elija adónde van sus series. Ahí se creará su biblioteca. También puede fijarla de una vez por todas en [Ajustes → Destinos](/es/guide/settings#destinos).
+4. Revise los nuevos nombres en la lista y haga clic en **Ordenar los episodios** (<kbd>Cmd</kbd>+<kbd>R</kbd> en un Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> en Windows y Linux).
 
-Un mensaje indica después cuántos archivos se han organizado. En Mac, ofrece mostrar el destino en el Finder. Haga clic en **Deshacer el renombrado** si algo ha salido mal: los archivos vuelven a donde estaban.
+No hay confirmación: puede detener el orden con **Detener**, y deshacerlo. Al final, la página indica cuántos archivos se han ordenado, con **Abrir la carpeta** y **Deshacer el orden**: los archivos vuelven exactamente a donde estaban.
 
-> **Importante:** por defecto, los archivos se **mueven**: salen de la carpeta de origen y van al destino. Elija **Enlace duro** o **Copiar** en [Ajustes → Comportamiento](/es/guide/settings#comportamiento) para conservar los originales. Puede deshacer un renombrado desde la página [Historial](/es/guide/history), siempre que los archivos no se hayan movido desde entonces.
+> **Importante:** por defecto, los archivos se **mueven**: salen de la carpeta de origen y van al destino. Elija **Enlace duro** o **Copiar** en [Ajustes → Comportamiento](/es/guide/settings#comportamiento) para conservar los originales. Puede deshacer un orden desde la página [Historial](/es/guide/history), siempre que los archivos no se hayan movido desde entonces.
 
 ## Siguientes pasos
 
 - [Series](/es/guide/tv-shows): series, temporadas y episodios
-- [Películas](/es/guide/movies): renombrar de una vez toda una carpeta de películas
+- [Películas](/es/guide/movies): renombrar de una vez una carpeta entera de películas
 - [Música, libros y juegos](/es/guide/music-books-games)
-- [Historial y deshacer](/es/guide/history): devolver los archivos renombrados
-- [Ajustes](/es/guide/settings): tema, idioma, formatos de nombre, claves API
+- [Historial y deshacer](/es/guide/history): devolver archivos renombrados
+- [Ajustes](/es/guide/settings): destinos, nombres de archivo, fuentes, tema e idioma
 - [Preguntas frecuentes y solución de problemas](/es/guide/faq)

@@ -4,7 +4,7 @@ description: Rename your episodes and sort them into series and season folders.
 order: 2
 ---
 
-The **TV Shows** page takes a folder of episodes and turns it into a library organized by series and season.
+The **TV Shows** page takes episodes, of one series or of several, and turns them into a library organized by series and season.
 
 ## Before you start
 
@@ -16,40 +16,31 @@ S.O.K finds the season and episode number in each file name. The most common pat
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Files without a season and episode number keep their original name.
+A file whose name S.O.K cannot read can be described in [Settings → Input formats](/guide/settings#input-formats).
 
 **Supported formats:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Step by step
 
-### 1. Add your source folders
+### 1. Add your episodes
 
-Drag and drop one or more folders onto **Source folders**, or click the area to browse. S.O.K also scans subfolders.
+Drop one or more folders on the window, or click **Choose a folder**. S.O.K also looks in subfolders. It groups the episodes by series, so a download folder with several series is fine: the sentence under the title says *Spread over 2 series.*
 
-The preview title shows how many files were found, for example *Preview (10 files from Season 1)*.
+### 2. Check each series
 
-### 2. Select the series
+Each series is a line: its poster, its title, and its seasons and number of episodes (*Season 1 · 3 episodes*). Under the series selected, its episodes are listed with their new name (*S01E01 Pilot*) and what each file was.
 
-S.O.K reads the first file name, guesses the series and selects the first search result on its own.
+The scene shows the poster of the series and, for each season, a square per episode: the episodes you have are lit, for example *3 episodes found out of 7*.
 
-If that is not the right series:
-
-1. Type the name in the search field. The search starts after 2 characters.
-2. Click the right result in the list. Check the poster and year to tell remakes apart.
-
-When a series is selected, S.O.K downloads its episode list. The message *Loading episodes...* appears for a moment.
+If S.O.K is not sure of the series, or found nothing, the scene asks **Which series is it?** Type the title and click the right result (check the year to tell remakes apart). **This is not it** searches again for a series that is wrong, and **Leave this file** takes it out of the list: its files stay where they are.
 
 ### 3. Choose the destination
 
-Drag and drop a folder onto **Destination**, or click it to browse. This is usually the root of your TV library (for example `D:\Media\TV Shows`).
+The destination of the TV shows is the one of [Settings → Destinations](/guide/settings#destinations), usually the root of your TV library (for example `D:\Media\TV Shows`). To change it, click **Change folder** at the bottom.
 
-### 4. Check the preview
+### 4. Sort
 
-The **Preview** panel shows the current name of each file and its new name. Only the first 15 files are listed; a line such as *+ 12 others...* sums up the rest.
-
-### 5. Organize
-
-Click **Organize files**, then **Yes** in the confirmation window. A progress bar shows each file as it moves.
+Click **Sort the episodes** (<kbd>Cmd</kbd>+<kbd>R</kbd> on a Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> on Windows and Linux). There is no confirmation: the list shows each file as it moves, and **Stop** stops after the file in progress. At the end, **Undo the renaming** puts every file back where it was.
 
 ## Result
 
@@ -65,8 +56,6 @@ TV Shows/
         └── ...
 ```
 
-You can change the file name format in [Settings → Output formats](/guide/settings#output-formats). The message at the end has an **Undo rename** button, and every organization is listed on the [History](/guide/history) page.
+The word *Season* follows the language of the app (*Saison*, *Staffel*…). When the series already has season folders in its folder, a new season is named like them: `Season 05` next to `Season 01`.
 
-## Create series folders
-
-After you select a series and a destination, the **Create series folders** button appears. It creates the series folder and one empty folder per season, without moving any files. This is useful to prepare a library before you add episodes to it.
+You can change the file name format in [Settings → File names](/guide/settings#file-names). Every organization is listed on the [History](/guide/history) page.

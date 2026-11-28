@@ -4,7 +4,7 @@ description: Renomeie muitos ficheiros de filmes de uma vez, cada um associado a
 order: 3
 ---
 
-A página **Filmes** renomeia um lote inteiro de filmes de uma vez. Ao contrário das séries, cada ficheiro é associado ao seu próprio filme.
+A página **Filmes** renomeia todo um lote de filmes de uma vez: cada ficheiro é associado ao seu próprio filme.
 
 **Formatos suportados:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
@@ -12,41 +12,37 @@ A página **Filmes** renomeia um lote inteiro de filmes de uma vez. Ao contrári
 
 ### 1. Adicione os seus filmes
 
-Arraste e largue os seus ficheiros de vídeo ou pastas em **Ficheiros de origem**, ou clique na zona para escolher ficheiros. O S.O.K procura vídeos dentro das pastas largadas, incluindo as subpastas. Pode adicionar mais depois com **+ Adicionar mais filmes**.
+Largue os seus ficheiros de vídeo ou pastas na janela, ou clique em **Escolher uma pasta**. O S.O.K procura vídeos dentro das pastas, subpastas incluídas. Pode largar mais ficheiros a qualquer momento: juntam-se à lista.
 
-Depois, o S.O.K pesquisa sozinho cada ficheiro, com base no seu nome.
+O S.O.K procura depois cada ficheiro sozinho, a partir do nome.
 
-### 2. Verifique cada resultado
+### 2. Verifique a lista
 
-Cada ficheiro tem uma linha com:
+Cada filme é uma linha: o cartaz, o título e o ano encontrados, e por baixo o que o ficheiro **era**, o seu nome original. À direita, a qualidade lida no nome (`4K`, `1080p`…) e um indicador de cinco marcas: o grau de certeza do S.O.K sobre o resultado.
 
-- o **texto de pesquisa**, que pode editar (o título, com o ano se o souber);
-- uma **lista de resultados** encontrados na base de dados;
-- um **estado**.
+Clique numa linha, ou desloque-se com as teclas <kbd>↑</kbd> e <kbd>↓</kbd>, para a ver na cena: o cartaz, o formato, o tamanho, a base que o reconheceu e o caminho completo onde **será arrumado**.
 
-| Estado | Significado | O que fazer |
-| --- | --- | --- |
-| ✓ **Pronto** | Um resultado tem o título do ficheiro e, se o ficheiro indicar um, o seu ano. | Nada. |
-| ⚠ **Escolher** | Foram encontrados resultados, mas nenhum ou vários correspondem exatamente. O mais provável está selecionado. | Abra a lista e escolha o filme certo. |
-| ✗ **Em falta** | Não foi encontrado nenhum resultado. | Corrija o texto de pesquisa e clique no botão de nova pesquisa da linha. |
+A frase por baixo do título resume a lista, por exemplo *6 reconhecidos. 1 espera pela tua resposta.* Um filme é reconhecido quando um resultado tem o título do ficheiro e, se o ficheiro indicar um, o seu ano. Os outros esperam pela sua resposta:
 
-> **Dica:** juntar o ano ao texto de pesquisa (por exemplo `Dune 2021`) evita a maioria das confusões entre remakes.
-
-**Analisar tudo de novo** volta a pesquisar todos os ficheiros.
+- **Vários resultados possíveis**, ou **nada encontrado** (o título mostra *Título desconhecido*): a cena pergunta **Que filme é?** Escreva o título no campo de pesquisa (acrescente o ano para distinguir remakes: `Dune 2021`) e clique no resultado certo. **Cancelar** volta à cena.
+- **O resultado está errado**: clique em **Não é isto** na cena, depois pesquise e escolha o certo.
+- **O ficheiro não é um filme**, ou quer deixá-lo de fora: clique em **Deixar este ficheiro**. Sai da lista e fica onde está.
 
 ### 3. Escolha o destino
 
-Arraste e largue uma pasta em **Destino**, ou clique nela para escolher uma.
+O destino dos filmes é o de [Definições → Destinos](/pt/guide/settings#destinos). Para o mudar, clique em **Mudar de pasta** em baixo. A linha por baixo das teclas indica para onde vão os filmes e quantos ficheiros não reconhecidos ficam onde estão.
 
-### 4. Renomeie
+### 4. Arrume
 
-Clique em **Renomear tudo** e confirme. Só as linhas *Pronto* são renomeadas: as linhas por escolher ficam na tabela, para as poder terminar. Os ficheiros marcados como *Em falta* ficam onde estão.
+Clique em **Arrumar os filmes**: o seu número é o dos filmes reconhecidos. O atalho é <kbd>Cmd</kbd>+<kbd>R</kbd> no Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> no Windows e no Linux.
 
-A mensagem final tem um botão **Anular a renomeação**. Os ficheiros renomeados voltam então para a sua pasta e para a tabela.
+Só os filmes reconhecidos são renomeados; os outros ficam na lista. Não há confirmação: a lista mostra cada ficheiro enquanto se move, e **Parar** para depois do ficheiro em curso (o que já está arrumado continua arrumado). Entretanto, pode ir para outra página.
+
+No fim, a página diz *5 filmes arrumados.*, com cada novo caminho, o tempo gasto e o que ficou no lugar. **Abrir a pasta** mostra o destino; **Anular a arrumação** repõe cada ficheiro exatamente onde estava. Um ficheiro que ainda espera tem uma tecla **Escolher**: escolha o seu filme e arrume de novo.
 
 ## Resultado
 
-Com o formato predefinido, cada ficheiro passa a chamar-se `Título (Ano)` e é movido para a pasta de destino:
+Com o formato predefinido, cada ficheiro é renomeado para `Título (Ano)` na pasta de destino:
 
 ```text
 Filmes/
@@ -54,5 +50,4 @@ Filmes/
 ├── Dune - Duna (2021).mkv
 └── Matrix (1999).mkv
 ```
-
-Pode alterar o formato em [Definições → Formatos de saída](/pt/guide/settings#formatos-de-saída), por exemplo para acrescentar a qualidade com `{quality}`.
+Pode mudar o formato em [Definições → Nomes de ficheiros](/pt/guide/settings#nomes-de-ficheiros), por exemplo para acrescentar a qualidade com `{quality}`. As legendas seguem o seu filme (consulte [Definições → Comportamento](/pt/guide/settings#comportamento)).

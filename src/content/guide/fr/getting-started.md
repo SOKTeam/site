@@ -44,32 +44,38 @@ S.O.K fonctionne sans aucune configuration : les principales bases de données (
 
 ## L'interface
 
-La fenêtre a deux zones :
+En haut de la fenêtre, la navigation :
 
-- **La barre latérale (à gauche)** : elle permet de passer d'une page à l'autre. Cliquez sur l'icône de menu en haut pour la replier ou la déplier.
-  - **Bibliothèque** : *Accueil*, *Séries*, *Films*, *Musique*, *Livres*, *Jeux*
-  - **Général** : *Historique*, *Réglages*
-- **La zone principale (à droite)** : la page choisie.
+- le cube **S.O.K** ramène à l'accueil ;
+- **Films**, **Séries**, **Musique**, **Livres** et **Jeux** ouvrent la page de chaque type. Un petit nombre à côté d'une page indique combien de fichiers elle a à ranger ;
+- à droite, l'horloge ouvre l'[Historique](/fr/guide/history) et la roue dentée les [Réglages](/fr/guide/settings).
+
+Sur Mac, le menu **Présentation** ouvre aussi les pages : <kbd>Cmd</kbd>+<kbd>1</kbd> pour l'accueil, <kbd>Cmd</kbd>+<kbd>2</kbd> à <kbd>Cmd</kbd>+<kbd>6</kbd> pour les cinq types, <kbd>Cmd</kbd>+<kbd>Y</kbd> pour l'Historique.
+
+Toutes les pages ont la même disposition : à gauche ce qu'il y a à ranger, et à droite la **scène**, qui montre l'élément choisi (son affiche ou sa pochette, ce que S.O.K a trouvé et où il ira).
 
 ### La page d'accueil
 
-- **La zone de dépôt** : déposez-y n'importe quels fichiers ou dossiers. S.O.K les trie par type (films, séries, albums, morceaux, livres, jeux) et affiche un groupe par série, par album et par type. Cliquez sur **Ouvrir** pour envoyer un groupe vers sa page ; quand tous les fichiers sont du même type, sa page s'ouvre directement. Les fichiers dont le type est une supposition, comme une image disque qui peut être un jeu ou une vidéo, sont listés sous *À vérifier* avec la raison : choisissez leur type et cliquez sur **Ajouter**.
-- **Moniteurs de disques** affiche l'espace libre restant sur chacun de vos disques (sur Mac, le disque de démarrage et les volumes montés ; sur Linux, le disque système et les disques montés dans `/media`, `/run/media` ou `/mnt`). L'icône est verte au-dessus de 20 % d'espace libre, orange en dessous de 20 %, et rouge en dessous de 10 %.
-- **Accès rapide** contient une carte par type de média. Cliquez sur une carte pour ouvrir sa page.
+L'accueil vous dit **Dépose tout ici.** Déposez des fichiers ou des dossiers n'importe où sur la fenêtre, ou cliquez sur **Choisir un dossier** (<kbd>Cmd</kbd>+<kbd>O</kbd> sur Mac, <kbd>Ctrl</kbd>+<kbd>O</kbd> sur Windows et Linux).
+
+S.O.K trie les fichiers par type et envoie chacun vers sa page, qui les cherche aussitôt. L'accueil affiche alors une ligne par type, avec le nombre de fichiers reconnus et de fichiers qui attendent votre avis ; **Voir** ouvre la page.
+
+Certains fichiers ont un type que S.O.K ne peut que supposer, comme une image disque (un jeu ou une vidéo ?) ou une vidéo au milieu d'épisodes (un bonus ?). Ils sont listés sous les types, avec la raison : choisissez leur type et cliquez sur **Ajouter**.
+
+À droite, **Tes disques** montre l'espace utilisé et libre sur chaque disque de votre ordinateur. Un bandeau rappelle votre dernier rangement, avec **Annuler ce rangement**.
 
 ## Votre premier rangement
 
 Le plus rapide pour voir S.O.K à l'œuvre, c'est une série :
 
-1. Ouvrez **Séries** dans la barre latérale.
-2. **Glissez-déposez** le dossier de vos épisodes sur **Dossiers sources**, ou cliquez dessus pour le choisir.
-3. S.O.K devine le nom de la série d'après le premier fichier et lance une recherche tout seul. Si le premier résultat n'est pas le bon, tapez un autre nom et cliquez sur le bon résultat.
-4. **Glissez-déposez** un dossier sur **Destination**, ou cliquez dessus pour le choisir. C'est là que votre bibliothèque sera créée.
-5. Vérifiez l'**Aperçu** à droite, puis cliquez sur **Organiser les fichiers** et confirmez.
+1. Ouvrez **Séries**.
+2. Déposez le dossier de vos épisodes sur la fenêtre, ou cliquez sur **Choisir un dossier**. S.O.K regroupe les épisodes par série et cherche chaque série.
+3. Cliquez sur **Changer de dossier** en bas et choisissez où vont vos séries. C'est là que votre bibliothèque sera créée. Vous pouvez aussi la régler une fois pour toutes dans [Réglages → Destinations](/fr/guide/settings#destinations).
+4. Vérifiez les nouveaux noms dans la liste, puis cliquez sur **Ranger les épisodes** (<kbd>Cmd</kbd>+<kbd>R</kbd> sur Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> sur Windows et Linux).
 
-Un message indique ensuite combien de fichiers ont été rangés. Sur Mac, il propose d'afficher la destination dans le Finder. Cliquez sur **Annuler le renommage** en cas d'erreur : les fichiers reviennent là où ils étaient.
+Il n'y a pas de confirmation : vous pouvez arrêter le rangement avec **Arrêter**, et l'annuler. À la fin, la page indique combien de fichiers ont été rangés, avec **Ouvrir le dossier** et **Annuler le rangement** : les fichiers reviennent exactement là où ils étaient.
 
-> **Important :** par défaut, les fichiers sont **déplacés** : ils quittent le dossier source et vont dans la destination. Choisissez **Lien dur** ou **Copier** dans [Réglages → Comportement](/fr/guide/settings#comportement) pour garder les originaux. Vous pouvez annuler un renommage depuis la page [Historique](/fr/guide/history), tant que les fichiers n'ont pas été déplacés entre-temps.
+> **Important :** par défaut, les fichiers sont **déplacés** : ils quittent le dossier source et vont dans la destination. Choisissez **Lien dur** ou **Copier** dans [Réglages → Comportement](/fr/guide/settings#comportement) pour garder les originaux. Vous pouvez annuler un rangement depuis la page [Historique](/fr/guide/history), tant que les fichiers n'ont pas été déplacés entre-temps.
 
 ## Et ensuite
 
@@ -77,5 +83,5 @@ Un message indique ensuite combien de fichiers ont été rangés. Sur Mac, il pr
 - [Films](/fr/guide/movies) : renommer tout un dossier de films d'un coup
 - [Musique, livres et jeux](/fr/guide/music-books-games)
 - [Historique et annulation](/fr/guide/history) : remettre en place des fichiers renommés
-- [Réglages](/fr/guide/settings) : thème, langue, formats des noms, clés d'API
+- [Réglages](/fr/guide/settings) : destinations, noms de fichiers, sources, thème et langue
 - [FAQ et dépannage](/fr/guide/faq)

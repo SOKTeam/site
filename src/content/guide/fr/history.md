@@ -4,32 +4,37 @@ description: Retrouvez vos renommages et remettez les fichiers là où ils étai
 order: 6
 ---
 
-S.O.K garde en mémoire vos 100 derniers renommages. Chacun peut être annulé, en entier ou fichier par fichier.
+S.O.K garde en mémoire vos 100 derniers rangements. Chacun peut être annulé, en entier ou fichier par fichier.
 
-## Juste après un renommage
+## Juste après un rangement
 
-Le message affiché à la fin d'un renommage propose un bouton **Annuler le renommage**. Cliquez dessus et les fichiers retournent dans leur dossier, avec leur ancien nom. Sur les pages *Films*, *Livres*, *Jeux* et *Titres*, ils reviennent aussi dans le tableau, pour que vous puissiez choisir un autre résultat et les renommer à nouveau.
+À la fin d'un rangement, la page a une touche **Annuler le rangement**. Cliquez dessus et les fichiers retournent dans leur dossier, avec leur ancien nom. Ils reviennent aussi dans la liste : vous pouvez choisir un autre résultat et les ranger à nouveau.
+
+L'accueil rappelle aussi votre dernier rangement dans un bandeau, avec **Annuler ce rangement**.
 
 ## La page Historique
 
-Ouvrez **Historique** dans la barre latérale, au-dessus de *Réglages* (sur Mac, aussi par **Présentation → Historique** ou <kbd>Cmd</kbd>+<kbd>Y</kbd>). Chaque renommage est une carte, avec la page où il a été fait, le nombre de fichiers et la date.
+Cliquez sur l'horloge en haut à droite de la fenêtre (sur Mac, aussi **Présentation → Historique** ou <kbd>Cmd</kbd>+<kbd>Y</kbd>). Les rangements sont groupés par jour (aujourd'hui, hier, plus tôt ce mois-ci) ; les mois plus anciens sont repliés en une ligne chacun. Chaque ligne donne l'heure, les pochettes, ce qui a été rangé (*5 films rangés*), d'où et vers où, et la taille.
 
-- **Annuler** remet en place tous les fichiers du renommage, après confirmation.
-- Cliquez sur la carte pour voir ses fichiers, ancien nom → nouveau nom. Le bouton **↺** à côté d'un fichier remet en place ce fichier seulement.
-- Un renommage annulé est marqué *Annulé*, ou *En partie annulé* quand seule une partie de ses fichiers est revenue.
-- **Vider l'historique** oublie tous les renommages, après confirmation. Les fichiers restent où ils sont, mais les renommages ne peuvent plus être annulés.
+Cliquez sur un rangement pour le voir sur la scène : d'où il vient et où il est allé, le transfert (déplacés, liens durs ou copiés), la taille, et ses fichiers, chacun avec ce qu'il **était**. Pointez un chemin pour le lire en entier.
+
+- **Annuler** remet tous les fichiers du rangement, après confirmation.
+- La touche à côté d'un fichier (**Remettre ce fichier**) ne remet que ce fichier. Quand un rangement a beaucoup de fichiers, cliquez sur *et N autres fichiers* pour tous les lister.
+- **Ouvrir le dossier** montre où sont allés les fichiers.
+- Un rangement annulé est marqué *Annulé*, ou *En partie annulé* quand seuls certains de ses fichiers sont revenus. Quand des fichiers ont été déplacés depuis, la ligne l'indique.
+- **Vider l'historique**, en bas, oublie tous les rangements, après confirmation. Les fichiers restent où ils sont, mais les rangements ne peuvent plus être annulés.
 
 ## Ce que fait une annulation
 
 - Chaque fichier retourne dans son ancien dossier, avec son ancien nom. Ses sous-titres reviennent avec lui.
-- Un fichier renommé avec un **lien dur** ou une **copie** est supprimé, si l'original est toujours là : l'original n'a jamais bougé.
-- Si un renommage a remplacé un fichier et que *Sauvegarder avant renommage* était activé, le fichier remplacé est remis en place.
-- Les affiches et les pochettes enregistrées par le renommage sont supprimées une fois tous leurs fichiers revenus. Les images qui étaient déjà là ne sont jamais touchées.
-- Les dossiers créés par le renommage sont supprimés quand ils se retrouvent vides.
+- Un fichier rangé avec un **lien dur** ou une **copie** est supprimé, si l'original est toujours là : l'original n'a jamais bougé.
+- Si un rangement a remplacé un fichier et que *Sauvegarder avant renommage* était activé, le fichier remplacé est remis en place.
+- Les affiches et pochettes enregistrées par le rangement sont supprimées une fois tous leurs fichiers revenus. Les images qui étaient déjà là ne sont jamais touchées.
+- Les dossiers créés par le rangement sont supprimés s'ils restent vides.
 
-Une annulation **ne remplace jamais un fichier**. Un fichier reste où il est, et il est cité dans le message avec la raison, quand :
+Une annulation **ne remplace jamais un fichier**. Un fichier est laissé où il est, et listé dans le message avec la raison, quand :
 
-- il a été **déplacé ou supprimé** depuis le renommage ;
+- il a été **déplacé ou supprimé** depuis le rangement ;
 - **un autre fichier porte son ancien nom** dans l'ancien dossier.
 
-Déplacez ou renommez ce fichier vous-même, puis cliquez à nouveau sur **Annuler** : les fichiers déjà revenus sont ignorés.
+Déplacez ou renommez ce fichier vous-même, puis cliquez de nouveau sur **Annuler** : les fichiers déjà revenus sont ignorés.

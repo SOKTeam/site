@@ -4,7 +4,7 @@ description: Rinomini i Suoi episodi e li ordini in cartelle per serie e stagion
 order: 2
 ---
 
-La pagina **Serie TV** prende una cartella di episodi e la trasforma in una libreria ordinata per serie e stagione.
+La pagina **Serie TV** prende episodi, di una serie o di più serie, e ne fa una libreria ordinata per serie e stagione.
 
 ## Prima di iniziare
 
@@ -16,40 +16,31 @@ S.O.K trova il numero di stagione e di episodio in ogni nome di file. Le forme p
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-I file senza numero di stagione e di episodio mantengono il loro nome originale.
+Un file di cui S.O.K non sa leggere il nome può essere descritto in [Impostazioni → Formati di ingresso](/it/guide/settings#formati-di-ingresso).
 
 **Formati supportati:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Passo dopo passo
 
-### 1. Aggiunga le cartelle sorgenti
+### 1. Aggiunga i Suoi episodi
 
-Trascini una o più cartelle su **Cartelle sorgenti**, oppure clicchi sulla zona per sceglierle. S.O.K esamina anche le sottocartelle.
+Trascini una o più cartelle sulla finestra, oppure clicchi su **Scegli una cartella**. S.O.K guarda anche nelle sottocartelle. Raggruppa gli episodi per serie, quindi una cartella di download con più serie va benissimo: la frase sotto il titolo dice allora *Distribuiti in 2 serie.*
 
-Il titolo dell'anteprima indica quanti file sono stati trovati, per esempio *Anteprima (10 file da Season 1)*.
+### 2. Controlli ogni serie
 
-### 2. Scelga la serie
+Ogni serie è una riga: la sua locandina, il suo titolo, le sue stagioni e il numero di episodi (*Stagione 1 · 3 episodi*). Sotto la serie scelta sono elencati i suoi episodi con il nuovo nome (*S01E01 Questione di chimica*) e ciò che era ogni file.
 
-S.O.K legge il nome del primo file, deduce la serie e sceglie da solo il primo risultato della ricerca.
+La scena mostra la locandina della serie e, per ogni stagione, un quadrato per episodio: quelli che ha sono accesi, per esempio *3 episodi trovati su 7*.
 
-Se non è la serie giusta:
-
-1. Digiti il nome nel campo di ricerca. La ricerca parte da 2 caratteri.
-2. Clicchi sul risultato giusto nell'elenco. Il poster e l'anno aiutano a distinguere i remake.
-
-Una volta scelta la serie, S.O.K scarica l'elenco dei suoi episodi. Il messaggio *Caricamento episodi...* compare per un momento.
+Se S.O.K non è sicuro della serie, o non ha trovato nulla, la scena chiede **Quale serie è?** Scriva il titolo e clicchi sul risultato giusto (l'anno aiuta a distinguere i remake). **Non è questo** ricerca una serie sbagliata, e **Lascia questo file** la toglie dall'elenco: i suoi file restano dove sono.
 
 ### 3. Scelga la destinazione
 
-Trascini una cartella su **Destinazione**, oppure ci clicchi sopra per sceglierla. Di solito è la radice della Sua libreria di serie (per esempio `D:\Media\Serie TV`).
+La destinazione delle serie è quella di [Impostazioni → Destinazioni](/it/guide/settings#destinazioni), di solito la radice della Sua libreria di serie (per esempio `D:\Media\Serie TV`). Per cambiarla, clicchi su **Cambia cartella** in basso.
 
-### 4. Controlli l'anteprima
+### 4. Sistemi
 
-Il pannello **Anteprima** mostra il nome attuale di ogni file e il suo nuovo nome. Vengono elencati solo i primi 15 file; una riga come *+ 12 altri...* riassume il resto.
-
-### 5. Organizzi
-
-Clicchi su **Organizza file** e confermi. Una barra di avanzamento mostra ogni file mentre viene spostato.
+Clicchi su **Sistema gli episodi** (<kbd>Cmd</kbd>+<kbd>R</kbd> su Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> su Windows e Linux). Non c'è conferma: l'elenco mostra ogni file mentre si sposta, e **Ferma** si ferma dopo il file in corso. Alla fine, **Annulla il riordino** rimette ogni file dov'era.
 
 ## Risultato
 
@@ -64,9 +55,6 @@ Serie TV/
     └── Stagione 2/
         └── ...
 ```
+La parola *Stagione* segue la lingua dell'app (*Season*, *Saison*…). Quando la serie ha già cartelle di stagione nella sua cartella, una nuova stagione prende lo stesso stile: `Stagione 05` accanto a `Stagione 01`.
 
-Può cambiare il formato dei nomi dei file in [Impostazioni → Formati di uscita](/it/guide/settings#formati-di-uscita). Il messaggio finale ha un pulsante **Annulla la rinominazione**, e ogni riordino compare nella pagina [Cronologia](/it/guide/history).
-
-## Creare le cartelle della serie
-
-Una volta scelte la serie e la destinazione, compare il pulsante **Crea cartelle serie**. Crea la cartella della serie e una cartella vuota per stagione, senza spostare alcun file. È utile per preparare una libreria prima di aggiungervi episodi.
+Può cambiare il formato dei nomi in [Impostazioni → Nomi dei file](/it/guide/settings#nomi-dei-file). Ogni riordino compare nella pagina [Cronologia](/it/guide/history).

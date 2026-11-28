@@ -44,38 +44,44 @@ S.O.K działa bez konfiguracji: główne bazy danych (TMDB, TVDB) mają wbudowan
 
 ## Interfejs
 
-Okno ma dwie części:
+U góry okna znajduje się nawigacja:
 
-- **Pasek boczny (po lewej)**: służy do przechodzenia między stronami. Ikona menu u góry zwija go lub rozwija.
-  - **Biblioteka**: *Strona główna*, *Seriale*, *Filmy*, *Muzyka*, *Książki*, *Gry*
-  - **Ogólne**: *Historia*, *Ustawienia*
-- **Obszar główny (po prawej)**: wybrana strona.
+- sześcian **S.O.K** prowadzi z powrotem na stronę główną;
+- **Filmy**, **Seriale**, **Muzyka**, **Książki** i **Gry** otwierają stronę danego typu. Mała liczba obok strony mówi, ile plików czeka na niej na uporządkowanie;
+- po prawej zegar otwiera [Historię](/pl/guide/history), a koło zębate [Ustawienia](/pl/guide/settings).
+
+Na Macu strony otwiera też menu **Widok**: <kbd>Cmd</kbd>+<kbd>1</kbd> dla strony głównej, od <kbd>Cmd</kbd>+<kbd>2</kbd> do <kbd>Cmd</kbd>+<kbd>6</kbd> dla pięciu typów, <kbd>Cmd</kbd>+<kbd>Y</kbd> dla Historii.
+
+Wszystkie strony mają ten sam układ: po lewej to, co trzeba uporządkować, a po prawej **scena**, która pokazuje wybrany element (jego plakat lub okładkę, to, co znalazł S.O.K, i dokąd trafi).
 
 ### Strona główna
 
-- **Strefa upuszczania**: można na nią upuścić dowolne pliki lub foldery. S.O.K sortuje je według typu (filmy, seriale, albumy, utwory, książki, gry) i pokazuje jedną grupę na serial, na album i na typ. Przycisk **Otwórz** wysyła grupę na jej stronę; gdy wszystkie pliki są jednego typu, jego strona otwiera się od razu. Pliki, których typ jest tylko przypuszczeniem, na przykład obraz dysku, który może być grą lub filmem, trafiają do sekcji *Do sprawdzenia* z podaniem powodu: należy wybrać ich typ i kliknąć **Dodaj**.
-- **Monitorowanie dysków** pokazuje wolne miejsce na każdym dysku (na Macu dysk startowy i zamontowane woluminy; w Linuksie dysk systemowy i dyski zamontowane w `/media`, `/run/media` lub `/mnt`). Ikona jest zielona przy ponad 20 % wolnego miejsca, pomarańczowa poniżej 20 % i czerwona poniżej 10 %.
-- **Szybki dostęp** ma jedną kartę na każdy typ multimediów. Kliknięcie karty otwiera jej stronę.
+Strona główna mówi **Upuść tu wszystko.** Pliki lub foldery można upuścić w dowolnym miejscu okna albo kliknąć **Wybierz folder** (<kbd>Cmd</kbd>+<kbd>O</kbd> na Macu, <kbd>Ctrl</kbd>+<kbd>O</kbd> w Windows i Linuksie).
+
+S.O.K sortuje pliki według typu i wysyła każdy na jego stronę, która od razu go wyszukuje. Strona główna pokazuje wtedy jeden wiersz na typ, z liczbą rozpoznanych plików i plików czekających na odpowiedź; **Zobacz** otwiera stronę.
+
+Typ niektórych plików S.O.K może tylko przypuszczać, na przykład obrazu dysku (gra czy film?) albo filmu wśród odcinków (dodatek?). Są wymienione pod typami, z podaniem powodu: należy wybrać ich typ i kliknąć **Dodaj**.
+
+Po prawej **Twoje dyski** pokazuje zajęte i wolne miejsce na każdym dysku komputera. Pasek przypomina ostatnie porządki, z przyciskiem **Cofnij te porządki**.
 
 ## Pierwsze porządki
 
 Najszybciej można zobaczyć S.O.K w działaniu na przykładzie serialu:
 
-1. W pasku bocznym należy otworzyć **Seriale**.
-2. Folder z odcinkami należy **przeciągnąć i upuścić** na **Foldery źródłowe** lub kliknąć ten obszar, aby go wybrać.
-3. S.O.K odgaduje nazwę serialu na podstawie pierwszego pliku i sam uruchamia wyszukiwanie. Jeśli pierwszy wynik jest błędny, wystarczy wpisać inną nazwę i kliknąć właściwy wynik.
-4. Folder docelowy należy **przeciągnąć i upuścić** na **Cel** lub kliknąć ten obszar, aby go wybrać. Tam powstanie biblioteka.
-5. Po sprawdzeniu **Podglądu** po prawej należy kliknąć **Organizuj pliki** i potwierdzić.
+1. Otworzyć **Seriale**.
+2. Upuścić folder z odcinkami w oknie albo kliknąć **Wybierz folder**. S.O.K grupuje odcinki według serialu i wyszukuje każdy serial.
+3. Kliknąć **Zmień folder** na dole i wybrać, dokąd trafiają seriale. Tam powstanie biblioteka. Można go też ustawić raz na zawsze w [Ustawienia → Miejsca docelowe](/pl/guide/settings#miejsca-docelowe).
+4. Sprawdzić nowe nazwy na liście, a potem kliknąć **Uporządkuj odcinki** (<kbd>Cmd</kbd>+<kbd>R</kbd> na Macu, <kbd>Ctrl</kbd>+<kbd>R</kbd> w Windows i Linuksie).
 
-Następnie komunikat pokazuje, ile plików uporządkowano. Na Macu proponuje pokazanie celu w Finderze. Jeśli coś poszło nie tak, przycisk **Cofnij zmianę nazw** przywraca pliki na miejsce.
+Nie ma potwierdzenia: porządkowanie można zatrzymać przyciskiem **Zatrzymaj** i cofnąć. Na końcu strona pokazuje, ile plików uporządkowano, z przyciskami **Otwórz folder** i **Cofnij porządkowanie**: pliki wracają dokładnie tam, gdzie były.
 
-> **Ważne:** domyślnie pliki są **przenoszone**: opuszczają folder źródłowy i trafiają do celu. Aby zachować oryginały, należy wybrać **Twarde dowiązanie** lub **Kopiuj** w [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie). Zmianę nazw można cofnąć na stronie [Historia](/pl/guide/history), o ile pliki nie zostały w międzyczasie przeniesione.
+> **Ważne:** domyślnie pliki są **przenoszone**: opuszczają folder źródłowy i trafiają do miejsca docelowego. Aby zachować oryginały, należy wybrać **Twarde dowiązanie** lub **Kopiuj** w [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie). Porządki można cofnąć na stronie [Historia](/pl/guide/history), o ile pliki nie zostały w międzyczasie przeniesione.
 
 ## Co dalej
 
 - [Seriale](/pl/guide/tv-shows): seriale, sezony i odcinki
 - [Filmy](/pl/guide/movies): zmiana nazw całego folderu filmów naraz
 - [Muzyka, książki i gry](/pl/guide/music-books-games)
-- [Historia i cofanie](/pl/guide/history): przywracanie plików o zmienionych nazwach
-- [Ustawienia](/pl/guide/settings): motyw, język, formaty nazw, klucze API
+- [Historia i cofanie](/pl/guide/history): przywracanie plików, którym zmieniono nazwy
+- [Ustawienia](/pl/guide/settings): miejsca docelowe, nazwy plików, źródła, motyw i język
 - [FAQ i rozwiązywanie problemów](/pl/guide/faq)

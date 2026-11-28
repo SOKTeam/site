@@ -4,7 +4,7 @@ description: Benennen Sie Ihre Folgen um und sortieren Sie sie in Serien- und St
 order: 2
 ---
 
-Die Seite **Serien** macht aus einem Ordner mit Folgen eine nach Serie und Staffel geordnete Bibliothek.
+Die Seite **Serien** nimmt Folgen, von einer Serie oder von mehreren, und macht daraus eine nach Serie und Staffel geordnete Bibliothek.
 
 ## Bevor Sie beginnen
 
@@ -16,40 +16,31 @@ S.O.K findet die Staffel- und Folgennummer in jedem Dateinamen. Die häufigsten 
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Dateien ohne Staffel- und Folgennummer behalten ihren ursprünglichen Namen.
+Eine Datei, deren Namen S.O.K nicht lesen kann, lässt sich unter [Einstellungen → Eingabeformate](/de/guide/settings#eingabeformate) beschreiben.
 
 **Unterstützte Formate:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Schritt für Schritt
 
-### 1. Quellordner hinzufügen
+### 1. Fügen Sie Ihre Folgen hinzu
 
-Ziehen Sie einen oder mehrere Ordner auf **Quellordner**, oder klicken Sie auf den Bereich, um sie auszuwählen. S.O.K durchsucht auch die Unterordner.
+Legen Sie einen oder mehrere Ordner im Fenster ab, oder klicken Sie auf **Ordner wählen**. S.O.K sucht auch in Unterordnern. Es gruppiert die Folgen nach Serie, ein Download-Ordner mit mehreren Serien ist also kein Problem: Der Satz unter dem Titel sagt dann *Verteilt auf 2 Serien.*
 
-Der Titel der Vorschau zeigt, wie viele Dateien gefunden wurden, zum Beispiel *Vorschau (10 Dateien von Season 1)*.
+### 2. Prüfen Sie jede Serie
 
-### 2. Serie auswählen
+Jede Serie ist eine Zeile: ihr Poster, ihr Titel, ihre Staffeln und die Zahl der Folgen (*Staffel 1 · 3 Folgen*). Unter der gewählten Serie stehen ihre Folgen mit ihrem neuen Namen (*S01E01 Der Einstieg*) und dem, was jede Datei war.
 
-S.O.K liest den Namen der ersten Datei, errät die Serie und wählt von selbst das erste Suchergebnis.
+Die Bühne zeigt das Poster der Serie und für jede Staffel ein Quadrat pro Folge: Die Folgen, die Sie haben, leuchten, zum Beispiel *3 von 7 Folgen gefunden*.
 
-Wenn es nicht die richtige Serie ist:
+Ist sich S.O.K bei der Serie nicht sicher oder hat nichts gefunden, fragt die Bühne **Welche Serie ist es?** Geben Sie den Titel ein und klicken Sie auf das richtige Ergebnis (das Jahr hilft, Remakes zu unterscheiden). **Das ist er nicht** sucht eine falsche Serie erneut, und **Datei liegen lassen** nimmt sie aus der Liste: Ihre Dateien bleiben, wo sie sind.
 
-1. Geben Sie den Namen ins Suchfeld ein. Die Suche startet ab 2 Zeichen.
-2. Klicken Sie auf das richtige Ergebnis in der Liste. Poster und Jahr helfen, Neuverfilmungen zu unterscheiden.
+### 3. Wählen Sie das Ziel
 
-Sobald eine Serie gewählt ist, lädt S.O.K ihre Folgenliste. Die Meldung *Lade Episoden...* erscheint kurz.
+Das Ziel der Serien ist das aus [Einstellungen → Ziele](/de/guide/settings#ziele), meist der Stammordner Ihrer Serienbibliothek (zum Beispiel `D:\Medien\Serien`). Um es zu ändern, klicken Sie unten auf **Ordner ändern**.
 
-### 3. Ziel wählen
+### 4. Sortieren Sie
 
-Ziehen Sie einen Ordner auf **Ziel**, oder klicken Sie darauf, um ihn auszuwählen. Meist ist das der Stammordner Ihrer Serienbibliothek (zum Beispiel `D:\Medien\Serien`).
-
-### 4. Vorschau prüfen
-
-Der Bereich **Vorschau** zeigt den aktuellen und den neuen Namen jeder Datei. Nur die ersten 15 Dateien werden aufgelistet; eine Zeile wie *+ 12 andere...* fasst den Rest zusammen.
-
-### 5. Organisieren
-
-Klicken Sie auf **Dateien organisieren** und bestätigen Sie. Ein Fortschrittsbalken zeigt jede Datei, während sie verschoben wird.
+Klicken Sie auf **Folgen sortieren** (<kbd>Cmd</kbd>+<kbd>R</kbd> auf dem Mac, <kbd>Strg</kbd>+<kbd>R</kbd> unter Windows und Linux). Es gibt keine Bestätigung: Die Liste zeigt jede Datei, während sie bewegt wird, und **Stoppen** hält nach der laufenden Datei an. Am Ende legt **Umbenennung rückgängig machen** jede Datei dorthin zurück, wo sie war.
 
 ## Ergebnis
 
@@ -64,9 +55,6 @@ Serien/
     └── Staffel 2/
         └── ...
 ```
+Das Wort *Staffel* folgt der Sprache der App (*Season*, *Saison*…). Hat die Serie in ihrem Ordner schon Staffelordner, wird eine neue Staffel wie diese benannt: `Staffel 05` neben `Staffel 01`.
 
-Das Format der Dateinamen ändern Sie unter [Einstellungen → Ausgabeformate](/de/guide/settings#ausgabeformate). Die Meldung am Ende hat eine Schaltfläche **Umbenennung rückgängig machen**, und jede Ordnung steht auf der Seite [Verlauf](/de/guide/history).
-
-## Serienordner erstellen
-
-Sobald Serie und Ziel gewählt sind, erscheint die Schaltfläche **Serienordner erstellen**. Sie legt den Serienordner und einen leeren Ordner pro Staffel an, ohne Dateien zu verschieben. Das ist praktisch, um eine Bibliothek vorzubereiten, bevor Folgen hinzukommen.
+Sie können das Format der Namen unter [Einstellungen → Dateinamen](/de/guide/settings#dateinamen) ändern. Jede Sortierung steht auf der Seite [Verlauf](/de/guide/history).

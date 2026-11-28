@@ -4,7 +4,7 @@ description: Installi S.O.K su un NAS o un server domestico con Docker e riordin
 order: 7
 ---
 
-S.O.K Server è lo stesso motore dell'app, in un'immagine Docker con interfaccia web. Lo installi su un NAS o un server domestico, gli indichi le cartelle dei download e le riordini da qualsiasi browser: riconosce ogni file, mostra i nuovi nomi in una tabella e rinomina tutto in una volta o riga per riga. Oppure lo lasci [ordinare da solo i nuovi download](#ordinamento-automatico) e avvisare Discord, Jellyfin o Plex.
+S.O.K Server è lo stesso motore dell'app, in un'immagine Docker con un'interfaccia web. Lo installi su un NAS o un server domestico, gli indichi le Sue cartelle di download e le riordini da qualsiasi browser, su un computer, un tablet o un telefono: capisce cos'è ogni file, mostra i nuovi nomi e sistema tutto in una volta o riga per riga. Oppure lo lasci [sistemare da solo i nuovi download](#ordinamento-automatico) e avvisare Discord, Jellyfin o Plex.
 
 Usa i **collegamenti fisici** per impostazione predefinita: il file rinominato e il download sono lo stesso file sul disco, così i Suoi torrent continuano a essere condivisi senza occupare altro spazio.
 
@@ -49,87 +49,133 @@ Montarle separatamente (`/mnt/storage/downloads:/downloads` e `/mnt/storage/medi
 
 ## Prima visita
 
-La prima pagina Le chiede di creare il Suo account: un nome utente e una password di almeno 8 caratteri. L'interfaccia prende la lingua del Suo browser; la cambi in **Impostazioni → Aspetto**.
+Un assistente fa una domanda alla volta:
 
-Resta connesso per 30 giorni in quel browser. Dopo 5 password errate, i tentativi successivi attendono 30 secondi.
+1. **Account**: un nome e una password di almeno 8 caratteri. È l'unico account del server, per entrare da qualsiasi dispositivo.
+2. **Download**: le cartelle dove il Suo client torrent o Usenet mette ciò che scarica, come le vede il server (`/data/downloads`, non il percorso del Suo NAS). Le scelga tra le cartelle del server.
+3. **Libreria**: dove va ogni tipo (film, serie, musica, libri, giochi). Clicchi su una cartella per cambiarla; un tipo che non ha può restare senza cartella.
+4. **E l'originale**: **come hard link** (predefinito), **come copie** o **spostati**.
+5. **Sistemare da solo**: sì o no, e ogni quanto (veda [Ordinamento automatico](#ordinamento-automatico)).
 
-**Password dimenticata?** Aggiunga `SOK_RESET_PASSWORD=1` e la Sua nuova password in `SOK_PASSWORD` all'`environment` del file compose, poi riavvii il container (`docker compose up -d`). Acceda con la nuova password, poi tolga entrambe le righe. Le Sue impostazioni, la cronologia e le Sue scelte vengono mantenute.
+**È pronto** riassume poi dove vanno i file, e **Avvia la prima analisi** apre l'interfaccia. Tutto si può cambiare in seguito nelle impostazioni.
 
-## Impostazioni
+L'interfaccia prende la lingua del Suo browser. Resta connesso per 30 giorni su quel browser. Dopo 5 password sbagliate, i tentativi successivi attendono 30 secondi.
 
-Apra **Impostazioni** in fondo alla barra laterale. Hanno cinque schede, e ogni modifica viene salvata subito.
+**Password dimenticata?** Aggiunga `SOK_RESET_PASSWORD=1` e la Sua nuova password in `SOK_PASSWORD` all'`environment` del file compose, poi riavvii il container (`docker compose up -d`). Acceda con la nuova password, poi tolga le due righe. Le Sue impostazioni, la Sua cronologia e le Sue scelte vengono conservate.
 
-- **Cartelle**: le Sue **cartelle sorgenti** (i download) e le **cartelle di destinazione** di ogni tipo (film, serie TV, musica, libri, giochi). Clicchi su **Aggiungi una cartella…**, poi digiti il percorso come lo vede il server (`/data/downloads`, non il percorso del Suo NAS) o clicchi su **Sfoglia…** per sceglierlo tra le cartelle del server. Con più destinazioni per un tipo, ogni riga della sua scheda può sceglierne una.
-  Sotto, la **modalità file**: **Collegamento fisico** (predefinita), **Copia** o **Sposta**. In modalità collegamento fisico, se una cartella aggiunta (o la modalità stessa) rende impossibile un collegamento fisico, una finestra spiega perché e cosa cambiare, con un pulsante per passare a **Copia**; una riga sotto le scelte la riapre finché il problema resta.
-- **Automazione**: l'[ordinamento automatico](#ordinamento-automatico) e le [notifiche](#notifiche).
-- **Rinomina**: il **comportamento** e i **formati di uscita**, come nell'app (veda [Impostazioni](/it/guide/settings)).
-- **Chiavi API**: a differenza dell'app, l'immagine **non ha una chiave integrata**. TMDB (film e serie TV) richiede la Sua chiave, gratuita su [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz e Open Library funzionano senza. Incolli una chiave, clicchi su **Salva**, poi su **Testa**. Le chiavi sono salvate cifrate e non vengono più mostrate. Ogni tipo ha la sua **API preferita** in cima al suo gruppo.
-- **Aspetto**: la **lingua** e il **tema**: **Scuro** (predefinito), **Chiaro** o **Sistema**, che segue la modalità chiara o scura del Suo dispositivo. Il tema viene salvato in ogni browser.
+## L'interfaccia
 
-Può anche fornire le chiavi con variabili d'ambiente, come `API_KEY_TMDB_V4`: compaiono allora come *Impostata da una variabile d'ambiente* e non si possono cambiare dall'interfaccia.
+In alto, come nell'app: il cubo porta all'**Analisi**, poi **Film**, **Serie TV**, **Musica**, **Libri** e **Giochi**, ognuno con il numero di file da sistemare. A destra, la **Cronologia**, le **Impostazioni** e il tasto per uscire. Su un telefono, un menu li sostituisce.
 
 ## Analizzare i download
 
-Nella pagina **Analisi**, clicchi su **Analizza**. S.O.K ordina per tipo i file delle Sue cartelle sorgenti, poi cerca ciascuno; l'avanzamento si vede in diretta, e può chiudere la pagina nel frattempo.
+Nella pagina **Analisi**, clicchi su **Analizza**. S.O.K ordina i file delle Sue cartelle di origine per tipo, poi cerca ciascuno di essi; l'avanzamento si vede in diretta, e nel frattempo può cambiare pagina.
 
-In alto, una striscia mostra le Sue cartelle sorgenti, l'ultima analisi e l'ordinamento automatico; un problema (una chiave mancante, una quota esaurita, una cartella non trovata) compare subito sotto. Poi una tabella indica, per ogni tipo, i suoi file e quanti sono **Pronti**, **Da scegliere** e **Mancanti**: **Apri** porta alla sua scheda. I **File da verificare** sono file il cui tipo è un'ipotesi (un'immagine disco, un video tra degli episodi…): confermi il tipo o ne scelga un altro: il file passa alla sua scheda e viene cercato subito, e le analisi successive se ne ricordano.
+La pagina indica poi quanti file ci sono da sistemare, con una riga per tipo: quanti sono riconosciuti, da scegliere e non trovati, e **Vedi** per aprirne la schermata. A destra, le Sue cartelle di origine e **I tuoi dischi**, con lo spazio usato e libero.
 
-Ogni nuova analisi mantiene le Sue scelte: il risultato, il testo di ricerca e la destinazione di una riga ritrovata.
+**Da verificare** elenca i file il cui tipo è una supposizione (un'immagine disco, un video tra episodi…), con il motivo: clicchi sul tipo giusto. Il file raggiunge la sua schermata e viene cercato subito, e le analisi successive se lo ricordano.
 
-## Controllare e rinominare
+Ogni nuova analisi conserva ciò che ha scelto: il risultato, il testo di ricerca e la destinazione di una riga ritrovata.
 
-Ogni tipo ha la sua scheda, con la modalità file e la destinazione sotto il titolo. Le righe formano una tabella: il poster, il titolo e il file, il **nuovo nome** (in verde quando è Pronto) e lo stato. Una riga è un film, un brano, un libro o un gioco, oppure un'intera serie o un intero album con i suoi file; le schede sopra la tabella mostrano le righe di uno stato.
+## Controllare e sistemare
+
+Ogni tipo ha la sua schermata: una frase (*9 film da sistemare.*), dei filtri (**Tutti**, **Pronti**, **Da scegliere**, **Non trovati**) e l'elenco. Ogni riga ha la locandina, il titolo trovato, ciò che il file **era** e l'indicatore a cinque tacche di quanto S.O.K è sicuro. Una serie è una sola riga con i suoi episodi; ci clicchi di nuovo per ripiegarli o aprirli.
+
+Clicchi su una riga per vederla sulla scena a destra: la sua locandina, la sua dimensione, la modalità file, il database che l'ha riconosciuta e dove **sarà sistemato**. Con più cartelle di destinazione per il tipo, clicchi su quella in cui deve andare.
 
 | Stato | Significato |
 | --- | --- |
-| **Pronto** | Un unico risultato sicuro: il titolo e l'anno (o l'autore, l'artista) corrispondono. |
-| **Scegli** | Più risultati potrebbero andare bene. Clicchi sulla riga per vederli, con il poster e il riassunto, e scelga quello giusto. |
-| **Mancante** | Nessun risultato. Clicchi sull'icona di ricerca e digiti un altro titolo. |
+| **Pronto** | Un risultato sicuro: il titolo e l'anno (o l'autore, l'artista) corrispondono. |
+| **Da scegliere** | Più risultati possibili, o una domanda in sospeso (la cartella di una serie, la lingua di una traccia). La scena mostra i risultati, con la loro locandina: clicchi su quello giusto. |
+| **Non trovato** | Non è stato trovato nulla. Cerchi un altro titolo sulla scena, o lasci il file dov'è. |
 
-Sotto il nuovo nome c'è la sua cartella; espanda una serie per vedere ogni episodio con il suo nuovo nome.
+**Non è questo**, sulla scena, ricerca una riga sbagliata.
 
-Clicchi su **Rinomina i pronti**, in alto, oppure spunti alcune righe (la casella dell'intestazione le spunta tutte) e clicchi su **Rinomina la selezione**, sotto la tabella. Una conferma indica il numero di file e la modalità file. Le righe rinominate lasciano la tabella; un file che non è stato possibile rinominare resta sulla sua riga con il motivo.
+Clicchi su **Sistema i film** (o gli episodi, le tracce…), in basso, per sistemare tutte le righe pronte. Per sistemarne solo alcune, faccia <kbd>Cmd</kbd>-clic o <kbd>Ctrl</kbd>-clic sulle righe (<kbd>Maiusc</kbd>-clic per un intervallo, una pressione lunga su un telefono), poi clicchi su **Sistema la selezione**. La riga sotto il tasto indica la modalità file e dove vanno i file.
 
-I sottotitoli seguono il loro video (`Film.it.srt` diventa `Dune (2021).it.srt`), come nell'app.
+Prima di iniziare, il server verifica lo spazio sui dischi (veda *Lascia libero su ogni disco* nelle [Impostazioni](#impostazioni)) e, in modalità collegamento fisico, che i collegamenti possano funzionare. Le righe sistemate escono dall'elenco; un file che non è stato possibile sistemare resta sulla sua riga, con il motivo. Alla fine, **Annulla questo** rimette a posto i file.
+
+### Una serie già presente nella Sua libreria
+
+Quando una serie ha già una cartella nella Sua libreria di serie, i suoi nuovi episodi vanno lì, anche se la cartella ha un altro nome: S.O.K la riconosce da un identificativo nel suo nome o nel suo `tvshow.nfo`, da dove ha già messo la serie in passato, o da uno dei titoli della serie (il titolo originale, un'altra lingua). La scena dice come l'ha trovata e quali stagioni ed episodi ci sono già. La cartella non viene mai rinominata, e una nuova stagione prende lo stile delle altre (`Stagione 05` accanto a `Stagione 01`).
+
+Quando la serie ha più cartelle, la riga aspetta: la scena chiede **In quale cartella?** Ne scelga una, oppure **Nuova cartella**.
+
+### Sottotitoli
+
+I sottotitoli seguono il loro video (`Film.it.srt` diventa `Dune (2021).it.srt`), come nell'app: anche quelli di una cartella `Subs`, e S.O.K legge il testo dei sottotitoli senza lingua per aggiungerla (veda [Impostazioni → Comportamento](/it/guide/settings#sottotitoli)).
+
+## I video stessi
+
+Tre interruttori di **Impostazioni → Comportamento** modificano i video, solo in modalità **Copia** o **Sposta**: con i collegamenti fisici, il file è quello del torrent e non deve cambiare. Sono disattivati per impostazione predefinita.
+
+### Converti i video in MKV
+
+I video MP4, M4V, MOV e TS diventano MKV mentre vengono sistemati. Cambia solo il contenitore: non si perde qualità. Il nuovo MKV viene verificato (le sue tracce e la sua durata) prima di prendere il suo posto; al minimo problema, l'originale non viene toccato e il file resta sulla sua riga. In modalità **Sposta**, l'originale viene eliminato una volta che il MKV è al suo posto. I video AVI non vengono convertiti.
+
+### Completa le lingue delle tracce
+
+Una traccia audio o di sottotitoli senza lingua fa scegliere quella sbagliata a Jellyfin, Plex o a un televisore. S.O.K legge le tracce dei video durante l'analisi, e la scena mostra **Audio senza lingua** e **Sottotitoli senza lingua**. Con l'interruttore attivo, scrive le lingue di cui è sicuro: dal nome della traccia (*Italian AC3 5.1*), dal testo di un sottotitolo, oppure, per una sola traccia audio, dal nome del file (`ITA`, `VOSTFR`…) o dalla lingua originale del film.
+
+Clicchi su **Audio senza lingua** o **Sottotitoli senza lingua** sulla scena per vedere ogni traccia, cosa le dà S.O.K e perché, e sceglierne Lei la lingua (per una serie, una scelta vale per tutti gli episodi). Le Sue scelte vengono scritte anche con l'interruttore disattivato.
+
+**Lingua incerta** dice cosa succede quando una traccia non ha una lingua di cui S.O.K è sicuro: **Riordina comunque** (predefinito), **Attendi per l'audio** o **Attendi per tutto**. Una riga in attesa è *da scegliere*: la scena chiede **Quale lingua?**, con **Scegli le lingue** e **Riordina senza queste lingue**.
+
+### Scrivi le informazioni nei file
+
+S.O.K scrive le informazioni del film o dell'episodio nel suo video: il titolo, l'anno, i registi, i generi, la trama e la locandina (per un episodio, la serie, la stagione, il numero e il titolo dell'episodio). Un lettore, Esplora file di Windows o il Finder mostrano allora il vero titolo e la locandina invece del nome del download. Funziona con i video MKV e MP4, e sostituisce le informazioni già presenti.
 
 ## Ordinamento automatico
 
-S.O.K Server può fare tutto questo da solo. In **Impostazioni → Automazione**, attivi **Ordina automaticamente i nuovi file**: chiede prima conferma, perché le righe Pronto verranno rinominate senza di Lei, anche quelle già nelle schede.
+S.O.K Server può fare tutto questo da solo. In **Impostazioni → Ordinamento automatico**, attivi **Ordina automaticamente i nuovi file**: prima chiede conferma, perché le righe pronte verranno sistemate senza di Lei, anche quelle già mostrate.
 
-- Ogni **5 minuti** (può cambiarlo, da 1 a 1440), il server guarda le Sue cartelle sorgenti.
-- Un file viene preso **una volta finito il suo download**: quando ha la stessa dimensione del controllo precedente. I file ancora in download (`.part`, `.!qB`, `.crdownload`…) vengono tralasciati.
-- I nuovi file finiti avviano un'analisi, poi le righe **Pronto** vengono rinominate. Le righe da scegliere, quelle mancanti e i file da verificare **La aspettano** nelle schede, come dopo un clic su **Analizza**.
-- La striscia della pagina **Analisi** mostra che è attivo e il suo ultimo ordinamento (i file rinominati; il suo ultimo controllo passandoci sopra), e ciò che lo ha fermato compare sotto (un tipo senza cartella di destinazione, una chiave mancante…).
+- Ogni **5 minuti** (modificabile, da 1 a 1440), il server guarda le Sue cartelle di origine.
+- Un file viene preso **quando il suo download è terminato**: la stessa dimensione del passaggio precedente. I file ancora in download (`.part`, `.!qB`, `.crdownload`…) vengono lasciati fuori.
+- I nuovi file terminati avviano un'analisi, poi le righe **pronte** vengono sistemate. Le righe da scegliere, quelle non trovate e i file da verificare **La aspettano**, come dopo un clic su **Analizza**.
+- Una riga che rende pronta Lei stesso (un risultato scelto, una cartella scelta, una lingua indicata) viene sistemata al passaggio successivo, anche senza nuovi file.
+- La pagina Analisi indica che è attivo, e le impostazioni mostrano il suo ultimo passaggio e ciò che ha sistemato.
 
-Tutto ciò che rinomina è nella **Cronologia**, segnato come *automatica*, e si annulla come il resto.
+Tutto ciò che sistema è nella **Cronologia**, segnato come sistemato dall'ordinamento automatico, e si annulla come il resto.
 
 ## Notifiche
 
-Dopo ogni rinomina, manuale o automatica, S.O.K Server può avvisare le Sue altre app. Le imposti in **Impostazioni → Automazione**, sotto l'ordinamento automatico, poi clicchi su **Testa**:
+Dopo ogni riordino, manuale o automatico, S.O.K Server può avvisare le Sue altre app. Le configuri in **Impostazioni → Notifiche**: clicchi su una riga, la compili, **Salva**, poi **Testa**:
 
-| Destinazione | Cosa indicare | Cosa fa |
+| Destinatario | Cosa indicare | Cosa fa |
 | --- | --- | --- |
 | **Discord** | L'indirizzo di un webhook di un canale (impostazioni del canale → Integrazioni → Webhook) | Pubblica i file rinominati |
-| **Jellyfin** | Il suo indirizzo (`http://jellyfin:8096`) e una chiave API (Pannello di controllo → Chiavi API) | Aggiorna le librerie |
+| **Jellyfin** | Il suo indirizzo (`http://jellyfin:8096`) e una chiave API (Dashboard → Chiavi API) | Aggiorna le librerie |
 | **Plex** | Il suo indirizzo (`http://plex:32400`) e il Suo token Plex | Aggiorna le librerie |
-| **Webhook** | Un indirizzo qualsiasi | Invia la rinomina in JSON (Home Assistant, n8n…) |
+| **Webhook** | Qualsiasi indirizzo | Invia il riordino in JSON (Home Assistant, n8n…) |
 
-Gli indirizzi dei webhook, la chiave e il token non vengono più mostrati una volta salvati.
+Gli indirizzi dei webhook, la chiave e il token non vengono più mostrati una volta salvati. Quando l'ordinamento automatico non riesce a sistemare dei file per mancanza di spazio, vengono avvisati anche Discord, il webhook e lo script.
 
-**Uno script** può anche essere eseguito dopo ogni rinomina, con la rinomina in JSON sul suo input e `SOK_MEDIA_TYPE`, `SOK_RENAMED` e `SOK_AUTO` nel suo ambiente. Per sicurezza, non si può impostare dalla pagina web: metta lo script in una cartella montata e indichi il suo percorso nell'`environment` del container, per esempio `SOK_AFTER_RENAME=/config/after-rename.sh`.
+**Uno script** può essere eseguito anche dopo ogni riordino, con il riordino in JSON sul suo input e `SOK_MEDIA_TYPE`, `SOK_RENAMED` e `SOK_AUTO` nel suo ambiente. Per sicurezza, non si imposta dalla pagina web: metta lo script in una cartella montata e ne indichi il percorso nell'`environment` del container, per esempio `SOK_AFTER_RENAME=/config/after-rename.sh`.
+
+## Impostazioni
+
+Le impostazioni stanno in un'unica pagina di blocchi, e ogni modifica viene salvata subito. A destra, l'anteprima dal vivo mostra un file prima e dopo, con il modello di nome che sta modificando.
+
+- **Cartelle**: le Sue **origini** (monitorate) e le **destinazioni** di ogni tipo; la prima di un tipo è quella predefinita. Clicchi su **Sfoglia…** per scegliere una cartella del server.
+- **Comportamento**: la **modalità file** (**Collegamento fisico**, predefinito, **Copia** o **Sposta**), poi gli stessi interruttori dell'app (veda [Impostazioni](/it/guide/settings#comportamento)), i [tre interruttori dei video](#i-video-stessi), **Lingua incerta** e **Lascia libero su ogni disco** (1 GB per impostazione predefinita): prima di sistemare, il server verifica che i dischi che ricevono copie conservino quello spazio; altrimenti non si sposta nulla e indica quanto manca. In modalità collegamento fisico, verifica che i collegamenti funzionino tra le Sue cartelle e, se no, dice cosa cambiare, con un tasto per passare a **Copia**.
+- **Ordinamento automatico** e **Notifiche**: veda sopra.
+- **Nomi dei file**: i modelli di nome, gli stessi dell'app (veda [Impostazioni → Nomi dei file](/it/guide/settings#nomi-dei-file)).
+- **Origini**: i servizi cercati per primi per ogni tipo, e le loro chiavi. A differenza dell'app, l'immagine **non ha alcuna chiave integrata**: TMDB (film e serie) richiede la Sua chiave, gratuita su [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz e Open Library funzionano senza. Clicchi su un servizio, incolli la chiave, **Salva**, poi **Testa**. Le chiavi vengono salvate cifrate e non vengono più mostrate. Le chiavi date da variabili d'ambiente, come `API_KEY_TMDB_V4`, appaiono come *Impostata da una variabile d'ambiente* e non si possono cambiare dall'interfaccia.
+- **Aspetto**: il **tema**, **Scuro** (predefinito), **Chiaro** o **Sistema**, conservato in ogni browser, e la **lingua** dell'interfaccia e dei nomi delle cartelle.
+- **Account** e **Informazioni**: chi è connesso, la versione, la cartella dei dati e la documentazione.
 
 ## Cronologia e annullamento
 
-La **Cronologia** elenca le Sue rinomine per giorno, con ora, tipo, file e modalità file. **Annulla** rimette a posto tutti i file di una rinomina; apra una rinomina per vedere ogni file con il suo nuovo nome, e clicchi su **Rimetti** per rimettere a posto un solo file (con i suoi sottotitoli).
+La **Cronologia** elenca i Suoi riordini per giorno, con ora, tipo, file, da dove e verso dove. Clicchi su uno per vederne i file con ciò che era ciascuno: **Annulla questo** rimette tutti i file del riordino, dopo una conferma; **Rimetti** rimette un solo file (con i suoi sottotitoli). Dopo un annullamento parziale, **Annulla il resto** lo completa.
 
-- Un **collegamento fisico** o una **copia** viene eliminato: l'originale non si è mai mosso.
-- Un file **spostato** torna nella sua cartella precedente.
+- Un **collegamento fisico** o una **copia** viene eliminato: l'originale non si è mai mosso. Una copia convertita in MKV, o in cui sono state scritte lingue o informazioni, viene eliminata anch'essa finché il suo originale è lì.
+- Un file **spostato** torna nella sua vecchia cartella.
 
-L'annullamento non sostituisce mai un file, come nell'app (veda [Cronologia e annullamento](/it/guide/history#cosa-fa-lannullamento)).
+Un annullamento non sostituisce mai un file, come nell'app (veda [Cronologia e annullamento](/it/guide/history#cosa-fa-lannullamento)).
 
 ### File già elaborati
 
-Con i collegamenti fisici, un file rinominato resta nei Suoi download. S.O.K se lo ricorda e lo esclude dalle analisi successive, finché non cambia. La scheda **Già elaborati** della pagina Cronologia li elenca; ne spunti uno e clicchi su **Rianalizza la selezione** per rinominarlo di nuovo. Anche un file la cui rinomina è stata annullata viene analizzato di nuovo.
+Con i collegamenti fisici, un file rinominato resta nei Suoi download. S.O.K se lo ricorda e lo lascia fuori dalle analisi successive, finché non cambia: la pagina Analisi indica quanti vengono messi da parte, con **Mostrali**. L'elenco **Già elaborati** della Cronologia li mostra; scelga quelli da riprendere (il segno di una miniatura, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-clic o una pressione lunga) e clicchi su **Analizza di nuovo**: la prossima analisi li prende come se fossero appena arrivati. Anche un file il cui riordino è stato annullato viene analizzato di nuovo.
 
 ## Aggiornare
 

@@ -6,17 +6,17 @@ order: 7
 
 ## Ogólne
 
-### Czy S.O.K jest darmowy?
+### Czy S.O.K jest bezpłatny?
 
-Tak. S.O.K jest darmowy i open source, na licencji MIT. Kod źródłowy jest na [GitHubie](https://github.com/SOKTeam/S.O.K).
+Tak. S.O.K jest bezpłatny i otwartoźródłowy, na licencji MIT. Kod źródłowy jest na [GitHubie](https://github.com/SOKTeam/S.O.K).
 
-### Czy S.O.K działa na serwerze NAS lub serwerze domowym?
+### Czy S.O.K może działać na serwerze NAS lub serwerze domowym?
 
-Tak: [S.O.K Server](/pl/guide/server) to obraz Docker z interfejsem webowym. Porządkuje pobrane pliki za pomocą twardych dowiązań, więc torrenty nadal są udostępniane, i może sam porządkować nowe pliki.
+Tak: [S.O.K Server](/pl/guide/server) to obraz Dockera z interfejsem webowym. Porządkuje pobrane pliki za pomocą twardych dowiązań, więc torrenty dalej są udostępniane, i może sam porządkować nowe pobrane pliki.
 
 ### Czy S.O.K kopiuje, czy przenosi moje pliki?
 
-Domyślnie je **przenosi**: po uporządkowaniu plików nie ma już w folderze źródłowym. W [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie) tryb plików może je **kopiować** lub tworzyć **twarde dowiązania**: oryginał zostaje na miejscu (torrent nadal jest udostępniany) bez zajmowania dodatkowego miejsca. Przed potwierdzeniem warto sprawdzić podgląd. Jeśli coś poszło nie tak, zmianę nazw można cofnąć z komunikatu na końcu lub na stronie [Historia](/pl/guide/history).
+Domyślnie je **przenosi**: po porządkowaniu plików nie ma już w folderze źródłowym. W [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie) tryb plików może je **kopiować** albo tworzyć **twarde dowiązania**: oryginał zostaje na miejscu (torrent dalej jest udostępniany) bez zajmowania dodatkowego miejsca. Przed porządkowaniem warto sprawdzić nowe nazwy na liście. Jeśli coś poszło nie tak, wystarczy kliknąć **Cofnij porządkowanie** na końcu strony albo cofnąć je na stronie [Historia](/pl/guide/history).
 
 ### Czy moja biblioteka jest zgodna z Plex, Jellyfin lub Kodi?
 
@@ -24,59 +24,58 @@ Tak. Domyślne nazwy i foldery (`Serial/Sezon 1/Serial S01E01 Tytuł.mkv`, `Film
 
 ### Czy potrzebne jest konto lub klucz API?
 
-Nie dla seriali i filmów: TMDB i TVDB mają wbudowany klucz. Tylko niektóre usługi wymagają połączenia (Spotify, IGDB) lub klucza osobistego (OMDb, Last.fm). Zob. [Ustawienia → Klucze API](/pl/guide/settings#klucze-api).
+Nie, nie dla filmów, seriali, muzyki i książek: TMDB i TVDB mają wbudowany klucz, a Deezer, MusicBrainz, Google Books i Open Library są bezpłatne. Gry wymagają bezpłatnego klucza osobistego (RAWG) albo połączenia (IGDB). Zob. [Ustawienia → Źródła](/pl/guide/settings#źródła).
 
 ### Czy S.O.K potrzebuje połączenia z internetem?
 
-Tak, do przeszukiwania baz danych. Zmiana nazw i przenoszenie plików odbywają się na komputerze.
+Tak, aby przeszukiwać bazy danych. Zmiana nazw i przenoszenie plików odbywają się na komputerze.
 
 ## Problemy
 
-### „Nie znaleziono plików”
+### „Nie rozpoznano plików multimedialnych”
 
-- Należy sprawdzić, czy folder zawiera pliki w [obsługiwanym formacie](/pl/guide/tv-shows#zanim-państwo-zaczną).
-- Należy sprawdzić, czy to właściwa strona: folder z filmami dodany na stronie *Muzyka* niczego nie znajdzie.
+- Należy sprawdzić, czy folder zawiera pliki w [obsługiwanym formacie](/pl/guide/tv-shows#zanim-państwo-zaczną). Komunikat wymienia rozszerzenia akceptowane przez S.O.K.
+- Archiwa, programy i dokumenty tekstowe są akceptowane tylko na stronie ich typu.
 
-### Wyszukiwanie nie znajduje moich multimediów
+### Wyszukiwanie nie znajduje mojego materiału
 
-- Wpisać co najmniej 2 znaki.
-- Szukać tytułu oryginalnego lub tytułu w języku wybranym w *Ustawieniach*.
-- Na stronie *Filmy* dodać rok do tekstu wyszukiwania: `Dune 2021`.
-- Sprawdzić połączenie z internetem.
+- Należy wyszukać tytuł oryginalny albo tytuł w języku wybranym w *Ustawieniach*.
+- Na stronie *Filmy* warto dodać rok do tekstu wyszukiwania: `Dune 2021`.
+- Należy sprawdzić połączenie z internetem.
 
-### Nazwa pliku jest odczytywana błędnie
+### Nazwa pliku jest źle odczytywana
 
-Wyświetlany tytuł, rok lub numer utworu jest nieprawidłowy: S.O.K nie wie, jak nazwane są pliki. Należy dodać wzorzec w [Ustawienia → Formaty wejściowe](/pl/guide/settings#formaty-wejściowe) i sprawdzić go przyciskiem **Test**.
+Wyświetlany tytuł, rok lub numer utworu nie jest właściwy: S.O.K nie wie, jak nazywają się pliki. Należy dodać wzorzec w [Ustawienia → Formaty wejściowe](/pl/guide/settings#formaty-wejściowe) i sprawdzić go na nazwie pliku.
 
-### Automatycznie wybrano niewłaściwy serial lub film
+### Znaleziono niewłaściwy serial lub film
 
-S.O.K wybiera pierwszy wynik dla nazwy odgadniętej z pliku. Należy wpisać inną nazwę w polu wyszukiwania i kliknąć właściwy wynik. Podgląd od razu się aktualizuje.
+Należy wybrać jego wiersz, kliknąć **To nie to** na scenie, wpisać inny tytuł i kliknąć właściwy wynik. Nowa nazwa od razu się aktualizuje.
 
-### Niektóre odcinki zachowują pierwotną nazwę
+### Niektóre odcinki nie są rozpoznawane
 
-Nazwa pliku nie zawiera numeru sezonu i odcinka, który S.O.K potrafi odczytać. Należy opisać, jak nazwane są pliki, w [Ustawienia → Formaty wejściowe](/pl/guide/settings#formaty-wejściowe), na przykład `{title} - Episode {episode}`, albo zmienić nazwę pliku tak, aby zawierała `S01E02` lub `1x02`. Następnie ponownie dodać folder.
+Nazwa pliku nie zawiera numeru sezonu i odcinka, który S.O.K umie odczytać. Należy opisać, jak nazywają się pliki, w [Ustawienia → Formaty wejściowe](/pl/guide/settings#formaty-wejściowe), na przykład `{title} - Episode {episode}`, albo zmienić nazwę pliku tak, by zawierała `S01E02` lub `1x02`. Następnie dodać folder ponownie.
 
-### „Zakończono z błędami”
+### Przycisk porządkowania jest wyszarzony
 
-Niektórych plików nie udało się przenieść. Najczęstsze przyczyny:
+Nic jeszcze nie zostało rozpoznane albo strona nie ma miejsca docelowego: należy kliknąć **Zmień folder** i je wybrać albo ustawić je w [Ustawienia → Miejsca docelowe](/pl/guide/settings#miejsca-docelowe).
 
-- **Plik jest otwarty w innym programie** (na przykład w odtwarzaczu). Należy go zamknąć i spróbować ponownie.
+### „Nie udało się przenieść 1 pliku.”
+
+Plik jest oznaczony na liście jako *nie przeniesiono*. Najczęstsze przyczyny:
+
+- **Plik jest otwarty w innym programie** (na przykład w odtwarzaczu). Należy go zamknąć i uporządkować ponownie.
 - **Brak uprawnień** do zapisu w folderze docelowym.
-- **Dysk docelowy jest pełny lub został odłączony** podczas przenoszenia.
+- **Dysk docelowy jest pełny lub został odłączony** w trakcie przenoszenia.
 
-> Gdy w celu istnieje już plik o tej samej nazwie, S.O.K go zastępuje, chyba że włączona jest opcja *Pomiń duplikaty* (domyślnie jest). Aby zachować stary plik przy zastępowaniu, należy włączyć *Kopia zapasowa przed zmianą nazwy* w [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie).
+> Gdy w miejscu docelowym istnieje już plik o tej samej nazwie, S.O.K zostawia przenoszony plik na miejscu, o ile *Pomiń duplikaty* jest włączone (domyślnie jest). Gdy jest wyłączone, plik zostaje zastąpiony; aby zachować kopię zastąpionego pliku, należy włączyć *Kopia zapasowa przed zmianą nazwy* w [Ustawienia → Zachowanie](/pl/guide/settings#zachowanie).
 
-### „Pozostawiono na miejscu pliki” po cofnięciu
+### Pliki pozostawione na miejscu po cofnięciu
 
-Te pliki zostały przeniesione lub usunięte od czasu zmiany nazw albo inny plik ma teraz ich poprzednią nazwę. S.O.K nigdy nie zastępuje pliku. Zob. [Historia i cofanie](/pl/guide/history#co-robi-cofnięcie).
+Te pliki zostały przeniesione lub usunięte po porządkowaniu albo inny plik ma teraz ich starą nazwę. S.O.K nigdy nie zastępuje pliku. Zob. [Historia i cofanie](/pl/guide/history#co-robi-cofnięcie).
 
-### „Proszę wybrać folder docelowy.”
+### Usługa pokazuje „Do skonfigurowania”
 
-Obszar *Cel* jest pusty lub folder już nie istnieje. Należy wybrać go ponownie.
-
-### Usługa pokazuje „⚠️ Brak klucza”
-
-Ta usługa wymaga klucza lub połączenia. Należy ją skonfigurować w [Ustawienia → Klucze API](/pl/guide/settings#klucze-api) albo wybrać inną usługę w *Preferowane API*.
+Ta usługa wymaga klucza lub połączenia. Należy ją skonfigurować w [Ustawienia → Źródła](/pl/guide/settings#źródła) albo wybrać inną usługę w *Szukane najpierw*.
 
 ### Windows twierdzi, że instalator nie jest bezpieczny
 

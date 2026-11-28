@@ -4,7 +4,7 @@ description: Install S.O.K on a NAS or a home server with Docker, and organize y
 order: 7
 ---
 
-S.O.K Server is the same engine as the app, in a Docker image with a web interface. Install it on a NAS or a home server, point it at your download folders, and organize them from any browser: it finds what each file is, shows the new names in a table, and renames everything at once or row by row. Or let it [sort new downloads on its own](#automatic-sorting), and tell Discord, Jellyfin or Plex.
+S.O.K Server is the same engine as the app, in a Docker image with a web interface. Install it on a NAS or a home server, point it at your download folders, and organize them from any browser, on a computer, a tablet or a phone: it finds what each file is, shows the new names, and puts everything away at once or row by row. Or let it [sort new downloads on its own](#automatic-sorting), and tell Discord, Jellyfin or Plex.
 
 It uses **hard links** by default: the renamed file and the download are the same file on the disk, so your torrents keep seeding without taking more space.
 
@@ -49,63 +49,97 @@ Mounting them separately (`/mnt/storage/downloads:/downloads` and `/mnt/storage/
 
 ## First visit
 
-The first page asks you to create your account: a user name and a password of 8 characters or more. The interface takes the language of your browser; change it in **Settings → Appearance**.
+An assistant asks one question at a time:
 
-You stay logged in for 30 days on that browser. After 5 wrong passwords, the next attempts wait 30 seconds.
+1. **Account**: a name and a password of 8 characters or more. It is the only account of the server, to come in from any device.
+2. **Downloads**: the folders where your torrent or Usenet client puts what it downloads, as the server sees them (`/data/downloads`, not the path of your NAS). Pick them in the folders of the server.
+3. **Library**: where each type goes (movies, TV shows, music, books, games). Click a folder to change it; a type you do not have can stay without a folder.
+4. **The original**: **hard links** (the default), **copies** or **moved**.
+5. **Sort on its own**: yes or no, and how often (see [Automatic sorting](#automatic-sorting)).
+
+Then **Ready.** sums up where the files go, and **Start the first analysis** opens the interface. Everything can be changed later in the settings.
+
+The interface takes the language of your browser. You stay logged in for 30 days on that browser. After 5 wrong passwords, the next attempts wait 30 seconds.
 
 **Forgotten password?** Add `SOK_RESET_PASSWORD=1` and your new password in `SOK_PASSWORD` to the `environment` of the compose file, then restart the container (`docker compose up -d`). Log in with the new password, then remove both lines. Your settings, history and choices are kept.
 
-## Settings
+## The interface
 
-Open **Settings** at the bottom of the sidebar. They have five tabs, and every change is saved right away.
-
-- **Folders**: your **source folders** (the downloads) and the **destination folders** of each type (movies, TV shows, music, books, games). Click **Add a folder…**, then type the path as the server sees it (`/data/downloads`, not the path of your NAS) or click **Browse…** to pick it in the folders of the server. With several destinations for a type, each row of its tab can pick one.
-  Below, the **file mode**: **Hard link** (the default), **Copy** or **Move**. In hard link mode, if a folder you add (or the mode itself) makes a hard link impossible, a window explains why and what to change, with a button to switch to **Copy**; a line under the choices opens it again as long as the problem stays.
-- **Automation**: the [automatic sorting](#automatic-sorting) and the [notifications](#notifications).
-- **Renaming**: the **behavior** and the **output formats**, the same as in the app (see [Settings](/guide/settings)).
-- **API Keys**: unlike the app, the image has **no built-in key**. TMDB (movies and TV shows) needs your own key, free on [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz and Open Library work without one. Paste a key, click **Save**, then **Test**. Keys are stored encrypted, and never shown again. Each type has its **preferred API** at the top of its group.
-- **Appearance**: the **language** and the **theme**: **Dark** (the default), **Light** or **System**, which follows the light or dark mode of your device. The theme is kept in each browser.
-
-You can also give keys with environment variables, such as `API_KEY_TMDB_V4`: they then show as *Set by an environment variable* and cannot be changed from the interface.
+At the top, as in the app: the cube goes to the **Analysis**, then **Movies**, **TV Shows**, **Music**, **Books** and **Games**, each with the number of files it has to sort. At the right, the **History**, the **Settings** and the key to log out. On a phone, a menu takes their place.
 
 ## Analyze your downloads
 
-On the **Analysis** page, click **Analyze**. S.O.K sorts the files of your source folders by type, then searches each one; the progress shows live, and you can close the page meanwhile.
+On the **Analysis** page, click **Analyze**. S.O.K sorts the files of your source folders by type, then searches each one; the progress shows live, and you can change pages meanwhile.
 
-At the top, a strip shows your source folders, the last analysis and the automatic sorting; a problem (a missing key, a quota used, a folder not found) shows just below. Then a table gives, for each type, its files and how many are **Ready**, **to pick** and **missing**: **Open** goes to its tab. **Files to check** are files whose type is a guess (a disc image, a video among episodes…): confirm the type or pick another: the file joins its tab and is searched right away, and the next analyses remember it.
+The page then says how many files there are to sort, with a line per type: how many are recognized, to pick and not found, and **See** to open its screen. At the right, your source folders and **your disks**, with the space used and free.
+
+**To check** lists the files whose type is a guess (a disc image, a video among episodes…), with the reason: click the right type. The file joins its screen and is searched right away, and the next analyses remember it.
 
 Each new analysis keeps what you chose: the match, the search text and the destination of a row found again.
 
-## Review and rename
+## Review and put away
 
-Each type has its tab, with its file mode and destination under the title. The rows are a table: the poster, the title and the file, the **new name** (in green when it is Ready), and the status. A row is a movie, a track, a book or a game, or a whole series or album with its files; the tabs above the table show the rows of one status.
+Each type has its screen: a sentence (*9 movies to sort.*), filters (**All**, **Ready**, **To pick**, **Not found**) and the list. Each row has the poster, the title found, what the file **was**, and the gauge of five notches of how sure S.O.K is. A series is one row with its episodes; click it again to fold or unfold them.
+
+Click a row to see it on the scene at the right: its poster, its size, the file mode, the database it was recognized with, and where it **will be put**. With several destination folders for the type, click the one it should go to.
 
 | Status | Meaning |
 | --- | --- |
 | **Ready** | One sure match: the title and the year (or the author, the artist) match. |
-| **Pick one** | Several results could fit. Click the row to see them, with their poster and summary, and pick the right one. |
-| **Missing** | Nothing found. Click the search icon and type another title. |
+| **To pick** | Several results could fit, or a question waits (the folder of a series, the language of a track). The scene shows the results, with their poster: click the right one. |
+| **Not found** | Nothing found. Search another title on the scene, or leave the file where it is. |
 
-Under the new name is its folder; unfold a series to see each episode with its new name.
+**That's not it** on the scene searches again for a row that is wrong.
 
-Click **Rename the Ready ones**, at the top, or tick some rows (the box of the header ticks them all) and click **Rename the selection**, under the table. A confirmation gives the number of files and the file mode. The renamed rows leave the table; a file that could not be renamed stays on its row with the reason.
+Click **Put away the movies** (or the episodes, the tracks…), at the bottom, to put away every Ready row. To put away only some of them, <kbd>Cmd</kbd>-click or <kbd>Ctrl</kbd>-click rows (<kbd>Shift</kbd>-click for a range, a long press on a phone), then click **Put away the selection**. The line under the key says the file mode and where the files go.
 
-Subtitles follow their video (`Movie.fr.srt` becomes `Dune (2021).fr.srt`), as in the app.
+Before it starts, the server checks the room on the disks (see *Keep free on each disk* in [Settings](#settings)), and in hard link mode that the links can work. The rows put away leave the list; a file that could not be put away stays on its row with the reason. At the end, **Undo this** puts the files back.
+
+### A series already in your library
+
+When a series already has a folder in your TV library, its new episodes go there, even when the folder is named differently: S.O.K recognizes it by an id in its name or in its `tvshow.nfo`, by where it put the series before, or by one of the titles of the series (its original title, another language). The scene says how it found it, and which seasons and episodes are already there. The folder is never renamed, and a new season is named like the others (`Season 05` next to `Season 01`).
+
+When the series has several folders, the row waits: the scene asks **Which folder?** Pick one, or **New folder**.
+
+### Subtitles
+
+Subtitles follow their video (`Movie.fr.srt` becomes `Dune (2021).fr.srt`), as in the app: those of a `Subs` folder too, and S.O.K reads the text of a subtitle without a language to add it (see [Settings → Behavior](/guide/settings#subtitles)).
+
+## The videos themselves
+
+Three switches of **Settings → Behavior** change the videos, in **Copy** or **Move** mode only: with hard links, the file is the torrent's and must not change. They are off by default.
+
+### Convert videos to MKV
+
+The MP4, M4V, MOV and TS videos become MKV while they are put away. Only the container changes: no quality is lost. The new MKV is checked (its tracks and its duration) before it takes its place; if anything is wrong, the original is untouched and the file stays on its row. In **Move** mode, the original is deleted once the MKV is in place. AVI videos are not converted.
+
+### Fill in track languages
+
+An audio or subtitle track without a language makes Jellyfin, Plex or a TV pick the wrong one. S.O.K reads the tracks of the videos during the analysis, and the scene shows **Audio without a language** and **Subtitles without a language**. With the switch on, it writes the languages it is sure of: from the name of the track (*French AC3 5.1*), from the text of a subtitle, or for a single audio track from the name of the file (`FRENCH`, `VOSTFR`…) or the original language of the movie.
+
+Click **Audio without a language** or **Subtitles without a language** on the scene to see each track, what S.O.K gives it and why, and choose its language yourself (for a series, one choice covers every episode). Your choices are written even with the switch off.
+
+**Unsure language** says what happens when a track has no language S.O.K is sure of: **Sort anyway** (the default), **Wait for audio** or **Wait for all**. A row that waits is *to pick*: the scene asks **Which language?**, with **Choose the languages** and **Put away without these languages**.
+
+### Write the information into the files
+
+S.O.K writes the information of the movie or the episode into its video: the title, the year, the directors, the genres, the summary and the poster (for an episode, the series, the season, the number and the title of the episode). A player, Windows Explorer or the Finder then show the real title and the poster instead of the name of the download. It works on MKV and MP4 videos, and replaces the information already there.
 
 ## Automatic sorting
 
-S.O.K Server can do all of this on its own. In **Settings → Automation**, turn on **Sort the new files automatically**: it asks first, because the Ready rows will be renamed without you, those already in the tabs too.
+S.O.K Server can do all of this on its own. In **Settings → Automatic sorting**, turn on **Sort the new files automatically**: it asks first, because the Ready rows will be put away without you, those already on the screens too.
 
 - Every **5 minutes** (you can change it, from 1 to 1440), the server looks at your source folders.
-- A file is taken **once its download is finished**: the same size as at the check before. Files still downloading (`.part`, `.!qB`, `.crdownload`…) are left out.
-- New finished files start an analysis, then the **Ready** rows are renamed. The rows to pick, the missing ones and the files to check **wait for you** in the tabs, as after a click on **Analyze**.
-- The strip of the **Analysis** page shows that it is on and its last sorting (the files renamed; its last check when you point at it), and what stopped it shows below (a type without a destination folder, a missing key…).
+- A file is taken **once its download is finished**: the same size as at the look before. Files still downloading (`.part`, `.!qB`, `.crdownload`…) are left out.
+- New finished files start an analysis, then the **Ready** rows are put away. The rows to pick, the ones not found and the files to check **wait for you**, as after a click on **Analyze**.
+- A row you make Ready yourself (a result picked, a folder chosen, a language given) is put away at the next look, even with no new file.
+- The Analysis page says that it is on, and the settings show its last look and what it put away.
 
-Everything it renames is in the **History**, marked *automatic*, and can be undone like the rest.
+Everything it puts away is in the **History**, marked as made by the automatic sorting, and can be undone like the rest.
 
 ## Notifications
 
-After each rename, by hand or automatic, S.O.K Server can tell your other apps. Set them in **Settings → Automation**, under the automatic sorting, then click **Test**:
+After each rename, by hand or automatic, S.O.K Server can tell your other apps. Set them in **Settings → Notifications**: click a line, fill it in, **Save**, then **Test**:
 
 | Target | What to give | What it does |
 | --- | --- | --- |
@@ -114,22 +148,34 @@ After each rename, by hand or automatic, S.O.K Server can tell your other apps. 
 | **Plex** | Its address (`http://plex:32400`) and your Plex token | Refreshes the libraries |
 | **Webhook** | Any address | Sends the rename as JSON (Home Assistant, n8n…) |
 
-The webhook addresses, the key and the token are never shown again once saved.
+The webhook addresses, the key and the token are never shown again once saved. When the automatic sorting cannot put files away for lack of room, Discord, the webhook and the script are told too.
 
 **A script** can run after each rename too, with the rename as JSON on its input and `SOK_MEDIA_TYPE`, `SOK_RENAMED` and `SOK_AUTO` in its environment. For safety, it cannot be set from the web page: put the script in a mounted folder and give its path in the `environment` of the container, for example `SOK_AFTER_RENAME=/config/after-rename.sh`.
 
+## Settings
+
+The settings are one page of blocks, and every change is saved right away. At the right, the live preview shows a file before and after with the name model you edit.
+
+- **Folders**: your **source folders** (watched) and the **destinations** of each type; the first one of a type is its default. Click **Browse…** to pick a folder of the server.
+- **Behavior**: the **file mode** (**Hard link**, the default, **Copy** or **Move**), then the same switches as in the app (see [Settings](/guide/settings#behavior)), the [three switches of the videos](#the-videos-themselves), **Unsure language** and **Keep free on each disk** (1 GB by default): before putting files away, the server checks that the disks that receive copies keep that room; if not, nothing moves and it says how much is missing. In hard link mode, it checks that the links work between your folders, and says what to change when they do not, with a key to use **Copy**.
+- **Automatic sorting** and **Notifications**: see above.
+- **File names**: the name models, the same as in the app (see [Settings → File names](/guide/settings#file-names)).
+- **Sources**: the services searched first for each type, and their keys. Unlike the app, the image has **no built-in key**: TMDB (movies and TV shows) needs your own key, free on [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz and Open Library work without one. Click a service, paste the key, **Save**, then **Test**. Keys are stored encrypted, and never shown again. Keys given by environment variables, such as `API_KEY_TMDB_V4`, show as *Set by an environment variable* and cannot be changed from the interface.
+- **Appearance**: the **theme**, **Dark** (the default), **Light** or **System**, kept in each browser, and the **language** of the interface and of the folder names.
+- **Account** and **About**: who is logged in, the version, the data folder and the documentation.
+
 ## History and undo
 
-**History** lists your renames by day, with their time, type, files and file mode. **Undo** puts all the files of a rename back; open a rename to see each file with its new name, and click **Put back** to put back one file only (with its subtitles).
+**History** lists your renames by day, with their time, type, files, where from and where to. Click one to see its files with what each one was: **Undo this** puts all the files of the rename back, after a confirmation; **Put back** puts one file only (with its subtitles). After a partial undo, **Undo the rest** finishes it.
 
-- A **hard link** or a **copy** is deleted: the original never moved.
+- A **hard link** or a **copy** is deleted: the original never moved. A copy converted to MKV, or whose languages or information were written, is deleted too while its original is there.
 - A **moved** file goes back to its old folder.
 
 An undo never replaces a file, as in the app (see [History and undo](/guide/history#what-an-undo-does)).
 
 ### Files already processed
 
-With hard links, a renamed file stays in your downloads. S.O.K remembers it and leaves it out of the next analyses, as long as it does not change. The **Already processed** tab of the History page lists them; tick one and click **Analyze the selection again** to rename it once more. An undone file is analyzed again too.
+With hard links, a renamed file stays in your downloads. S.O.K remembers it and leaves it out of the next analyses, as long as it does not change: the Analysis page says how many are left aside, with **Show them**. The **Already processed** list of the History shows them; choose the ones to take back (the mark of a thumbnail, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-click, or a long press) and click **Analyze again**: the next analysis takes them as if they had just arrived. An undone file is analyzed again too.
 
 ## Update
 

@@ -1,59 +1,30 @@
 ---
 title: Réglages
-description: Thème, langue, formats de sortie et d'entrée, bases de données, clés d'API et comportement.
+description: Destinations, noms de fichiers, sources et clés d'API, thème, langue, comportement et formats d'entrée.
 order: 5
 ---
 
-Ouvrez **Réglages** en bas de la barre latérale. Chaque modification est enregistrée tout de suite : il n'y a pas de bouton *Enregistrer*.
+Cliquez sur la roue dentée en haut à droite de la fenêtre. Les réglages tiennent sur une seule page, en sections : **Destinations**, **Noms de fichiers**, **Sources**, **Apparence**, **Comportement**, **Formats d'entrée** et **À propos**. Chaque modification est enregistrée tout de suite : il n'y a pas de bouton *Enregistrer*.
 
-## Clés API
+À droite, l'**aperçu en direct** montre un fichier d'exemple avant et après, avec le modèle de nom que vous modifiez.
 
-S.O.K tire ses informations de bases de données en ligne. Cette section les liste par catégorie (vidéo, musique, livres, jeux, illustrations), avec leur statut.
+## Destinations
 
-| Type | Services | Ce que vous devez faire |
-| --- | --- | --- |
-| **Clé intégrée** | TMDB, TVDB, Fanart.tv | Rien. Une clé est fournie. Vous pouvez saisir votre propre clé dans le champ *Clé perso (Optionnel)*. |
-| **Gratuit** | Deezer, MusicBrainz, Google Books, Open Library | Rien. |
-| **Connexion** | Spotify, IGDB | Cliquez sur **Se connecter** et suivez les étapes. |
-| **Clé personnelle** | OMDb (IMDb), Last.fm, RAWG | Créez une clé gratuite sur le site du service, puis collez-la. |
+Le dossier de chacune de vos bibliothèques : **Films**, **Séries**, **Musique**, **Livres** et **Jeux**. Cliquez sur **Changer** pour en choisir un.
 
-### Ajouter une clé personnelle
+Chaque page part de sa destination ; vous pouvez toujours en choisir une autre sur la page, avec **Changer de dossier**. Les séries vont avec les films tant qu'elles n'ont pas de dossier à elles.
 
-1. Cliquez sur **Obtenir** à côté du service. S.O.K ouvre la page où vous pouvez créer une clé.
-2. Copiez la clé et collez-la dans le champ. Elle est enregistrée quand vous appuyez sur <kbd>Entrée</kbd> ou quittez le champ ; videz le champ pour la supprimer.
-3. Cliquez sur **Tester**. Le statut passe à *Opérationnel* si la clé fonctionne, ou à *Clé invalide* sinon.
+## Noms de fichiers
 
-### Connecter un compte
-
-1. Cliquez sur **Se connecter** à côté de Spotify ou d'IGDB.
-2. S.O.K demande la clé d'API (et le secret, si le service en demande un) et peut ouvrir la page du service pour la créer.
-3. Une fois la connexion réussie, le statut passe à *Connecté*.
-
-Pour supprimer la connexion, cliquez sur **Déconnecter**.
-
-> Vos clés sont enregistrées chiffrées sur votre ordinateur.
-
-## API préférée
-
-Pour chaque catégorie, choisissez la base de données que S.O.K utilise en premier. Un avertissement ⚠️ apparaît si le service choisi demande encore une clé.
-
-## Dossiers par défaut
-
-Enregistre le dossier de chacune de vos bibliothèques (vidéos, musique, livres, jeux). Cliquez sur **Parcourir** pour en choisir un.
-
-Quand une page s'ouvre avec une *Destination* vide, S.O.K la remplit avec le dossier par défaut de ce type de média. Vous pouvez toujours choisir un autre dossier.
-
-## Formats de sortie
-
-Définit comment les fichiers sont renommés. Tapez un nouveau modèle dans le champ. Les mots entre accolades sont remplacés par les informations du média.
+Définit comment les fichiers sont renommés. Cliquez sur une ligne pour modifier son modèle : les mots entre accolades sont remplacés par les informations du média, et les variables du type sont listées sous le champ. L'aperçu à droite suit ce que vous tapez. Un modèle est enregistré quand le champ perd le focus, et seulement s'il est utilisable (accolades fermées, uniquement les variables de son type).
 
 | Média | Format par défaut | Variables disponibles |
 | --- | --- | --- |
-| **Série TV** | `{title} S{season}E{episode} {episode_title}` | `{title}`, `{season}`, `{episode}`, `{episode_title}` |
 | **Films** | `{title} ({year})` | `{title}`, `{year}`, `{quality}` |
+| **Séries** | `{title} S{season}E{episode} {episode_title}` | `{title}`, `{season}`, `{episode}`, `{episode_title}`, `{season_num}`, `{episode_num}` |
 | **Musique** | `{artist} - {album}/{track} - {title}` | `{artist}`, `{album}`, `{track}`, `{title}`, `{year}` |
-| **Livre** | `{author} - {title} ({year})` | `{author}`, `{title}`, `{year}`, `{series}`, `{series_number}` |
-| **Jeu** | `{title} {tags}` | `{title}`, `{year}`, `{platform}`, `{tags}` |
+| **Livres** | `{author} - {title} ({year})` | `{author}`, `{title}`, `{year}`, `{series}`, `{series_number}` |
+| **Jeux** | `{title} {tags}` | `{title}`, `{year}`, `{platform}`, `{tags}` |
 
 **Exemples :**
 
@@ -61,43 +32,79 @@ Définit comment les fichiers sont renommés. Tapez un nouveau modèle dans le c
 - `{title} ({year}) [{quality}]` donne `Inception (2010) [1080p].mkv`
 - `{artist}/{year} - {album}/{track}. {title}` donne `Daft Punk/2001 - Discovery/01. One More Time.mp3`
 
-Dans le format musique, chaque `/` crée un dossier. Une valeur qu'un fichier n'a pas est retirée avec ce qui l'entoure : sans année, `{title} ({year})` donne `Titre`. `{series}` et `{series_number}` viennent du nom d'origine du livre (`Auteur - [Dune 2] - Titre`). `{tags}` sont les étiquettes du nom d'origine du jeu, comme `(USA) (Rev 1)`.
+Dans le format de la musique, chaque `/` crée un dossier. Une valeur qu'un fichier n'a pas est retirée avec ce qui l'entoure : sans année, `{title} ({year})` donne `Titre`. `{season_num}` et `{episode_num}` ne sont pas complétés par un zéro (`1` au lieu de `01`). `{series}` et `{series_number}` viennent du nom d'origine du livre (`Auteur - [Dune 2] - Titre`). `{tags}` sont les tags du nom d'origine du jeu, comme `(USA) (Rev 1)`.
 
 Les caractères interdits par Windows dans les noms de fichiers (`< > : " / \ | ? *`) sont retirés.
 
-## Formats d'entrée
+## Sources
 
-Décrit comment **vos** fichiers sont nommés, pour que S.O.K lise des noms qu'il ne connaît pas. Utilisez les variables des formats de sortie :
+Les bases de données en ligne où S.O.K cherche, par type de média (films et séries, musique, livres, jeux, affiches et pochettes).
 
-1. Choisissez le type (Série TV, Films, Musique, Livre, Jeu).
-2. Tapez un modèle, par exemple `{artist} - {year} - {album} - {track} - {title}`, et cliquez sur **Ajouter**.
-3. Vérifiez-le avec **Tester** : collez un nom de fichier, avec son extension, et S.O.K montre ce qu'il lit et quel modèle il a utilisé.
+Pour un type qui a plusieurs services, la première ligne, **Cherché en premier**, les liste : cliquez sur l'un d'eux pour le chercher en premier. Ensuite, chaque service a une ligne avec son état :
 
-Vos modèles sont essayés avant les formes que S.O.K connaît déjà. Survolez le **ⓘ** à côté du titre pour voir ces formes et les variables de chaque type.
+| État | Services | Ce que vous devez faire |
+| --- | --- | --- |
+| **Clé intégrée** | TMDB, TVDB, Fanart.tv | Rien. Une clé est fournie ; vous pouvez quand même saisir la vôtre. |
+| **Gratuit** | Deezer, MusicBrainz, Google Books, Open Library | Rien. |
+| **À configurer** | OMDb, Last.fm, RAWG | Ajoutez une clé personnelle gratuite (voir plus bas). L'état devient alors **Ta clé**. |
+| **Non connecté** | Spotify, IGDB | Connectez un compte (voir plus bas). L'état devient alors **Connecté**. |
 
-- Les espaces, les points et les tirets bas sont un même séparateur : `{title} {year}` lit aussi `The.Matrix.1999`.
-- `{ignore}` saute une partie du nom, comme la qualité ou le groupe de release : `{title} {year} {ignore}` lit `Dune.2021.1080p.BluRay-GROUP`.
-- `{year}` prend quatre chiffres, et les numéros de saison, d'épisode, de piste et de disque prennent des chiffres.
-- Un modèle de série TV demande `{episode}`, les autres demandent `{title}`.
+L'état s'affiche dans la couleur d'avertissement quand le service cherché en premier a encore besoin de sa clé.
 
-Une vidéo lue par un modèle de série TV compte comme un épisode sur la page d'accueil, et une vidéo lue par un modèle Films comme un film.
+### Ajouter une clé personnelle
+
+1. Cliquez sur la ligne du service, puis sur **Obtenir** : S.O.K ouvre la page où créer une clé gratuite.
+2. Copiez la clé et collez-la dans le champ. Elle est enregistrée quand vous appuyez sur <kbd>Entrée</kbd> ou quittez le champ ; videz le champ pour la supprimer.
+
+### Connecter un compte
+
+1. Cliquez sur la ligne de Spotify ou d'IGDB, puis sur **Se connecter**.
+2. S.O.K demande la clé d'API (et le secret, si le service en a besoin) et peut ouvrir la page du service pour la créer.
+3. Quand ça fonctionne, l'état passe à *Connecté*. **Déconnecter** supprime la connexion.
+
+> Vos clés sont enregistrées chiffrées sur votre ordinateur.
 
 ## Apparence
 
 - **Thème** : **Sombre**, **Clair** ou **Système** (par défaut), qui suit le mode clair ou sombre de votre ordinateur.
-- **Langue** : English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. La langue fixe aussi les mots utilisés dans les noms de dossiers (*Season*, *Saison*, *Staffel*...).
+- **Langue** : English, Français, Deutsch, Español, Italiano, Português, Русский, Polski. La langue fixe aussi les mots utilisés dans les noms de dossiers (*Saison*, *Season*, *Staffel*...).
 
 ## Comportement
 
 | Option | Effet |
 | --- | --- |
-| **Mode de fichier** | **Déplacer** (par défaut) : les fichiers quittent le dossier source. **Lien dur** : l'original reste où il est, pour que les torrents continuent de partager, sans prendre plus de place ; la destination doit être sur le même disque. **Copier** : l'original reste, et la copie prend deux fois la place. |
-| **Déplacer les sous-titres avec les vidéos** | Les sous-titres nommés comme leur vidéo (`Film.srt`, `Film.fr.srt`, `Film.en.forced.srt`) sont renommés et déplacés avec elle : `Dune (2021).fr.srt`. Activé par défaut. |
-| **Créer les dossiers manquants** | Crée les dossiers de série et de saison dans la destination s'ils n'existent pas. |
-| **Télécharger les affiches** | Après un renommage, enregistre l'affiche ou la pochette de chaque élément là où Plex, Jellyfin et Kodi la cherchent : `Film (Année)-poster.jpg` à côté d'un film, `poster.jpg` dans le dossier d'une série, `cover.jpg` dans le dossier d'un album ou d'un livre. Une image déjà présente est gardée. Les jeux n'en ont pas. Désactivé par défaut. |
+| **Mode de fichier** | **Déplacer** (par défaut) : les fichiers quittent le dossier source. **Lien dur** : l'original reste à sa place, pour que les torrents continuent d'être partagés, sans prendre de place en plus ; la destination doit être sur le même disque. **Copier** : l'original reste, et la copie prend deux fois la place. |
+| **Créer les dossiers manquants** | Crée les dossiers de série et de saison dans la destination quand ils n'existent pas. |
+| **Télécharger les affiches** | Après un rangement, enregistre l'affiche ou la pochette de chaque élément là où Plex, Jellyfin et Kodi la cherchent : `Film (Année)-poster.jpg` à côté d'un film, `poster.jpg` dans un dossier de série, `cover.jpg` dans un dossier d'album ou de livre. Une image déjà présente est gardée. Les jeux n'en ont pas. Désactivé par défaut. |
 | **Sauvegarder avant renommage** | Si un fichier du même nom existe déjà dans la destination, en garde une copie avec l'extension `.backup` avant de le remplacer. |
-| **Ignorer les doublons** | Si un fichier du même nom existe déjà dans la destination, laisse le fichier source où il est au lieu de le remplacer. |
+| **Ignorer les doublons** | Si un fichier du même nom existe déjà dans la destination, laisse le fichier source à sa place au lieu de le remplacer. |
+| **Déplacer les sous-titres avec les vidéos** | Les sous-titres d'une vidéo sont renommés et déplacés avec elle. Activé par défaut. Voir plus bas. |
 | **Journaliser les opérations** | Écrit chaque déplacement dans le fichier journal. |
+
+### Sous-titres
+
+Avec **Déplacer les sous-titres avec les vidéos** activé, un fichier de sous-titres (`.srt`, `.ass`, `.ssa`, `.sub`, `.idx`, `.vtt`) nommé comme sa vidéo la suit, avec la langue qu'il indique : `Film.fr.srt` devient `Dune (2021).fr.srt`, `Film.en.forced.srt` devient `Dune (2021).en.forced.srt`.
+
+Quand le nom ne donne pas de langue, S.O.K lit le texte des sous-titres et ajoute leur langue, seulement quand il en est sûr : `Film.srt` écrit en français devient `Dune (2021).fr.srt`.
+
+Les sous-titres d'un dossier **`Subs`** (ou `Subtitles`) à côté de la vidéo la suivent aussi : ceux de `Subs/<nom de l'épisode>/` pour un épisode, ceux directement dans `Subs/` pour un film seul dans son dossier. Ils sont nommés d'après leur langue, `2_English.srt` devient `Dune (2021).en.srt`, et numérotés quand deux ont la même (`Dune (2021).en.2.srt`).
+
+## Formats d'entrée
+
+Décrit comment **vos** fichiers sont nommés, pour que S.O.K lise des noms qu'il ne connaît pas. Utilisez les variables des noms de fichiers :
+
+1. Choisissez le **Type** (Série TV, Film, Musique, Livre, Jeu).
+2. Tapez un modèle, par exemple `{artist} - {year} - {album} - {track} - {title}`, et cliquez sur **Ajouter**.
+3. Vérifiez-le : collez un nom de fichier, avec son extension, dans le champ en dessous. S.O.K affiche ce qu'il lit et le modèle utilisé.
+
+Vos modèles sont essayés avant les formes que S.O.K connaît déjà, listées sous le champ (*Reconnus par défaut*).
+
+- Les espaces, points et tirets bas sont le même séparateur : `{title} {year}` lit aussi `The.Matrix.1999`.
+- `{ignore}` saute une partie du nom, comme la qualité ou le groupe de diffusion : `{title} {year} {ignore}` lit `Dune.2021.1080p.BluRay-GROUP`.
+- `{year}` prend quatre chiffres, et les numéros de saison, d'épisode, de piste et de disque prennent des chiffres.
+- Un modèle de série TV a besoin de `{episode}`, les autres de `{title}`.
+
+Une vidéo lue par un modèle de série TV compte comme un épisode sur l'accueil, et une vidéo lue par un modèle de film comme un film.
 
 ## À propos
 

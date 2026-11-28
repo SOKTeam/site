@@ -44,32 +44,38 @@ O S.O.K funciona sem configuração: as principais bases de dados (TMDB, TVDB) i
 
 ## A interface
 
-A janela tem duas zonas:
+No topo da janela fica a navegação:
 
-- **Barra lateral (à esquerda)**: permite passar de uma página para outra. Clique no ícone de menu no topo para a recolher ou expandir.
-  - **Biblioteca**: *Início*, *Séries*, *Filmes*, *Música*, *Livros*, *Jogos*
-  - **Geral**: *Histórico*, *Definições*
-- **Zona principal (à direita)**: a página escolhida.
+- o cubo **S.O.K** volta à página inicial;
+- **Filmes**, **Séries**, **Música**, **Livros** e **Jogos** abrem a página de cada tipo. Um pequeno número ao lado de uma página indica quantos ficheiros tem por arrumar;
+- à direita, o relógio abre o [Histórico](/pt/guide/history) e a roda dentada as [Definições](/pt/guide/settings).
+
+No Mac, o menu **Ver** também abre as páginas: <kbd>Cmd</kbd>+<kbd>1</kbd> para a página inicial, de <kbd>Cmd</kbd>+<kbd>2</kbd> a <kbd>Cmd</kbd>+<kbd>6</kbd> para os cinco tipos, <kbd>Cmd</kbd>+<kbd>Y</kbd> para o Histórico.
+
+Todas as páginas têm a mesma disposição: à esquerda o que há por arrumar, e à direita a **cena**, que mostra o elemento escolhido (o cartaz ou a capa, o que o S.O.K encontrou e para onde vai).
 
 ### Página inicial
 
-- **A zona de largar**: largue nela quaisquer ficheiros ou pastas. O S.O.K ordena-os por tipo (filmes, séries, álbuns, faixas, livros, jogos) e mostra um grupo por série, por álbum e por tipo. Clique em **Abrir** para enviar um grupo para a sua página; quando todos os ficheiros são do mesmo tipo, a página abre-se diretamente. Os ficheiros cujo tipo é uma suposição, como uma imagem de disco que pode ser um jogo ou um vídeo, aparecem em *Por verificar* com o motivo: escolha o tipo e clique em **Adicionar**.
-- **Monitores de disco** mostra o espaço livre em cada disco (no Mac, o disco de arranque e os volumes montados; no Linux, o disco do sistema e os discos montados em `/media`, `/run/media` ou `/mnt`). O ícone fica verde acima de 20 % de espaço livre, laranja abaixo de 20 % e vermelho abaixo de 10 %.
-- **Acesso rápido** tem um cartão por tipo de multimédia. Clique num cartão para abrir a sua página.
+A página inicial diz **Larga tudo aqui.** Largue ficheiros ou pastas em qualquer ponto da janela, ou clique em **Escolher uma pasta** (<kbd>Cmd</kbd>+<kbd>O</kbd> no Mac, <kbd>Ctrl</kbd>+<kbd>O</kbd> no Windows e no Linux).
+
+O S.O.K ordena os ficheiros por tipo e envia cada um para a sua página, que os procura de imediato. A página inicial mostra então uma linha por tipo, com quantos ficheiros foram reconhecidos e quantos esperam pela sua resposta; **Ver** abre a página.
+
+De alguns ficheiros o S.O.K só pode supor o tipo, como uma imagem de disco (um jogo ou um vídeo?) ou um vídeo no meio de episódios (um extra?). Aparecem por baixo dos tipos, com o motivo: escolha o tipo e clique em **Adicionar**.
+
+À direita, **Os teus discos** mostra o espaço usado e livre em cada disco do seu computador. Uma faixa recorda a sua última arrumação, com **Anular esta arrumação**.
 
 ## A sua primeira arrumação
 
-A forma mais rápida de ver o S.O.K em ação é com uma série:
+A forma mais rápida de ver o S.O.K em ação é uma série:
 
-1. Abra **Séries** na barra lateral.
-2. **Arraste e largue** a pasta dos seus episódios em **Pastas de origem**, ou clique nela para a escolher.
-3. O S.O.K deduz o nome da série a partir do primeiro ficheiro e inicia sozinho uma pesquisa. Se o primeiro resultado não for o certo, escreva outro nome e clique no resultado certo.
-4. **Arraste e largue** uma pasta em **Destino**, ou clique nela para a escolher. É aí que a sua biblioteca vai ser criada.
-5. Verifique a **Pré-visualização** à direita, depois clique em **Organizar ficheiros** e confirme.
+1. Abra **Séries**.
+2. Largue a pasta dos seus episódios na janela, ou clique em **Escolher uma pasta**. O S.O.K agrupa os episódios por série e procura cada série.
+3. Clique em **Mudar de pasta** em baixo e escolha para onde vão as suas séries. É aí que a sua biblioteca será criada. Também a pode definir de uma vez por todas em [Definições → Destinos](/pt/guide/settings#destinos).
+4. Verifique os novos nomes na lista e clique em **Arrumar os episódios** (<kbd>Cmd</kbd>+<kbd>R</kbd> no Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> no Windows e no Linux).
 
-Uma mensagem indica depois quantos ficheiros foram arrumados. No Mac, propõe mostrar o destino no Finder. Clique em **Anular a renomeação** se algo correu mal: os ficheiros voltam para onde estavam.
+Não há confirmação: pode parar a arrumação com **Parar**, e anulá-la. No fim, a página indica quantos ficheiros foram arrumados, com **Abrir a pasta** e **Anular a arrumação**: os ficheiros voltam exatamente para onde estavam.
 
-> **Importante:** por predefinição, os ficheiros são **movidos**: saem da pasta de origem e vão para o destino. Escolha **Ligação física** ou **Copiar** em [Definições → Comportamento](/pt/guide/settings#comportamento) para manter os originais. Pode anular uma renomeação a partir da página [Histórico](/pt/guide/history), desde que os ficheiros não tenham sido movidos entretanto.
+> **Importante:** por predefinição, os ficheiros são **movidos**: saem da pasta de origem e vão para o destino. Escolha **Ligação física** ou **Copiar** em [Definições → Comportamento](/pt/guide/settings#comportamento) para manter os originais. Pode anular uma arrumação a partir da página [Histórico](/pt/guide/history), desde que os ficheiros não tenham sido movidos entretanto.
 
 ## Próximos passos
 
@@ -77,5 +83,5 @@ Uma mensagem indica depois quantos ficheiros foram arrumados. No Mac, propõe mo
 - [Filmes](/pt/guide/movies): renomear de uma vez uma pasta inteira de filmes
 - [Música, livros e jogos](/pt/guide/music-books-games)
 - [Histórico e anulação](/pt/guide/history): repor ficheiros renomeados
-- [Definições](/pt/guide/settings): tema, idioma, formatos dos nomes, chaves API
+- [Definições](/pt/guide/settings): destinos, nomes de ficheiros, fontes, tema e idioma
 - [Perguntas frequentes e resolução de problemas](/pt/guide/faq)

@@ -44,30 +44,36 @@ S.O.K works without any setup: the main databases (TMDB, TVDB) come with a built
 
 ## The interface
 
-The window has two areas:
+At the top of the window, the navigation:
 
-- **Sidebar (left)**: lets you move between pages. Click the menu icon at the top to collapse or expand it.
-  - **Library**: *Home*, *TV Shows*, *Movies*, *Music*, *Books*, *Games*
-  - **General**: *History*, *Settings*
-- **Main area (right)**: the page you selected.
+- the **S.O.K** cube goes back to the home page;
+- **Movies**, **TV Shows**, **Music**, **Books** and **Games** open the page of each type. A small number next to a page tells how many files it has to sort;
+- at the right, the clock opens the [History](/guide/history) and the gear the [Settings](/guide/settings).
+
+On a Mac, the **View** menu opens the pages too: <kbd>Cmd</kbd>+<kbd>1</kbd> for the home page, <kbd>Cmd</kbd>+<kbd>2</kbd> to <kbd>Cmd</kbd>+<kbd>6</kbd> for the five types, <kbd>Cmd</kbd>+<kbd>Y</kbd> for the History.
+
+Every page has the same layout: what there is to sort on the left, and at the right the **scene**, which shows the item selected (its poster or cover, what S.O.K found and where it will go).
 
 ### Home page
 
-- **The drop zone**: drop any files or folders on it. S.O.K sorts them by type (movies, TV shows, albums, tracks, books, games) and lists one group per series, per album and per type. Click **Open** to send a group to its page; when all the files are of one type, its page opens directly. Files whose type is a guess, such as a disc image that can be a game or a video, are listed under *To check* with the reason: choose their type and click **Add**.
-- **Drive monitors** shows the free space left on each of your drives (on a Mac, the startup disk and the mounted volumes; on Linux, the system disk and the disks mounted in `/media`, `/run/media` or `/mnt`). The icon turns green when more than 20% is free, orange below 20%, and red below 10%.
-- **Quick access** has one card for each media type. Click a card to open its page.
+The home page says **Drop everything here.** Drop files or folders anywhere on the window, or click **Choose a folder** (<kbd>Cmd</kbd>+<kbd>O</kbd> on a Mac, <kbd>Ctrl</kbd>+<kbd>O</kbd> on Windows and Linux).
+
+S.O.K sorts the files by type and sends each one to its page, which searches them right away. The home page then shows a line per type, with how many files are recognized and how many wait for you; **See** opens the page.
+
+Some files have a type S.O.K can only guess, such as a disc image (a game or a video?) or a video among episodes (a bonus?). They are listed under the types, with the reason: choose their type and click **Add**.
+
+At the right, **Your disks** shows the space used and free on each disk of your computer. A band recalls your last rename, with **Undo this rename**.
 
 ## Your first organization
 
 The quickest way to see S.O.K in action is a TV series:
 
-1. Open **TV Shows** in the sidebar.
-2. **Drag and drop** the folder with your episodes onto **Source folders**, or click it to browse.
-3. S.O.K guesses the series name from the first file and starts a search on its own. If the first result is wrong, type another name and click the right result.
-4. **Drag and drop** a folder onto **Destination**, or click it to browse. This is where your library will be built.
-5. Check the **Preview** on the right, then click **Organize files** and confirm.
+1. Open **TV Shows**.
+2. Drop the folder with your episodes on the window, or click **Choose a folder**. S.O.K groups the episodes by series and searches each series.
+3. Click **Change folder** at the bottom and choose where your TV shows go. This is where your library will be built. You can also set it once for all in [Settings → Destinations](/guide/settings#destinations).
+4. Check the new names in the list, then click **Sort the episodes** (<kbd>Cmd</kbd>+<kbd>R</kbd> on a Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> on Windows and Linux).
 
-A message then shows how many files were organized. On a Mac, it offers to show the destination in the Finder. Click **Undo rename** if something went wrong: the files go back where they were.
+There is no confirmation: you can stop the rename with **Stop**, and undo it. At the end, the page says how many files were sorted, with **Open the folder** and **Undo the renaming**: the files go back exactly where they were.
 
 > **Important:** by default, files are **moved**: they leave the source folder and go to the destination. Choose **Hard link** or **Copy** in [Settings → Behavior](/guide/settings#behavior) to keep the originals. You can undo a rename from the [History](/guide/history) page, as long as the files were not moved since.
 
@@ -77,5 +83,5 @@ A message then shows how many files were organized. On a Mac, it offers to show 
 - [Movies](/guide/movies): rename a whole folder of movies at once
 - [Music, books and games](/guide/music-books-games)
 - [History and undo](/guide/history): put renamed files back
-- [Settings](/guide/settings): theme, language, name formats, API keys
+- [Settings](/guide/settings): destinations, file names, sources, theme and language
 - [FAQ and troubleshooting](/guide/faq)

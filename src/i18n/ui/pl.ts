@@ -23,7 +23,7 @@ const pl: Dict = {
       'S.O.K rozpoznaje pliki multimedialne, nadaje im czyste nazwy i porządkuje je w bibliotekę, którą rozumieją serwery multimediów.',
     before: 'Przed',
     after: 'Po',
-    formatsAnchor: 'formaty-wyjściowe',
+    formatsAnchor: 'nazwy-plików',
     highlights: [
       {
         title: 'Seriale uporządkowane według serii i sezonów',

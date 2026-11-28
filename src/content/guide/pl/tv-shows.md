@@ -4,11 +4,11 @@ description: Zmiana nazw odcinków i porządkowanie ich w folderach serialu i se
 order: 2
 ---
 
-Strona **Seriale** zamienia folder z odcinkami w bibliotekę uporządkowaną według serialu i sezonu.
+Strona **Seriale** bierze odcinki, jednego serialu lub kilku, i tworzy z nich bibliotekę uporządkowaną według serialu i sezonu.
 
 ## Zanim Państwo zaczną
 
-S.O.K odczytuje numer sezonu i odcinka z każdej nazwy pliku. Najczęstsze zapisy to:
+S.O.K znajduje numer sezonu i odcinka w każdej nazwie pliku. Najczęstsze zapisy to:
 
 | Zapis | Przykład |
 | --- | --- |
@@ -16,44 +16,35 @@ S.O.K odczytuje numer sezonu i odcinka z każdej nazwy pliku. Najczęstsze zapis
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Pliki bez numeru sezonu i odcinka zachowują swoją pierwotną nazwę.
+Plik, którego nazwy S.O.K nie umie odczytać, można opisać w [Ustawienia → Formaty wejściowe](/pl/guide/settings#formaty-wejściowe).
 
 **Obsługiwane formaty:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Krok po kroku
 
-### 1. Dodanie folderów źródłowych
+### 1. Dodanie odcinków
 
-Jeden lub kilka folderów należy przeciągnąć i upuścić na **Foldery źródłowe** albo kliknąć ten obszar, aby je wybrać. S.O.K przegląda też podfoldery.
+Jeden lub kilka folderów należy upuścić w oknie albo kliknąć **Wybierz folder**. S.O.K zagląda też do podfolderów. Grupuje odcinki według serialu, więc folder pobranych plików z kilkoma serialami nie stanowi problemu: zdanie pod tytułem mówi wtedy *W 2 serialach.*
 
-Tytuł podglądu pokazuje, ile plików znaleziono, na przykład *Podgląd (10 pliki z Season 1)*.
+### 2. Sprawdzenie każdego serialu
 
-### 2. Wybór serialu
+Każdy serial to jeden wiersz: plakat, tytuł, sezony i liczba odcinków (*Sezon 1 · 3 odcinki*). Pod wybranym serialem widać jego odcinki z nową nazwą (*S01E01 Pilot*) i tym, czym był każdy plik.
 
-S.O.K odczytuje nazwę pierwszego pliku, odgaduje serial i sam wybiera pierwszy wynik wyszukiwania.
+Scena pokazuje plakat serialu i dla każdego sezonu jeden kwadrat na odcinek: posiadane odcinki są podświetlone, na przykład *Znaleziono 3 z 7 odcinków*.
 
-Jeśli to nie ten serial:
+Jeśli S.O.K nie jest pewny serialu albo nic nie znalazł, scena pyta **Który to serial?** Należy wpisać tytuł i kliknąć właściwy wynik (rok pomaga odróżnić remaki). **To nie to** ponownie wyszukuje błędny serial, a **Zostaw ten plik** usuwa go z listy: jego pliki zostają na miejscu.
 
-1. Należy wpisać nazwę w polu wyszukiwania. Wyszukiwanie zaczyna się od 2 znaków.
-2. Następnie kliknąć właściwy wynik na liście. Plakat i rok pomagają odróżnić nowe wersje.
+### 3. Wybór miejsca docelowego
 
-Po wybraniu serialu S.O.K pobiera listę jego odcinków. Na chwilę pojawia się komunikat *Ładowanie odcinków...*.
+Miejsce docelowe seriali to to z [Ustawienia → Miejsca docelowe](/pl/guide/settings#miejsca-docelowe), zwykle główny folder biblioteki seriali (na przykład `D:\Multimedia\Seriale`). Aby je zmienić, należy kliknąć **Zmień folder** na dole.
 
-### 3. Wybór celu
+### 4. Porządkowanie
 
-Folder należy przeciągnąć i upuścić na **Cel** albo kliknąć ten obszar, aby go wybrać. Zwykle jest to główny folder biblioteki seriali (na przykład `D:\Multimedia\Seriale`).
-
-### 4. Sprawdzenie podglądu
-
-Panel **Podgląd** pokazuje obecną i nową nazwę każdego pliku. Wyświetla się tylko pierwszych 15 plików; wiersz w rodzaju *+ 12 inne...* podsumowuje resztę.
-
-### 5. Porządkowanie
-
-Należy kliknąć **Organizuj pliki** i potwierdzić. Pasek postępu pokazuje każdy przenoszony plik.
+Należy kliknąć **Uporządkuj odcinki** (<kbd>Cmd</kbd>+<kbd>R</kbd> na Macu, <kbd>Ctrl</kbd>+<kbd>R</kbd> w Windows i Linuksie). Nie ma potwierdzenia: lista pokazuje każdy przenoszony plik, a **Zatrzymaj** zatrzymuje po bieżącym pliku. Na końcu **Cofnij porządkowanie** odkłada każdy plik tam, gdzie był.
 
 ## Wynik
 
-Przy ustawieniach domyślnych powstaje:
+Przy domyślnych ustawieniach powstaje:
 
 ```text
 Seriale/
@@ -64,9 +55,6 @@ Seriale/
     └── Sezon 2/
         └── ...
 ```
+Słowo *Sezon* zależy od języka aplikacji (*Season*, *Saison*…). Gdy serial ma już w swoim folderze foldery sezonów, nowy sezon dostaje nazwę w tym samym stylu: `Sezon 05` obok `Sezon 01`.
 
-Format nazw plików można zmienić w [Ustawienia → Formaty wyjściowe](/pl/guide/settings#formaty-wyjściowe). Komunikat na końcu ma przycisk **Cofnij zmianę nazw**, a każde porządkowanie jest widoczne na stronie [Historia](/pl/guide/history).
-
-## Tworzenie folderów serialu
-
-Po wybraniu serialu i celu pojawia się przycisk **Utwórz foldery serii**. Tworzy on folder serialu i pusty folder dla każdego sezonu, bez przenoszenia plików. Przydaje się do przygotowania biblioteki przed dodaniem odcinków.
+Format nazw można zmienić w [Ustawienia → Nazwy plików](/pl/guide/settings#nazwy-plików). Każde porządkowanie widać na stronie [Historia](/pl/guide/history).

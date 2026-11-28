@@ -44,32 +44,38 @@ S.O.K funziona senza configurazione: i database principali (TMDB, TVDB) hanno un
 
 ## L'interfaccia
 
-La finestra ha due zone:
+In alto nella finestra c'è la navigazione:
 
-- **Barra laterale (a sinistra)**: per passare da una pagina all'altra. Clicchi sull'icona del menu in alto per comprimerla o espanderla.
-  - **Biblioteca**: *Home*, *Serie TV*, *Film*, *Musica*, *Libri*, *Giochi*
-  - **Generale**: *Cronologia*, *Impostazioni*
-- **Zona principale (a destra)**: la pagina scelta.
+- il cubo **S.O.K** riporta alla pagina iniziale;
+- **Film**, **Serie TV**, **Musica**, **Libri** e **Giochi** aprono la pagina di ciascun tipo. Un piccolo numero accanto a una pagina indica quanti file ha da sistemare;
+- a destra, l'orologio apre la [Cronologia](/it/guide/history) e l'ingranaggio le [Impostazioni](/it/guide/settings).
 
-### Pagina Home
+Su Mac anche il menu **Vista** apre le pagine: <kbd>Cmd</kbd>+<kbd>1</kbd> per la pagina iniziale, da <kbd>Cmd</kbd>+<kbd>2</kbd> a <kbd>Cmd</kbd>+<kbd>6</kbd> per i cinque tipi, <kbd>Cmd</kbd>+<kbd>Y</kbd> per la Cronologia.
 
-- **La zona di rilascio**: vi trascini qualsiasi file o cartella. S.O.K li ordina per tipo (film, serie TV, album, brani, libri, giochi) e mostra un gruppo per serie, per album e per tipo. Clicchi su **Apri** per inviare un gruppo alla sua pagina; quando tutti i file sono dello stesso tipo, la sua pagina si apre direttamente. I file il cui tipo è solo un'ipotesi, come un'immagine disco che può essere un gioco o un video, compaiono sotto *Da verificare* con il motivo: scelga il loro tipo e clicchi su **Aggiungi**.
-- **Monitor dischi** mostra lo spazio libero su ciascun disco (su Mac, il disco di avvio e i volumi montati; su Linux, il disco di sistema e i dischi montati in `/media`, `/run/media` o `/mnt`). L'icona è verde oltre il 20 % di spazio libero, arancione sotto il 20 % e rossa sotto il 10 %.
-- **Accesso rapido** ha una scheda per tipo di media. Clicchi su una scheda per aprirne la pagina.
+Tutte le pagine hanno la stessa disposizione: a sinistra ciò che c'è da sistemare, a destra la **scena**, che mostra l'elemento scelto (la sua locandina o copertina, ciò che S.O.K ha trovato e dove andrà).
+
+### La pagina iniziale
+
+La pagina iniziale dice **Trascina tutto qui.** Trascini file o cartelle in qualsiasi punto della finestra, oppure clicchi su **Scegli una cartella** (<kbd>Cmd</kbd>+<kbd>O</kbd> su Mac, <kbd>Ctrl</kbd>+<kbd>O</kbd> su Windows e Linux).
+
+S.O.K ordina i file per tipo e manda ciascuno alla sua pagina, che li cerca subito. La pagina iniziale mostra poi una riga per tipo, con quanti file sono riconosciuti e quanti aspettano la Sua risposta; **Vedi** apre la pagina.
+
+Di alcuni file S.O.K può solo supporre il tipo, come un'immagine disco (un gioco o un video?) o un video in mezzo a episodi (un extra?). Sono elencati sotto i tipi, con il motivo: scelga il loro tipo e clicchi su **Aggiungi**.
+
+A destra, **I tuoi dischi** mostra lo spazio usato e libero su ogni disco del Suo computer. Una fascia ricorda il Suo ultimo riordino, con **Annulla questo riordino**.
 
 ## Il Suo primo riordino
 
-Il modo più rapido per vedere S.O.K all'opera è una serie TV:
+Il modo più rapido per vedere S.O.K all'opera è una serie:
 
-1. Apra **Serie TV** nella barra laterale.
-2. **Trascini** la cartella dei Suoi episodi su **Cartelle sorgenti**, oppure ci clicchi sopra per sceglierla.
-3. S.O.K deduce il nome della serie dal primo file e avvia da solo una ricerca. Se il primo risultato non è quello giusto, digiti un altro nome e clicchi sul risultato corretto.
-4. **Trascini** una cartella su **Destinazione**, oppure ci clicchi sopra per sceglierla. Lì verrà creata la Sua libreria.
-5. Controlli l'**Anteprima** a destra, poi clicchi su **Organizza file** e confermi.
+1. Apra **Serie TV**.
+2. Trascini la cartella dei Suoi episodi sulla finestra, oppure clicchi su **Scegli una cartella**. S.O.K raggruppa gli episodi per serie e cerca ogni serie.
+3. Clicchi su **Cambia cartella** in basso e scelga dove vanno le Sue serie. Lì verrà creata la Sua libreria. Può anche impostarla una volta per tutte in [Impostazioni → Destinazioni](/it/guide/settings#destinazioni).
+4. Controlli i nuovi nomi nell'elenco, poi clicchi su **Sistema gli episodi** (<kbd>Cmd</kbd>+<kbd>R</kbd> su Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> su Windows e Linux).
 
-Un messaggio indica poi quanti file sono stati riordinati. Su Mac, propone di mostrare la destinazione nel Finder. Clicchi su **Annulla la rinominazione** se qualcosa è andato storto: i file tornano dove erano.
+Non c'è conferma: può fermare il riordino con **Ferma** e annullarlo. Alla fine, la pagina indica quanti file sono stati sistemati, con **Apri la cartella** e **Annulla il riordino**: i file tornano esattamente dov'erano.
 
-> **Importante:** per impostazione predefinita, i file vengono **spostati**: lasciano la cartella sorgente e vanno nella destinazione. Scelga **Collegamento fisico** o **Copia** in [Impostazioni → Comportamento](/it/guide/settings#comportamento) per tenere gli originali. Può annullare una rinomina dalla pagina [Cronologia](/it/guide/history), purché i file non siano stati spostati nel frattempo.
+> **Importante:** per impostazione predefinita i file vengono **spostati**: lasciano la cartella di origine e vanno nella destinazione. Scelga **Collegamento fisico** o **Copia** in [Impostazioni → Comportamento](/it/guide/settings#comportamento) per tenere gli originali. Può annullare un riordino dalla pagina [Cronologia](/it/guide/history), finché i file non sono stati spostati nel frattempo.
 
 ## Passi successivi
 
@@ -77,5 +83,5 @@ Un messaggio indica poi quanti file sono stati riordinati. Su Mac, propone di mo
 - [Film](/it/guide/movies): rinominare in una volta un'intera cartella di film
 - [Musica, libri e giochi](/it/guide/music-books-games)
 - [Cronologia e annullamento](/it/guide/history): rimettere a posto i file rinominati
-- [Impostazioni](/it/guide/settings): tema, lingua, formati dei nomi, chiavi API
+- [Impostazioni](/it/guide/settings): destinazioni, nomi dei file, fonti, tema e lingua
 - [FAQ e risoluzione dei problemi](/it/guide/faq)

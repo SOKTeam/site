@@ -8,16 +8,21 @@ S.O.K remembers your last 100 renames. Each one can be undone, all at once or fi
 
 ## Right after a rename
 
-The message shown at the end of a rename has an **Undo rename** button. Click it and the files go back to their folder with their old name. On the *Movies*, *Books*, *Games* and *Tracks* pages, they also go back to the table, so you can pick another match and rename them again.
+At the end of a rename, the page has an **Undo the renaming** key. Click it and the files go back to their folder with their old name. They also go back to the list, so you can pick another match and sort them again.
+
+The home page also recalls your last rename in a band, with **Undo this rename**.
 
 ## The History page
 
-Open **History** in the sidebar, above *Settings* (on a Mac, also **View → History** or <kbd>Cmd</kbd>+<kbd>Y</kbd>). Each rename is a card with the page it was made on, the number of files and the date.
+Click the clock at the top right of the window (on a Mac, also **View → History** or <kbd>Cmd</kbd>+<kbd>Y</kbd>). The renames are grouped by day (today, yesterday, earlier this month); the older months are folded into one line each. Each line gives the time, the covers, what was sorted (*5 movies sorted*), where from and where to, and the size.
+
+Click a rename to see it on the scene: where it came from and went to, the transfer (moved, hard links or copied), the size, and its files, each with what it **was**. Point at a path to read it whole.
 
 - **Undo** puts back every file of the rename, after a confirmation.
-- Click the card to see its files, old name → new name. The **↺** button next to a file puts back that file only.
-- A rename that was undone is marked *Undone*, or *Partly undone* when only some of its files went back.
-- **Clear history** forgets every rename, after a confirmation. The files stay where they are, but the renames can no longer be undone.
+- The key next to a file (**Put this file back**) puts back that file only. When a rename has many files, click *and N other files* to list them all.
+- **Open the folder** shows where the files went.
+- A rename that was undone is marked *Undone*, or *Partly undone* when only some of its files went back. When files were moved since, the line says so.
+- **Clear history**, at the bottom, forgets every rename, after a confirmation. The files stay where they are, but the renames can no longer be undone.
 
 ## What an undo does
 

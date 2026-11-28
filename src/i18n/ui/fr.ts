@@ -23,7 +23,7 @@ const fr: Dict = {
       'S.O.K identifie vos fichiers multimédias, leur donne des noms propres et les range dans une bibliothèque que les serveurs multimédias comprennent.',
     before: 'Avant',
     after: 'Après',
-    formatsAnchor: 'formats-de-sortie',
+    formatsAnchor: 'noms-de-fichiers',
     highlights: [
       {
         title: 'Les séries, rangées par série et par saison',

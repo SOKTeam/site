@@ -44,32 +44,38 @@ S.O.K funktioniert ohne Einrichtung: Die wichtigsten Datenbanken (TMDB, TVDB) ha
 
 ## Die Oberfläche
 
-Das Fenster hat zwei Bereiche:
+Oben im Fenster liegt die Navigation:
 
-- **Seitenleiste (links)**: zum Wechseln zwischen den Seiten. Klicken Sie oben auf das Menüsymbol, um sie ein- oder auszuklappen.
-  - **Bibliothek**: *Startseite*, *Serien*, *Filme*, *Musik*, *Bücher*, *Spiele*
-  - **Allgemein**: *Verlauf*, *Einstellungen*
-- **Hauptbereich (rechts)**: die gewählte Seite.
+- der Würfel **S.O.K** führt zurück zur Startseite;
+- **Filme**, **Serien**, **Musik**, **Bücher** und **Spiele** öffnen die Seite des jeweiligen Typs. Eine kleine Zahl neben einer Seite zeigt, wie viele Dateien sie zu sortieren hat;
+- rechts öffnet die Uhr den [Verlauf](/de/guide/history) und das Zahnrad die [Einstellungen](/de/guide/settings).
 
-### Startseite
+Auf dem Mac öffnet auch das Menü **Darstellung** die Seiten: <kbd>Cmd</kbd>+<kbd>1</kbd> für die Startseite, <kbd>Cmd</kbd>+<kbd>2</kbd> bis <kbd>Cmd</kbd>+<kbd>6</kbd> für die fünf Typen, <kbd>Cmd</kbd>+<kbd>Y</kbd> für den Verlauf.
 
-- **Die Ablagefläche**: Legen Sie beliebige Dateien oder Ordner darauf ab. S.O.K sortiert sie nach Typ (Filme, Serien, Alben, Titel, Bücher, Spiele) und zeigt eine Gruppe pro Serie, pro Album und pro Typ. Klicken Sie auf **Öffnen**, um eine Gruppe an ihre Seite zu schicken; sind alle Dateien vom selben Typ, öffnet sich ihre Seite direkt. Dateien, deren Typ nur vermutet wird, etwa ein Disc-Image, das ein Spiel oder ein Video sein kann, stehen unter *Zu prüfen* mit dem Grund: Wählen Sie ihren Typ und klicken Sie auf **Hinzufügen**.
-- **Laufwerksüberwachung** zeigt den freien Speicher auf jedem Laufwerk (auf dem Mac das Startvolume und die eingebundenen Volumes, unter Linux die Systemplatte und die in `/media`, `/run/media` oder `/mnt` eingebundenen Platten). Das Symbol ist grün bei mehr als 20 % freiem Speicher, orange unter 20 % und rot unter 10 %.
-- **Schnellzugriff** hat eine Karte pro Medientyp. Klicken Sie auf eine Karte, um ihre Seite zu öffnen.
+Alle Seiten sind gleich aufgebaut: links, was zu sortieren ist, und rechts die **Bühne**, die das gewählte Element zeigt (sein Poster oder Cover, was S.O.K gefunden hat und wohin es kommt).
 
-## Ihre erste Ordnung
+### Die Startseite
+
+Die Startseite sagt **Leg alles hier ab.** Legen Sie Dateien oder Ordner irgendwo im Fenster ab, oder klicken Sie auf **Ordner wählen** (<kbd>Cmd</kbd>+<kbd>O</kbd> auf dem Mac, <kbd>Strg</kbd>+<kbd>O</kbd> unter Windows und Linux).
+
+S.O.K sortiert die Dateien nach Typ und schickt jede an ihre Seite, die sie sofort sucht. Die Startseite zeigt dann eine Zeile pro Typ, mit der Zahl der erkannten Dateien und der Dateien, die auf Ihre Antwort warten; **Ansehen** öffnet die Seite.
+
+Bei manchen Dateien kann S.O.K den Typ nur vermuten, etwa bei einem Disc-Image (ein Spiel oder ein Video?) oder einem Video zwischen Folgen (ein Bonus?). Sie stehen unter den Typen, mit dem Grund: Wählen Sie ihren Typ und klicken Sie auf **Hinzufügen**.
+
+Rechts zeigt **Deine Laufwerke** den belegten und freien Platz auf jedem Laufwerk Ihres Computers. Ein Band erinnert an Ihre letzte Sortierung, mit **Diese Sortierung rückgängig machen**.
+
+## Ihre erste Sortierung
 
 Am schnellsten sehen Sie S.O.K bei einer Serie in Aktion:
 
-1. Öffnen Sie **Serien** in der Seitenleiste.
-2. Ziehen Sie den Ordner mit Ihren Folgen auf **Quellordner**, oder klicken Sie darauf, um ihn auszuwählen.
-3. S.O.K errät den Seriennamen aus der ersten Datei und startet von selbst eine Suche. Ist das erste Ergebnis falsch, geben Sie einen anderen Namen ein und klicken Sie auf das richtige Ergebnis.
-4. Ziehen Sie einen Ordner auf **Ziel**, oder klicken Sie darauf, um ihn auszuwählen. Dort entsteht Ihre Bibliothek.
-5. Prüfen Sie die **Vorschau** rechts, klicken Sie dann auf **Dateien organisieren** und bestätigen Sie.
+1. Öffnen Sie **Serien**.
+2. Legen Sie den Ordner mit Ihren Folgen im Fenster ab, oder klicken Sie auf **Ordner wählen**. S.O.K gruppiert die Folgen nach Serie und sucht jede Serie.
+3. Klicken Sie unten auf **Ordner ändern** und wählen Sie, wohin Ihre Serien kommen. Dort entsteht Ihre Bibliothek. Sie können ihn auch einmal für alle Male unter [Einstellungen → Ziele](/de/guide/settings#ziele) festlegen.
+4. Prüfen Sie die neuen Namen in der Liste und klicken Sie dann auf **Folgen sortieren** (<kbd>Cmd</kbd>+<kbd>R</kbd> auf dem Mac, <kbd>Strg</kbd>+<kbd>R</kbd> unter Windows und Linux).
 
-Eine Meldung zeigt anschließend, wie viele Dateien geordnet wurden. Auf dem Mac bietet sie an, das Ziel im Finder zu zeigen. Klicken Sie auf **Umbenennung rückgängig machen**, wenn etwas schiefgelaufen ist: Die Dateien kehren an ihren Platz zurück.
+Es gibt keine Bestätigung: Sie können die Sortierung mit **Stoppen** anhalten und rückgängig machen. Am Ende zeigt die Seite, wie viele Dateien sortiert wurden, mit **Ordner öffnen** und **Umbenennung rückgängig machen**: Die Dateien kehren genau dorthin zurück, wo sie waren.
 
-> **Wichtig:** Standardmäßig werden die Dateien **verschoben**: Sie verlassen den Quellordner und landen im Ziel. Wählen Sie **Hardlink** oder **Kopieren** unter [Einstellungen → Verhalten](/de/guide/settings#verhalten), um die Originale zu behalten. Sie können eine Umbenennung auf der Seite [Verlauf](/de/guide/history) rückgängig machen, solange die Dateien seitdem nicht verschoben wurden.
+> **Wichtig:** Standardmäßig werden die Dateien **verschoben**: Sie verlassen den Quellordner und kommen ins Ziel. Wählen Sie **Hardlink** oder **Kopieren** unter [Einstellungen → Verhalten](/de/guide/settings#verhalten), um die Originale zu behalten. Sie können eine Sortierung auf der Seite [Verlauf](/de/guide/history) rückgängig machen, solange die Dateien seither nicht verschoben wurden.
 
 ## Wie es weitergeht
 
@@ -77,5 +83,5 @@ Eine Meldung zeigt anschließend, wie viele Dateien geordnet wurden. Auf dem Mac
 - [Filme](/de/guide/movies): einen ganzen Ordner mit Filmen auf einmal umbenennen
 - [Musik, Bücher und Spiele](/de/guide/music-books-games)
 - [Verlauf und Rückgängig](/de/guide/history): umbenannte Dateien zurücklegen
-- [Einstellungen](/de/guide/settings): Design, Sprache, Namensformate, API-Schlüssel
+- [Einstellungen](/de/guide/settings): Ziele, Dateinamen, Quellen, Design und Sprache
 - [FAQ und Fehlerbehebung](/de/guide/faq)

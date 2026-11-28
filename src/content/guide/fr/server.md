@@ -4,7 +4,7 @@ description: Installez S.O.K sur un NAS ou un serveur maison avec Docker, et ran
 order: 7
 ---
 
-S.O.K Server, c'est le même moteur que l'app, dans une image Docker avec une interface web. Installez-le sur un NAS ou un serveur maison, indiquez-lui vos dossiers de téléchargement, et rangez-les depuis n'importe quel navigateur : il trouve ce qu'est chaque fichier, affiche les nouveaux noms dans un tableau, et renomme tout d'un coup ou ligne par ligne. Ou laissez-le [ranger les nouveaux téléchargements tout seul](#tri-automatique), et prévenir Discord, Jellyfin ou Plex.
+S.O.K Server, c'est le même moteur que l'app, dans une image Docker avec une interface web. Installez-le sur un NAS ou un serveur maison, indiquez-lui vos dossiers de téléchargement, et rangez-les depuis n'importe quel navigateur, sur un ordinateur, une tablette ou un téléphone : il trouve ce qu'est chaque fichier, montre les nouveaux noms, et range tout d'un coup ou ligne par ligne. Ou laissez-le [ranger les nouveaux téléchargements tout seul](#tri-automatique), et prévenir Discord, Jellyfin ou Plex.
 
 Il utilise des **liens durs** par défaut : le fichier renommé et le téléchargement sont le même fichier sur le disque, donc vos torrents continuent de partager sans prendre plus de place.
 
@@ -49,87 +49,133 @@ Les monter séparément (`/mnt/storage/downloads:/downloads` et `/mnt/storage/me
 
 ## Première visite
 
-La première page vous demande de créer votre compte : un nom d'utilisateur et un mot de passe de 8 caractères ou plus. L'interface prend la langue de votre navigateur ; changez-la dans **Réglages → Apparence**.
+Un assistant pose une question à la fois :
 
-Vous restez connecté 30 jours sur ce navigateur. Après 5 mots de passe erronés, les tentatives suivantes attendent 30 secondes.
+1. **Compte** : un nom et un mot de passe de 8 caractères ou plus. C'est le seul compte du serveur, pour y entrer depuis n'importe quel appareil.
+2. **Téléchargements** : les dossiers où votre client torrent ou Usenet dépose ce qu'il télécharge, tels que le serveur les voit (`/data/downloads`, pas le chemin de votre NAS). Choisissez-les dans les dossiers du serveur.
+3. **Médiathèque** : où va chaque type (films, séries, musique, livres, jeux). Cliquez sur un dossier pour le changer ; un type que vous n'avez pas peut rester sans dossier.
+4. **Et l'original** : en **lien dur** (par défaut), en **copie** ou **déplacé**.
+5. **Ranger tout seul** : oui ou non, et à quel rythme (voir [Tri automatique](#tri-automatique)).
 
-**Mot de passe oublié ?** Ajoutez `SOK_RESET_PASSWORD=1` et votre nouveau mot de passe dans `SOK_PASSWORD` à l'`environment` du fichier compose, puis redémarrez le conteneur (`docker compose up -d`). Connectez-vous avec le nouveau mot de passe, puis retirez ces deux lignes. Vos réglages, votre historique et vos choix sont conservés.
+**C'est prêt** résume ensuite où vont les fichiers, et **Lancer la première analyse** ouvre l'interface. Tout se change plus tard dans les réglages.
 
-## Réglages
+L'interface prend la langue de votre navigateur. Vous restez connecté 30 jours sur ce navigateur. Après 5 mots de passe faux, les tentatives suivantes attendent 30 secondes.
 
-Ouvrez **Réglages** en bas de la barre latérale. Ils ont cinq onglets, et chaque modification est enregistrée tout de suite.
+**Mot de passe oublié ?** Ajoutez `SOK_RESET_PASSWORD=1` et votre nouveau mot de passe dans `SOK_PASSWORD` à l'`environment` du fichier compose, puis redémarrez le conteneur (`docker compose up -d`). Connectez-vous avec le nouveau mot de passe, puis retirez les deux lignes. Vos réglages, votre historique et vos choix sont gardés.
 
-- **Dossiers** : vos **dossiers sources** (les téléchargements) et les **dossiers de destination** de chaque type (films, séries, musique, livres, jeux). Cliquez sur **Ajouter un dossier…**, puis tapez le chemin tel que le serveur le voit (`/data/downloads`, pas le chemin de votre NAS) ou cliquez sur **Parcourir…** pour le choisir parmi les dossiers du serveur. Avec plusieurs destinations pour un type, chaque ligne de son onglet peut en choisir une.
-  En dessous, le **mode de fichier** : **Lien dur** (par défaut), **Copier** ou **Déplacer**. En mode lien dur, si un dossier que vous ajoutez (ou le mode lui-même) rend un lien dur impossible, une fenêtre explique pourquoi et quoi changer, avec un bouton pour passer en **Copier** ; une ligne sous les choix la rouvre tant que le problème reste.
-- **Automatisation** : le [tri automatique](#tri-automatique) et les [notifications](#notifications).
-- **Renommage** : le **comportement** et les **formats de sortie**, les mêmes que dans l'app (voir [Réglages](/fr/guide/settings)).
-- **Clés API** : contrairement à l'app, l'image n'a **aucune clé intégrée**. TMDB (films et séries) demande votre propre clé, gratuite sur [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz et Open Library fonctionnent sans. Collez une clé, cliquez sur **Enregistrer**, puis sur **Tester**. Les clés sont enregistrées chiffrées et ne sont plus jamais affichées. Chaque type a son **API préférée** en haut de son groupe.
-- **Apparence** : la **langue** et le **thème** : **Sombre** (par défaut), **Clair** ou **Système**, qui suit le mode clair ou sombre de votre appareil. Le thème est gardé dans chaque navigateur.
+## L'interface
 
-Vous pouvez aussi donner les clés par des variables d'environnement, comme `API_KEY_TMDB_V4` : elles s'affichent alors comme *Définie par une variable d'environnement* et ne peuvent pas être modifiées depuis l'interface.
+En haut, comme dans l'app : le cube mène à l'**Analyse**, puis **Films**, **Séries**, **Musique**, **Livres** et **Jeux**, chacun avec le nombre de fichiers qu'il a à ranger. À droite, l'**Historique**, les **Réglages** et la touche pour se déconnecter. Sur un téléphone, un menu les remplace.
 
 ## Analyser vos téléchargements
 
-Sur la page **Analyse**, cliquez sur **Analyser**. S.O.K trie les fichiers de vos dossiers sources par type, puis cherche chacun d'eux ; la progression s'affiche en direct, et vous pouvez fermer la page en attendant.
+Sur la page **Analyse**, cliquez sur **Analyser**. S.O.K trie les fichiers de vos dossiers sources par type, puis cherche chacun d'eux ; la progression s'affiche en direct, et vous pouvez changer de page pendant ce temps.
 
-En haut, un bandeau montre vos dossiers sources, la dernière analyse et le tri automatique ; un problème (une clé manquante, un quota épuisé, un dossier introuvable) s'affiche juste en dessous. Un tableau donne ensuite, pour chaque type, ses fichiers et combien sont **Prêt**, **À choisir** et **Manquant** : **Ouvrir** mène à son onglet. Les **Fichiers à vérifier** sont des fichiers dont le type est une supposition (une image disque, une vidéo parmi des épisodes…) : confirmez le type ou choisissez-en un autre : le fichier rejoint son onglet et il est cherché tout de suite, et les analyses suivantes s'en souviennent.
+La page indique ensuite combien de fichiers il y a à ranger, avec une ligne par type : combien sont reconnus, à choisir et introuvables, et **Voir** pour ouvrir son écran. À droite, vos dossiers sources et **Tes disques**, avec l'espace utilisé et libre.
 
-Chaque nouvelle analyse garde vos choix : le résultat, le texte de recherche et la destination d'une ligne retrouvée.
+**À vérifier** liste les fichiers dont le type est une supposition (une image disque, une vidéo au milieu d'épisodes…), avec la raison : cliquez sur le bon type. Le fichier rejoint son écran et il est cherché aussitôt, et les analyses suivantes s'en souviennent.
 
-## Vérifier et renommer
+Chaque nouvelle analyse garde ce que vous avez choisi : le résultat, le texte de recherche et la destination d'une ligne retrouvée.
 
-Chaque type a son onglet, avec son mode de fichier et sa destination sous le titre. Les lignes forment un tableau : l'affiche, le titre et le fichier, le **nouveau nom** (en vert quand il est Prêt), et le statut. Une ligne est un film, un morceau, un livre ou un jeu, ou bien toute une série ou tout un album avec ses fichiers ; les onglets au-dessus du tableau montrent les lignes d'un statut.
+## Vérifier et ranger
+
+Chaque type a son écran : une phrase (*9 films à ranger.*), des filtres (**Tous**, **Prêts**, **À choisir**, **Introuvables**) et la liste. Chaque ligne a l'affiche, le titre trouvé, ce que le fichier **était**, et la jauge de cinq crans qui dit à quel point S.O.K est sûr. Une série est une seule ligne avec ses épisodes ; cliquez de nouveau dessus pour les replier ou les déplier.
+
+Cliquez sur une ligne pour la voir sur la scène à droite : son affiche, sa taille, le mode de fichier, la base qui l'a reconnue, et où elle **sera rangée**. Avec plusieurs dossiers de destination pour le type, cliquez sur celui où elle doit aller.
 
 | Statut | Signification |
 | --- | --- |
-| **Prêt** | Un seul résultat sûr : le titre et l'année (ou l'auteur, l'artiste) correspondent. |
-| **À choisir** | Plusieurs résultats pourraient convenir. Cliquez sur la ligne pour les voir, avec leur affiche et leur résumé, et choisissez le bon. |
-| **Manquant** | Rien n'a été trouvé. Cliquez sur l'icône de recherche et tapez un autre titre. |
+| **Prêt** | Un résultat sûr : le titre et l'année (ou l'auteur, l'artiste) correspondent. |
+| **À choisir** | Plusieurs résultats possibles, ou une question en attente (le dossier d'une série, la langue d'une piste). La scène montre les résultats, avec leur affiche : cliquez sur le bon. |
+| **Introuvable** | Rien de trouvé. Cherchez un autre titre sur la scène, ou laissez le fichier là où il est. |
 
-Sous le nouveau nom se trouve son dossier ; dépliez une série pour voir chaque épisode avec son nouveau nom.
+**Ce n'est pas ça**, sur la scène, relance la recherche pour une ligne fausse.
 
-Cliquez sur **Renommer les prêts**, en haut, ou cochez des lignes (la case de l'en-tête les coche toutes) et cliquez sur **Renommer la sélection**, sous le tableau. Une confirmation indique le nombre de fichiers et le mode de fichier. Les lignes renommées quittent le tableau ; un fichier qui n'a pas pu être renommé reste sur sa ligne, avec la raison.
+Cliquez sur **Ranger les films** (ou les épisodes, les pistes…), en bas, pour ranger toutes les lignes prêtes. Pour n'en ranger que certaines, faites <kbd>Cmd</kbd>-clic ou <kbd>Ctrl</kbd>-clic sur des lignes (<kbd>Maj</kbd>-clic pour une plage, un appui long sur un téléphone), puis cliquez sur **Ranger la sélection**. La ligne sous la touche indique le mode de fichier et où vont les fichiers.
 
-Les sous-titres suivent leur vidéo (`Film.fr.srt` devient `Dune (2021).fr.srt`), comme dans l'app.
+Avant de commencer, le serveur vérifie la place sur les disques (voir *Garder libre sur chaque disque* dans les [Réglages](#réglages)), et en mode lien dur que les liens peuvent fonctionner. Les lignes rangées quittent la liste ; un fichier qui n'a pas pu être rangé reste sur sa ligne, avec la raison. À la fin, **Annuler ce rangement** remet les fichiers en place.
+
+### Une série déjà dans votre bibliothèque
+
+Quand une série a déjà un dossier dans votre bibliothèque de séries, ses nouveaux épisodes y vont, même quand le dossier porte un autre nom : S.O.K le reconnaît grâce à un identifiant dans son nom ou dans son `tvshow.nfo`, grâce à l'endroit où il a déjà rangé la série, ou grâce à l'un des titres de la série (son titre original, une autre langue). La scène dit comment il l'a trouvé, et quelles saisons et quels épisodes y sont déjà. Le dossier n'est jamais renommé, et une nouvelle saison est nommée comme les autres (`Saison 05` à côté de `Saison 01`).
+
+Quand la série a plusieurs dossiers, la ligne attend : la scène demande **Dans quel dossier ?** Choisissez-en un, ou **Nouveau dossier**.
+
+### Sous-titres
+
+Les sous-titres suivent leur vidéo (`Film.fr.srt` devient `Dune (2021).fr.srt`), comme dans l'app : ceux d'un dossier `Subs` aussi, et S.O.K lit le texte des sous-titres sans langue pour l'ajouter (voir [Réglages → Comportement](/fr/guide/settings#sous-titres)).
+
+## Les vidéos elles-mêmes
+
+Trois interrupteurs de **Réglages → Comportement** modifient les vidéos, en mode **Copier** ou **Déplacer** seulement : avec les liens durs, le fichier est celui du torrent et ne doit pas changer. Ils sont désactivés par défaut.
+
+### Convertir les vidéos en MKV
+
+Les vidéos MP4, M4V, MOV et TS deviennent des MKV pendant qu'elles sont rangées. Seul le conteneur change : aucune qualité n'est perdue. Le nouveau MKV est vérifié (ses pistes et sa durée) avant de prendre sa place ; au moindre problème, l'original n'est pas touché et le fichier reste sur sa ligne. En mode **Déplacer**, l'original est supprimé une fois le MKV en place. Les vidéos AVI ne sont pas converties.
+
+### Compléter les langues des pistes
+
+Une piste audio ou de sous-titres sans langue fait choisir la mauvaise à Jellyfin, Plex ou une télé. S.O.K lit les pistes des vidéos pendant l'analyse, et la scène affiche **Audio sans langue** et **Sous-titres sans langue**. Avec l'interrupteur activé, il écrit les langues dont il est sûr : d'après le nom de la piste (*French AC3 5.1*), le texte d'un sous-titre, ou pour une seule piste audio d'après le nom du fichier (`FRENCH`, `VOSTFR`…) ou la langue originale du film.
+
+Cliquez sur **Audio sans langue** ou **Sous-titres sans langue** sur la scène pour voir chaque piste, ce que S.O.K lui donne et pourquoi, et choisir vous-même sa langue (pour une série, un choix vaut pour tous les épisodes). Vos choix sont écrits même avec l'interrupteur désactivé.
+
+**Langue incertaine** dit ce qui se passe quand une piste n'a pas de langue dont S.O.K est sûr : **Ranger quand même** (par défaut), **Attendre pour l'audio** ou **Attendre pour tout**. Une ligne qui attend est *à choisir* : la scène demande **Quelle langue ?**, avec **Choisir les langues** et **Ranger sans ces langues**.
+
+### Écrire les infos dans les fichiers
+
+S.O.K écrit les informations du film ou de l'épisode dans sa vidéo : le titre, l'année, les réalisateurs, les genres, le résumé et l'affiche (pour un épisode, la série, la saison, le numéro et le titre de l'épisode). Un lecteur, l'Explorateur Windows ou le Finder affichent alors le vrai titre et l'affiche au lieu du nom du téléchargement. Cela fonctionne sur les vidéos MKV et MP4, et remplace les informations déjà présentes.
 
 ## Tri automatique
 
-S.O.K Server peut faire tout cela tout seul. Dans **Réglages → Automatisation**, activez **Trier automatiquement les nouveaux fichiers** : il demande d'abord confirmation, car les lignes Prêt seront renommées sans vous, y compris celles déjà dans les onglets.
+S.O.K Server peut faire tout cela tout seul. Dans **Réglages → Tri automatique**, activez **Trier automatiquement les nouveaux fichiers** : il demande d'abord, car les lignes prêtes seront rangées sans vous, y compris celles déjà affichées.
 
-- Toutes les **5 minutes** (vous pouvez changer ce délai, de 1 à 1 440), le serveur regarde vos dossiers sources.
-- Un fichier est pris **une fois son téléchargement terminé** : quand il a la même taille qu'à la vérification précédente. Les fichiers encore en téléchargement (`.part`, `.!qB`, `.crdownload`…) sont ignorés.
-- Les nouveaux fichiers terminés lancent une analyse, puis les lignes **Prêt** sont renommées. Les lignes à choisir, les manquantes et les fichiers à vérifier **vous attendent** dans les onglets, comme après un clic sur **Analyser**.
-- Le bandeau de la page **Analyse** montre qu'il est activé et son dernier tri (les fichiers renommés ; sa dernière vérification quand vous pointez dessus), et ce qui l'a arrêté s'affiche en dessous (un type sans dossier de destination, une clé manquante…).
+- Toutes les **5 minutes** (réglable, de 1 à 1440), le serveur regarde vos dossiers sources.
+- Un fichier est pris **une fois son téléchargement terminé** : la même taille qu'au passage précédent. Les fichiers en cours de téléchargement (`.part`, `.!qB`, `.crdownload`…) sont laissés de côté.
+- De nouveaux fichiers terminés lancent une analyse, puis les lignes **prêtes** sont rangées. Les lignes à choisir, les introuvables et les fichiers à vérifier **vous attendent**, comme après un clic sur **Analyser**.
+- Une ligne que vous rendez prête vous-même (un résultat choisi, un dossier choisi, une langue donnée) est rangée au passage suivant, même sans nouveau fichier.
+- La page Analyse indique qu'il est activé, et les réglages montrent son dernier passage et ce qu'il a rangé.
 
-Tout ce qu'il renomme est dans l'**Historique**, marqué *automatique*, et s'annule comme le reste.
+Tout ce qu'il range est dans l'**Historique**, marqué comme rangé par le tri automatique, et s'annule comme le reste.
 
 ## Notifications
 
-Après chaque renommage, manuel ou automatique, S.O.K Server peut prévenir vos autres apps. Réglez-les dans **Réglages → Automatisation**, sous le tri automatique, puis cliquez sur **Tester** :
+Après chaque rangement, à la main ou automatique, S.O.K Server peut prévenir vos autres applications. Réglez-les dans **Réglages → Notifications** : cliquez sur une ligne, remplissez-la, **Enregistrer**, puis **Tester** :
 
 | Cible | Ce qu'il faut donner | Ce qu'elle fait |
 | --- | --- | --- |
 | **Discord** | L'adresse d'un webhook d'un salon (paramètres du salon → Intégrations → Webhooks) | Publie les fichiers renommés |
 | **Jellyfin** | Son adresse (`http://jellyfin:8096`) et une clé d'API (Tableau de bord → Clés API) | Actualise les bibliothèques |
 | **Plex** | Son adresse (`http://plex:32400`) et votre jeton Plex | Actualise les bibliothèques |
-| **Webhook** | N'importe quelle adresse | Envoie le renommage en JSON (Home Assistant, n8n…) |
+| **Webhook** | N'importe quelle adresse | Envoie le rangement en JSON (Home Assistant, n8n…) |
 
-Les adresses des webhooks, la clé et le jeton ne sont plus jamais affichés une fois enregistrés.
+Les adresses des webhooks, la clé et le jeton ne sont plus jamais affichés une fois enregistrés. Quand le tri automatique ne peut pas ranger des fichiers faute de place, Discord, le webhook et le script sont prévenus aussi.
 
-**Un script** peut aussi être lancé après chaque renommage, avec le renommage en JSON sur son entrée et `SOK_MEDIA_TYPE`, `SOK_RENAMED` et `SOK_AUTO` dans son environnement. Par sécurité, il ne peut pas être réglé depuis la page web : placez le script dans un dossier monté et donnez son chemin dans l'`environment` du conteneur, par exemple `SOK_AFTER_RENAME=/config/after-rename.sh`.
+**Un script** peut aussi s'exécuter après chaque rangement, avec le rangement en JSON sur son entrée et `SOK_MEDIA_TYPE`, `SOK_RENAMED` et `SOK_AUTO` dans son environnement. Par sécurité, il ne se règle pas depuis la page web : placez le script dans un dossier monté et donnez son chemin dans l'`environment` du conteneur, par exemple `SOK_AFTER_RENAME=/config/after-rename.sh`.
+
+## Réglages
+
+Les réglages tiennent sur une seule page de blocs, et chaque modification est enregistrée tout de suite. À droite, l'aperçu en direct montre un fichier avant et après, avec le modèle de nom que vous modifiez.
+
+- **Dossiers** : vos **sources** (surveillées) et les **destinations** de chaque type ; la première d'un type est celle par défaut. Cliquez sur **Parcourir…** pour choisir un dossier du serveur.
+- **Comportement** : le **mode de fichier** (**Lien dur**, par défaut, **Copier** ou **Déplacer**), puis les mêmes interrupteurs que dans l'app (voir [Réglages](/fr/guide/settings#comportement)), les [trois interrupteurs des vidéos](#les-vidéos-elles-mêmes), **Langue incertaine** et **Garder libre sur chaque disque** (1 Go par défaut) : avant de ranger, le serveur vérifie que les disques qui reçoivent des copies gardent cette place ; sinon rien ne bouge et il indique ce qui manque. En mode lien dur, il vérifie que les liens fonctionnent entre vos dossiers, et dit quoi changer sinon, avec une touche pour passer en **Copier**.
+- **Tri automatique** et **Notifications** : voir plus haut.
+- **Noms de fichiers** : les modèles de noms, les mêmes que dans l'app (voir [Réglages → Noms de fichiers](/fr/guide/settings#noms-de-fichiers)).
+- **Sources** : les services cherchés en premier pour chaque type, et leurs clés. Contrairement à l'app, l'image n'a **aucune clé intégrée** : TMDB (films et séries) demande votre propre clé, gratuite sur [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz et Open Library fonctionnent sans clé. Cliquez sur un service, collez la clé, **Enregistrer**, puis **Tester**. Les clés sont enregistrées chiffrées, et ne sont plus jamais affichées. Les clés données par des variables d'environnement, comme `API_KEY_TMDB_V4`, apparaissent comme *Définie par une variable d'environnement* et ne peuvent pas être changées depuis l'interface.
+- **Apparence** : le **thème**, **Sombre** (par défaut), **Clair** ou **Système**, gardé dans chaque navigateur, et la **langue** de l'interface et des noms de dossiers.
+- **Compte** et **À propos** : qui est connecté, la version, le dossier des données et la documentation.
 
 ## Historique et annulation
 
-L'**Historique** liste vos renommages par jour, avec leur heure, leur type, leurs fichiers et leur mode de fichier. **Annuler** remet en place tous les fichiers d'un renommage ; ouvrez un renommage pour voir chaque fichier avec son nouveau nom, et cliquez sur **Remettre** pour remettre un seul fichier (avec ses sous-titres).
+L'**Historique** liste vos rangements par jour, avec leur heure, leur type, leurs fichiers, d'où et vers où. Cliquez sur l'un d'eux pour voir ses fichiers avec ce que chacun était : **Annuler ce rangement** remet tous les fichiers du rangement en place, après confirmation ; **Remettre** ne remet qu'un fichier (avec ses sous-titres). Après une annulation partielle, **Annuler le reste** la termine.
 
-- Un **lien dur** ou une **copie** est supprimé : l'original n'a jamais bougé.
+- Un **lien dur** ou une **copie** est supprimé : l'original n'a jamais bougé. Une copie convertie en MKV, ou dont les langues ou les infos ont été écrites, est supprimée aussi tant que son original est là.
 - Un fichier **déplacé** retourne dans son ancien dossier.
 
 Une annulation ne remplace jamais un fichier, comme dans l'app (voir [Historique et annulation](/fr/guide/history#ce-que-fait-une-annulation)).
 
 ### Fichiers déjà traités
 
-Avec les liens durs, un fichier renommé reste dans vos téléchargements. S.O.K s'en souvient et l'écarte des analyses suivantes, tant qu'il ne change pas. L'onglet **Déjà traités** de la page Historique les liste ; cochez-en un et cliquez sur **Réanalyser la sélection** pour le renommer à nouveau. Un fichier dont le renommage a été annulé est lui aussi analysé à nouveau.
+Avec les liens durs, un fichier renommé reste dans vos téléchargements. S.O.K s'en souvient et le laisse de côté aux analyses suivantes, tant qu'il ne change pas : la page Analyse indique combien sont laissés de côté, avec **Les montrer**. La liste **Déjà traités** de l'Historique les affiche ; choisissez ceux à reprendre (la marque d'une vignette, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-clic, ou un appui long) et cliquez sur **Analyser à nouveau** : la prochaine analyse les prend comme s'ils venaient d'arriver. Un fichier dont le rangement a été annulé est analysé à nouveau, lui aussi.
 
 ## Mettre à jour
 

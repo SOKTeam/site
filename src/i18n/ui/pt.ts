@@ -24,7 +24,7 @@ const pt: Dict = {
       'O S.O.K identifica os seus ficheiros multimédia, dá-lhes nomes limpos e arruma-os numa biblioteca que os servidores multimédia compreendem.',
     before: 'Antes',
     after: 'Depois',
-    formatsAnchor: 'formatos-de-saída',
+    formatsAnchor: 'nomes-de-ficheiros',
     highlights: [
       {
         title: 'Séries, arrumadas por série e temporada',

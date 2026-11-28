@@ -4,32 +4,37 @@ description: Przegląd wykonanych zmian nazw i przywracanie plików na miejsce.
 order: 6
 ---
 
-S.O.K pamięta ostatnie 100 zmian nazw. Każdą można cofnąć w całości albo plik po pliku.
+S.O.K pamięta 100 ostatnich porządków. Każde można cofnąć, w całości lub plik po pliku.
 
-## Zaraz po zmianie nazw
+## Zaraz po porządkowaniu
 
-Komunikat wyświetlany na końcu zmiany nazw ma przycisk **Cofnij zmianę nazw**. Po jego kliknięciu pliki wracają do swojego folderu z poprzednią nazwą. Na stronach *Filmy*, *Książki*, *Gry* i *Utwory* wracają też do tabeli, aby można było wybrać inne dopasowanie i ponownie zmienić ich nazwy.
+Na końcu porządkowania strona ma przycisk **Cofnij porządkowanie**. Po jego kliknięciu pliki wracają do swojego folderu, ze starą nazwą. Wracają też na listę: można wybrać inne dopasowanie i uporządkować je ponownie.
+
+Strona główna również przypomina ostatnie porządki na pasku, z przyciskiem **Cofnij te porządki**.
 
 ## Strona Historia
 
-**Historia** otwiera się w pasku bocznym, nad *Ustawieniami* (na Macu także przez **Widok → Historia** lub <kbd>Cmd</kbd>+<kbd>Y</kbd>). Każda zmiana nazw to karta ze stroną, na której ją wykonano, liczbą plików i datą.
+Należy kliknąć zegar w prawym górnym rogu okna (na Macu także **Widok → Historia** lub <kbd>Cmd</kbd>+<kbd>Y</kbd>). Porządki są pogrupowane według dni (dziś, wczoraj, wcześniej w tym miesiącu); starsze miesiące są zwinięte, każdy w jeden wiersz. Każdy wiersz podaje godzinę, okładki, co uporządkowano (*Uporządkowano 5 plików*), skąd i dokąd, oraz rozmiar.
 
-- **Cofnij** przywraca po potwierdzeniu wszystkie pliki danej zmiany.
-- Kliknięcie karty pokazuje jej pliki, poprzednia nazwa → nowa nazwa. Przycisk **↺** obok pliku przywraca tylko ten plik.
-- Cofnięta zmiana jest oznaczona jako *Cofnięto* lub *Częściowo cofnięto*, gdy wróciła tylko część jej plików.
-- **Wyczyść historię** po potwierdzeniu zapomina wszystkie zmiany nazw. Pliki zostają na miejscu, ale zmian nie można już cofnąć.
+Kliknięcie porządkowania pokazuje je na scenie: skąd pochodziło i dokąd trafiło, sposób przeniesienia (przeniesione, twarde dowiązania lub skopiowane), rozmiar i jego pliki, każdy z tym, czym **było**. Wskazanie ścieżki pozwala odczytać ją w całości.
+
+- **Cofnij** przywraca wszystkie pliki porządkowania, po potwierdzeniu.
+- Przycisk obok pliku (**Przywróć ten plik**) przywraca tylko ten plik. Gdy porządkowanie ma wiele plików, kliknięcie *i N innych plików* wyświetla je wszystkie.
+- **Otwórz folder** pokazuje, dokąd trafiły pliki.
+- Cofnięte porządkowanie jest oznaczone *Cofnięto*, a *Częściowo cofnięto*, gdy wróciła tylko część plików. Jeśli od tego czasu pliki zostały przeniesione, wiersz to podaje.
+- **Wyczyść historię**, na dole, zapomina wszystkie porządki, po potwierdzeniu. Pliki zostają na miejscu, ale porządków nie da się już cofnąć.
 
 ## Co robi cofnięcie
 
-- Każdy plik wraca do swojego poprzedniego folderu, z poprzednią nazwą. Jego napisy wracają razem z nim.
-- Plik o zmienionej nazwie utworzony jako **twarde dowiązanie** lub **kopia** jest usuwany, jeśli oryginał nadal istnieje: oryginał nigdy się nie przesunął.
-- Jeśli zmiana nazw zastąpiła plik, a opcja *Kopia zapasowa przed zmianą nazwy* była włączona, zastąpiony plik wraca na miejsce.
-- Plakaty i okładki zapisane przy zmianie nazw są usuwane, gdy wszystkie ich pliki wrócą. Obrazy, które były wcześniej, nigdy nie są ruszane.
-- Foldery utworzone przy zmianie nazw są usuwane, jeśli zostaną puste.
+- Każdy plik wraca do starego folderu, ze starą nazwą. Jego napisy wracają razem z nim.
+- Plik uporządkowany przez **twarde dowiązanie** lub **kopię** jest usuwany, jeśli oryginał nadal istnieje: oryginał nigdy się nie ruszył.
+- Jeśli porządkowanie zastąpiło plik, a *Kopia zapasowa przed zmianą nazwy* była włączona, zastąpiony plik zostaje przywrócony.
+- Plakaty i okładki zapisane przez porządkowanie są usuwane, gdy wszystkie ich pliki wrócą. Obrazy, które już były, nigdy nie są ruszane.
+- Foldery utworzone przez porządkowanie są usuwane, jeśli zostaną puste.
 
 Cofnięcie **nigdy nie zastępuje pliku**. Plik zostaje na miejscu i pojawia się w komunikacie z podaniem powodu, gdy:
 
-- od zmiany nazw został **przeniesiony lub usunięty**;
-- **inny plik ma jego poprzednią nazwę** w poprzednim folderze.
+- został **przeniesiony lub usunięty** po porządkowaniu;
+- **inny plik ma jego starą nazwę** w starym folderze.
 
-Taki plik należy samodzielnie przenieść lub przemianować, a potem ponownie kliknąć **Cofnij**: pliki, które już wróciły, są pomijane.
+Należy samodzielnie przenieść lub przemianować ten plik, a następnie ponownie kliknąć **Cofnij**: pliki, które już wróciły, są pomijane.

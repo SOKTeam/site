@@ -4,11 +4,11 @@ description: Renomeie os seus episódios e arrume-os em pastas de série e de te
 order: 2
 ---
 
-A página **Séries** pega numa pasta de episódios e transforma-a numa biblioteca arrumada por série e temporada.
+A página **Séries** pega em episódios, de uma série ou de várias, e transforma-os numa biblioteca arrumada por série e temporada.
 
 ## Antes de começar
 
-O S.O.K encontra o número da temporada e do episódio em cada nome de ficheiro. As formas mais comuns são:
+O S.O.K encontra o número de temporada e de episódio em cada nome de ficheiro. As formas mais comuns são:
 
 | Forma | Exemplo |
 | --- | --- |
@@ -16,40 +16,31 @@ O S.O.K encontra o número da temporada e do episódio em cada nome de ficheiro.
 | `1x02` | `Breaking Bad 1x02.mkv` |
 | `Season 1 Episode 2` | `Breaking Bad Season 1 Episode 2.mkv` |
 
-Os ficheiros sem número de temporada e de episódio mantêm o nome original.
+Um ficheiro cujo nome o S.O.K não sabe ler pode ser descrito em [Definições → Formatos de entrada](/pt/guide/settings#formatos-de-entrada).
 
 **Formatos suportados:** `.mkv`, `.mp4`, `.avi`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`, `.mpg`, `.mpeg`, `.3gp`, `.ogv`, `.ts`, `.m2ts`
 
 ## Passo a passo
 
-### 1. Adicione as pastas de origem
+### 1. Adicione os seus episódios
 
-Arraste e largue uma ou várias pastas em **Pastas de origem**, ou clique na zona para as escolher. O S.O.K percorre também as subpastas.
+Largue uma ou mais pastas na janela, ou clique em **Escolher uma pasta**. O S.O.K também procura nas subpastas. Agrupa os episódios por série, por isso uma pasta de transferências com várias séries não é problema: a frase por baixo do título diz então *Distribuídos por 2 séries.*
 
-O título da pré-visualização indica quantos ficheiros foram encontrados, por exemplo *Pré-visualização (10 ficheiros de Season 1)*.
+### 2. Verifique cada série
 
-### 2. Escolha a série
+Cada série é uma linha: o cartaz, o título, as temporadas e o número de episódios (*Temporada 1 · 3 episódios*). Por baixo da série escolhida aparecem os seus episódios com o novo nome (*S01E01 Piloto*) e o que era cada ficheiro.
 
-O S.O.K lê o nome do primeiro ficheiro, deduz a série e escolhe sozinho o primeiro resultado da pesquisa.
+A cena mostra o cartaz da série e, para cada temporada, um quadrado por episódio: os que tem estão acesos, por exemplo *3 episódios encontrados de 7*.
 
-Se não for a série certa:
-
-1. Escreva o nome no campo de pesquisa. A pesquisa começa a partir de 2 caracteres.
-2. Clique no resultado certo da lista. O cartaz e o ano ajudam a distinguir os remakes.
-
-Depois de escolhida a série, o S.O.K transfere a lista dos seus episódios. A mensagem *A carregar episódios...* aparece por um momento.
+Se o S.O.K não tem a certeza da série, ou não encontrou nada, a cena pergunta **Que série é?** Escreva o título e clique no resultado certo (o ano ajuda a distinguir remakes). **Não é isto** volta a procurar uma série errada, e **Deixar este ficheiro** retira-a da lista: os seus ficheiros ficam onde estão.
 
 ### 3. Escolha o destino
 
-Arraste e largue uma pasta em **Destino**, ou clique nela para a escolher. É normalmente a raiz da sua biblioteca de séries (por exemplo `D:\Multimédia\Séries`).
+O destino das séries é o de [Definições → Destinos](/pt/guide/settings#destinos), normalmente a raiz da sua biblioteca de séries (por exemplo `D:\Multimédia\Séries`). Para o mudar, clique em **Mudar de pasta** em baixo.
 
-### 4. Verifique a pré-visualização
+### 4. Arrume
 
-O painel **Pré-visualização** mostra o nome atual de cada ficheiro e o novo nome. Só são listados os 15 primeiros ficheiros; uma linha como *+ 12 outros...* resume o resto.
-
-### 5. Organize
-
-Clique em **Organizar ficheiros** e confirme. Uma barra de progresso mostra cada ficheiro à medida que é movido.
+Clique em **Arrumar os episódios** (<kbd>Cmd</kbd>+<kbd>R</kbd> no Mac, <kbd>Ctrl</kbd>+<kbd>R</kbd> no Windows e no Linux). Não há confirmação: a lista mostra cada ficheiro enquanto se move, e **Parar** para depois do ficheiro em curso. No fim, **Anular a arrumação** repõe cada ficheiro onde estava.
 
 ## Resultado
 
@@ -64,9 +55,6 @@ Séries/
     └── Temporada 2/
         └── ...
 ```
+A palavra *Temporada* segue o idioma da app (*Season*, *Saison*…). Quando a série já tem pastas de temporada na sua pasta, uma temporada nova recebe o mesmo estilo: `Temporada 05` ao lado de `Temporada 01`.
 
-Pode alterar o formato dos nomes dos ficheiros em [Definições → Formatos de saída](/pt/guide/settings#formatos-de-saída). A mensagem final tem um botão **Anular a renomeação**, e cada arrumação aparece na página [Histórico](/pt/guide/history).
-
-## Criar pastas da série
-
-Depois de escolhidos a série e o destino, aparece o botão **Criar pastas da série**. Cria a pasta da série e uma pasta vazia por temporada, sem mover nenhum ficheiro. É útil para preparar uma biblioteca antes de lhe adicionar episódios.
+Pode mudar o formato dos nomes em [Definições → Nomes de ficheiros](/pt/guide/settings#nomes-de-ficheiros). Cada arrumação aparece na página [Histórico](/pt/guide/history).

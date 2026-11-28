@@ -23,7 +23,7 @@ const de: Dict = {
       'S.O.K erkennt Ihre Mediendateien, gibt ihnen saubere Namen und sortiert sie in eine Bibliothek, die Medienserver verstehen.',
     before: 'Vorher',
     after: 'Nachher',
-    formatsAnchor: 'ausgabeformate',
+    formatsAnchor: 'dateinamen',
     highlights: [
       {
         title: 'Serien, nach Serie und Staffel sortiert',

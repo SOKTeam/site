@@ -26,7 +26,7 @@ const en = {
     before: 'Before',
     after: 'After',
     // The id of the "Output formats" heading of the settings page of the guide.
-    formatsAnchor: 'output-formats',
+    formatsAnchor: 'file-names',
     highlights: [
       {
         title: 'TV shows, sorted by series and season',

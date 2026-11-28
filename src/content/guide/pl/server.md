@@ -4,11 +4,11 @@ description: Instalacja S.O.K na serwerze NAS lub serwerze domowym z Dockerem i 
 order: 7
 ---
 
-S.O.K Server to ten sam silnik co aplikacja, w obrazie Docker z interfejsem webowym. Po instalacji na serwerze NAS lub serwerze domowym i wskazaniu folderów z pobranymi plikami można je porządkować z dowolnej przeglądarki: rozpoznaje każdy plik, pokazuje nowe nazwy w tabeli i zmienia wszystko naraz lub wiersz po wierszu. Może też [sam porządkować nowe pobrane pliki](#automatyczne-sortowanie) i powiadamiać Discord, Jellyfin lub Plex.
+S.O.K Server to ten sam silnik co aplikacja, w obrazie Dockera z interfejsem webowym. Można go zainstalować na serwerze NAS lub serwerze domowym, wskazać mu foldery pobranych plików i porządkować je z dowolnej przeglądarki, na komputerze, tablecie czy telefonie: rozpoznaje każdy plik, pokazuje nowe nazwy i porządkuje wszystko naraz albo wiersz po wierszu. Może też [sam porządkować nowe pobrane pliki](#automatyczne-sortowanie) i powiadamiać Discord, Jellyfin lub Plex.
 
-Domyślnie używa **twardych dowiązań**: plik o zmienionej nazwie i pobrany plik to ten sam plik na dysku, więc torrenty nadal są udostępniane, bez zajmowania dodatkowego miejsca.
+Domyślnie używa **twardych dowiązań**: plik z nową nazwą i pobrany plik to ten sam plik na dysku, więc torrenty dalej są udostępniane, nie zajmując dodatkowego miejsca.
 
-**[Wypróbuj demo](/demo?lang=pl)**: prawdziwy interfejs w przeglądarce, z przykładową biblioteką. Nie trzeba nic instalować i żaden plik nie zmienia nazwy.
+**[Wypróbuj demo](/demo?lang=pl)**: prawdziwy interfejs w przeglądarce, z przykładową biblioteką. Nic do instalowania, a żaden plik nie zmienia nazwy.
 
 ## Instalacja
 
@@ -49,87 +49,133 @@ Osobne montowanie (`/mnt/storage/downloads:/downloads` i `/mnt/storage/media:/me
 
 ## Pierwsza wizyta
 
-Pierwsza strona prosi o utworzenie konta: nazwy użytkownika i hasła o długości co najmniej 8 znaków. Interfejs przyjmuje język przeglądarki; można go zmienić w **Ustawienia → Wygląd**.
+Kreator zadaje po jednym pytaniu:
 
-Sesja w tej przeglądarce trwa 30 dni. Po 5 błędnych hasłach kolejne próby czekają 30 sekund.
+1. **Konto**: nazwa i hasło o długości co najmniej 8 znaków. To jedyne konto serwera, do logowania z dowolnego urządzenia.
+2. **Pobrane**: foldery, do których klient torrentów lub Usenetu zapisuje pobrane pliki, tak jak widzi je serwer (`/data/downloads`, a nie ścieżka NAS). Wybiera się je spośród folderów serwera.
+3. **Biblioteka**: dokąd trafia każdy typ (filmy, seriale, muzyka, książki, gry). Kliknięcie folderu pozwala go zmienić; typ, którego się nie ma, może zostać bez folderu.
+4. **A oryginał**: **jako twarde dowiązania** (domyślnie), **jako kopie** albo **przeniesione**.
+5. **Porządkować samodzielnie**: tak lub nie, i jak często (zob. [Automatyczne sortowanie](#automatyczne-sortowanie)).
+
+**Gotowe** podsumowuje następnie, dokąd trafiają pliki, a **Uruchom pierwszą analizę** otwiera interfejs. Wszystko można później zmienić w ustawieniach.
+
+Interfejs przyjmuje język przeglądarki. Sesja w tej przeglądarce trwa 30 dni. Po 5 błędnych hasłach kolejne próby czekają 30 sekund.
 
 **Zapomniane hasło?** Należy dodać `SOK_RESET_PASSWORD=1` i nowe hasło w `SOK_PASSWORD` do sekcji `environment` pliku compose i ponownie uruchomić kontener (`docker compose up -d`). Po zalogowaniu nowym hasłem trzeba usunąć obie linie. Ustawienia, historia i wybory zostają zachowane.
 
-## Ustawienia
+## Interfejs
 
-**Ustawienia** otwiera się na dole paska bocznego. Mają pięć kart, a każda zmiana zapisuje się od razu.
-
-- **Foldery**: **foldery źródłowe** (pobrane pliki) i **foldery docelowe** każdego typu (filmy, seriale, muzyka, książki, gry). Należy kliknąć **Dodaj folder…** i wpisać ścieżkę tak, jak widzi ją serwer (`/data/downloads`, a nie ścieżkę z NAS), albo kliknąć **Przeglądaj…**, aby wybrać ją spośród folderów serwera. Przy kilku celach dla jednego typu każdy wiersz jego karty może wybrać jeden z nich.
-  Poniżej **tryb plików**: **Twarde dowiązanie** (domyślnie), **Kopiuj** lub **Przenieś**. W trybie twardego dowiązania, jeśli dodany folder (lub sam tryb) uniemożliwia twarde dowiązanie, okno wyjaśnia dlaczego i co zmienić, z przyciskiem przejścia na **Kopiuj**; wiersz pod opcjami otwiera je ponownie, dopóki problem istnieje.
-- **Automatyzacja**: [automatyczne sortowanie](#automatyczne-sortowanie) i [powiadomienia](#powiadomienia).
-- **Zmiana nazw**: **zachowanie** i **formaty wyjściowe**, takie same jak w aplikacji (zob. [Ustawienia](/pl/guide/settings)).
-- **Klucze API**: w przeciwieństwie do aplikacji obraz **nie ma wbudowanego klucza**. TMDB (filmy i seriale) wymaga własnego klucza, darmowego na [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz i Open Library działają bez klucza. Po wklejeniu klucza należy kliknąć **Zapisz**, a potem **Testuj**. Klucze są zapisywane w postaci zaszyfrowanej i nigdy więcej nie są wyświetlane. Każdy typ ma u góry swojej grupy **preferowane API**.
-- **Wygląd**: **język** i **motyw**: **Ciemny** (domyślnie), **Jasny** lub **Systemowy**, który podąża za trybem jasnym lub ciemnym urządzenia. Motyw zapisuje się w każdej przeglądarce osobno.
-
-Klucze można też podać zmiennymi środowiskowymi, na przykład `API_KEY_TMDB_V4`: wyświetlają się wtedy jako *Ustawiony przez zmienną środowiskową* i nie można ich zmienić w interfejsie.
+U góry, jak w aplikacji: sześcian prowadzi do **Analizy**, dalej **Filmy**, **Seriale**, **Muzyka**, **Książki** i **Gry**, każda z liczbą plików do uporządkowania. Po prawej **Historia**, **Ustawienia** i przycisk wylogowania. Na telefonie zastępuje je menu.
 
 ## Analiza pobranych plików
 
-Na stronie **Analiza** należy kliknąć **Analizuj**. S.O.K sortuje pliki z folderów źródłowych według typu, a potem wyszukuje każdy z nich; postęp widać na żywo, a stronę można w tym czasie zamknąć.
+Na stronie **Analiza** należy kliknąć **Analizuj**. S.O.K sortuje pliki z folderów źródłowych według typu, a potem wyszukuje każdy z nich; postęp widać na żywo, a w tym czasie można zmienić stronę.
 
-U góry pasek pokazuje foldery źródłowe, ostatnią analizę i automatyczne sortowanie; problem (brak klucza, wyczerpany limit, nieznaleziony folder) pojawia się tuż pod nim. Dalej tabela podaje dla każdego typu jego pliki i liczbę **Gotowe**, **Do wyboru** i **Brakujące**: **Otwórz** prowadzi do jego karty. **Pliki do sprawdzenia** to pliki, których typ jest tylko przypuszczeniem (obraz dysku, wideo wśród odcinków…): należy potwierdzić typ lub wybrać inny: plik trafia do swojej karty i od razu jest wyszukiwany, a kolejne analizy to pamiętają.
+Strona pokazuje następnie, ile plików jest do uporządkowania, z jednym wierszem na typ: ile jest rozpoznanych, do wyboru i nieznalezionych, oraz **Zobacz**, aby otworzyć jego ekran. Po prawej foldery źródłowe i **Twoje dyski**, z zajętym i wolnym miejscem.
 
-Każda nowa analiza zachowuje dokonane wybory: dopasowanie, tekst wyszukiwania i cel odnalezionego ponownie wiersza.
+**Do sprawdzenia** wymienia pliki, których typ jest tylko przypuszczeniem (obraz dysku, film wśród odcinków…), z podaniem powodu: należy kliknąć właściwy typ. Plik trafia na swój ekran i jest od razu wyszukiwany, a kolejne analizy to zapamiętują.
 
-## Sprawdzanie i zmiana nazw
+Każda nowa analiza zachowuje dokonane wybory: dopasowanie, tekst wyszukiwania i miejsce docelowe ponownie znalezionego wiersza.
 
-Każdy typ ma swoją kartę, z trybem plików i celem pod tytułem. Wiersze tworzą tabelę: plakat, tytuł i plik, **nowa nazwa** (na zielono, gdy jest Gotowe) i status. Wiersz to film, utwór, książka lub gra albo cały serial lub cały album z plikami; karty nad tabelą pokazują wiersze o danym statusie.
+## Sprawdzanie i porządkowanie
 
-| Status | Znaczenie |
+Każdy typ ma swój ekran: zdanie (*9 filmów do uporządkowania.*), filtry (**Wszystkie**, **Gotowe**, **Do wyboru**, **Nieznalezione**) i listę. Każdy wiersz ma plakat, znaleziony tytuł, to, czym plik **było**, i wskaźnik z pięcioma kreskami pokazujący, na ile S.O.K jest pewny. Serial to jeden wiersz z odcinkami; ponowne kliknięcie zwija je lub rozwija.
+
+Kliknięcie wiersza pokazuje go na scenie po prawej: plakat, rozmiar, tryb plików, bazę, która go rozpoznała, i to, dokąd **trafi**. Gdy typ ma kilka folderów docelowych, należy kliknąć ten, do którego ma trafić.
+
+| Stan | Znaczenie |
 | --- | --- |
-| **Gotowe** | Jedno pewne dopasowanie: tytuł i rok (lub autor, wykonawca) się zgadzają. |
-| **Wybierz** | Pasować może kilka wyników. Kliknięcie wiersza pokazuje je z plakatem i opisem; należy wybrać właściwy. |
-| **Brak** | Nic nie znaleziono. Należy kliknąć ikonę wyszukiwania i wpisać inny tytuł. |
+| **Gotowe** | Pewne dopasowanie: zgadzają się tytuł i rok (lub autor, wykonawca). |
+| **Do wyboru** | Pasuje kilka wyników albo czeka pytanie (folder serialu, język ścieżki). Scena pokazuje wyniki z plakatami: należy kliknąć właściwy. |
+| **Nieznalezione** | Nic nie znaleziono. Można wyszukać inny tytuł na scenie albo zostawić plik na miejscu. |
 
-Pod nową nazwą widać jej folder; po rozwinięciu serialu widać każdy odcinek z nową nazwą.
+**To nie to** na scenie ponownie wyszukuje błędny wiersz.
 
-Należy kliknąć **Zmień nazwy gotowych** u góry albo zaznaczyć wybrane wiersze (pole w nagłówku zaznacza wszystkie) i kliknąć **Zmień nazwy zaznaczonych** pod tabelą. Potwierdzenie podaje liczbę plików i tryb plików. Wiersze ze zmienionymi nazwami znikają z tabeli; plik, którego nazwy nie udało się zmienić, zostaje w swoim wierszu z podaniem powodu.
+Przycisk **Uporządkuj filmy** (lub odcinki, utwory…) na dole porządkuje wszystkie gotowe wiersze. Aby uporządkować tylko niektóre, należy kliknąć wiersze z <kbd>Cmd</kbd> lub <kbd>Ctrl</kbd> (<kbd>Shift</kbd> dla zakresu, długie przytrzymanie na telefonie), a potem **Uporządkuj zaznaczenie**. Wiersz pod przyciskiem podaje tryb plików i to, dokąd trafią pliki.
 
-Napisy idą za swoim wideo (`Film.pl.srt` staje się `Dune (2021).pl.srt`), jak w aplikacji.
+Przed rozpoczęciem serwer sprawdza miejsce na dyskach (zob. *Zostaw wolne na każdym dysku* w [Ustawieniach](#ustawienia)), a w trybie twardych dowiązań to, czy dowiązania mogą działać. Uporządkowane wiersze znikają z listy; plik, którego nie udało się uporządkować, zostaje w swoim wierszu z podaniem powodu. Na końcu **Cofnij to** przywraca pliki.
+
+### Serial, który już jest w bibliotece
+
+Gdy serial ma już folder w bibliotece seriali, jego nowe odcinki trafiają tam, nawet gdy folder nazywa się inaczej: S.O.K rozpoznaje go po identyfikatorze w nazwie lub w pliku `tvshow.nfo`, po miejscu, w które już wcześniej odłożył serial, albo po jednym z tytułów serialu (oryginalnym, w innym języku). Scena mówi, jak go znalazł i jakie sezony i odcinki już tam są. Folder nigdy nie zmienia nazwy, a nowy sezon dostaje nazwę w stylu pozostałych (`Sezon 05` obok `Sezon 01`).
+
+Gdy serial ma kilka folderów, wiersz czeka: scena pyta **Do którego folderu?** Należy wybrać jeden albo **Nowy folder**.
+
+### Napisy
+
+Napisy podążają za swoim filmem (`Film.pl.srt` staje się `Dune (2021).pl.srt`), jak w aplikacji: także te z folderu `Subs`, a S.O.K czyta tekst napisów bez języka, aby go dodać (zob. [Ustawienia → Zachowanie](/pl/guide/settings#napisy)).
+
+## Same pliki wideo
+
+Trzy przełączniki w **Ustawienia → Zachowanie** zmieniają pliki wideo, tylko w trybie **Kopiuj** lub **Przenieś**: przy twardych dowiązaniach plik należy do torrenta i nie może się zmienić. Domyślnie są wyłączone.
+
+### Konwertuj filmy do MKV
+
+Pliki MP4, M4V, MOV i TS stają się plikami MKV podczas porządkowania. Zmienia się tylko kontener: jakość nie jest tracona. Nowy plik MKV jest sprawdzany (jego ścieżki i długość), zanim zajmie swoje miejsce; przy jakimkolwiek problemie oryginał pozostaje nietknięty, a plik zostaje w swoim wierszu. W trybie **Przenieś** oryginał jest usuwany, gdy MKV jest już na miejscu. Pliki AVI nie są konwertowane.
+
+### Uzupełniaj języki ścieżek
+
+Ścieżka audio lub napisów bez języka sprawia, że Jellyfin, Plex czy telewizor wybierają niewłaściwą. S.O.K odczytuje ścieżki plików wideo podczas analizy, a scena pokazuje **Audio bez języka** i **Napisy bez języka**. Po włączeniu przełącznika zapisuje języki, których jest pewny: z nazwy ścieżki (*Polish AC3 5.1*), z tekstu napisów albo, dla jedynej ścieżki audio, z nazwy pliku (`PL`, `VOSTFR`…) lub z oryginalnego języka filmu.
+
+Kliknięcie **Audio bez języka** lub **Napisy bez języka** na scenie pokazuje każdą ścieżkę, to, co nadaje jej S.O.K i dlaczego, i pozwala samodzielnie wybrać jej język (dla serialu jeden wybór obowiązuje wszystkie odcinki). Wybory są zapisywane nawet przy wyłączonym przełączniku.
+
+**Niepewny język** określa, co się dzieje, gdy ścieżka nie ma języka, którego S.O.K jest pewny: **Porządkuj mimo to** (domyślnie), **Czekaj na audio** lub **Czekaj na wszystko**. Czekający wiersz jest *do wyboru*: scena pyta **Jaki język?**, z przyciskami **Wybierz języki** i **Uporządkuj bez tych języków**.
+
+### Zapisuj informacje w plikach
+
+S.O.K zapisuje w pliku wideo informacje o filmie lub odcinku: tytuł, rok, reżyserów, gatunki, opis i plakat (dla odcinka serial, sezon, numer i tytuł odcinka). Odtwarzacz, Eksplorator Windows czy Finder pokazują wtedy prawdziwy tytuł i plakat zamiast nazwy pobranego pliku. Działa to z plikami MKV i MP4 i zastępuje już obecne informacje.
 
 ## Automatyczne sortowanie
 
-S.O.K Server może zrobić to wszystko sam. W **Ustawienia → Automatyzacja** należy włączyć **Automatycznie sortuj nowe pliki**: najpierw pyta o potwierdzenie, ponieważ wiersze Gotowe będą zmieniane bez Państwa udziału, także te, które już są w kartach.
+S.O.K Server może zrobić to wszystko sam. W **Ustawienia → Automatyczne sortowanie** należy włączyć **Automatycznie sortuj nowe pliki**: najpierw pojawia się pytanie, bo gotowe wiersze będą porządkowane bez udziału użytkownika, także te już wyświetlane.
 
-- Co **5 minut** (można to zmienić, od 1 do 1440) serwer zagląda do folderów źródłowych.
-- Plik jest brany **po zakończeniu pobierania**: gdy ma ten sam rozmiar co przy poprzednim sprawdzeniu. Pliki wciąż pobierane (`.part`, `.!qB`, `.crdownload`…) są pomijane.
-- Nowe ukończone pliki uruchamiają analizę, a potem zmieniane są nazwy wierszy **Gotowe**. Wiersze do wyboru, brakujące i pliki do sprawdzenia **czekają** w kartach, jak po kliknięciu **Analizuj**.
-- Pasek strony **Analiza** pokazuje, że sortowanie jest włączone, i jego ostatnie wykonanie (pliki o zmienionych nazwach; ostatnie sprawdzenie po najechaniu), a to, co je zatrzymało, pojawia się poniżej (typ bez folderu docelowego, brak klucza…).
+- Co **5 minut** (można zmienić, od 1 do 1440) serwer zagląda do folderów źródłowych.
+- Plik jest brany, **gdy jego pobieranie się zakończy**: ma ten sam rozmiar co przy poprzednim sprawdzeniu. Pliki wciąż pobierane (`.part`, `.!qB`, `.crdownload`…) są pomijane.
+- Nowe ukończone pliki uruchamiają analizę, a potem **gotowe** wiersze są porządkowane. Wiersze do wyboru, nieznalezione i pliki do sprawdzenia **czekają**, jak po kliknięciu **Analizuj**.
+- Wiersz, który użytkownik sam uczyni gotowym (wybrany wynik, wybrany folder, podany język), jest porządkowany przy następnym sprawdzeniu, nawet bez nowego pliku.
+- Strona Analiza pokazuje, że funkcja jest włączona, a ustawienia pokazują jej ostatnie sprawdzenie i to, co uporządkowała.
 
-Wszystko, czego nazwy zmienia, trafia do **Historii** z oznaczeniem *automatyczna* i można to cofnąć jak resztę.
+Wszystko, co porządkuje, jest w **Historii**, oznaczone jako uporządkowane przez automatyczne sortowanie, i da się cofnąć jak reszta.
 
 ## Powiadomienia
 
-Po każdej zmianie nazw, ręcznej lub automatycznej, S.O.K Server może powiadomić inne aplikacje. Konfiguruje się je w **Ustawienia → Automatyzacja**, pod automatycznym sortowaniem, a potem klika **Testuj**:
+Po każdym porządkowaniu, ręcznym lub automatycznym, S.O.K Server może powiadomić inne aplikacje. Ustawia się je w **Ustawienia → Powiadomienia**: kliknąć wiersz, wypełnić go, **Zapisz**, a potem **Testuj**:
 
 | Cel | Co podać | Co robi |
 | --- | --- | --- |
-| **Discord** | Adres webhooka kanału (ustawienia kanału → Integracje → Webhooki) | Publikuje pliki o zmienionych nazwach |
+| **Discord** | Adres webhooka kanału (ustawienia kanału → Integracje → Webhooki) | Publikuje pliki ze zmienioną nazwą |
 | **Jellyfin** | Jego adres (`http://jellyfin:8096`) i klucz API (Panel → Klucze API) | Odświeża biblioteki |
 | **Plex** | Jego adres (`http://plex:32400`) i token Plex | Odświeża biblioteki |
-| **Webhook** | Dowolny adres | Wysyła zmianę nazw w formacie JSON (Home Assistant, n8n…) |
+| **Webhook** | Dowolny adres | Wysyła porządkowanie jako JSON (Home Assistant, n8n…) |
 
-Adresy webhooków, klucz i token po zapisaniu nigdy więcej nie są wyświetlane.
+Adresy webhooków, klucz i token po zapisaniu nie są już nigdy wyświetlane. Gdy automatyczne sortowanie nie może uporządkować plików z braku miejsca, powiadamiani są także Discord, webhook i skrypt.
 
-**Skrypt** również może działać po każdej zmianie nazw, z danymi zmiany w JSON na wejściu i zmiennymi `SOK_MEDIA_TYPE`, `SOK_RENAMED` i `SOK_AUTO` w środowisku. Ze względów bezpieczeństwa nie można go ustawić na stronie internetowej: skrypt należy umieścić w zamontowanym folderze i podać jego ścieżkę w sekcji `environment` kontenera, na przykład `SOK_AFTER_RENAME=/config/after-rename.sh`.
+**Skrypt** również może uruchamiać się po każdym porządkowaniu, z porządkowaniem jako JSON na wejściu i `SOK_MEDIA_TYPE`, `SOK_RENAMED` i `SOK_AUTO` w środowisku. Ze względów bezpieczeństwa nie ustawia się go na stronie: skrypt należy umieścić w zamontowanym folderze i podać jego ścieżkę w sekcji `environment` kontenera, na przykład `SOK_AFTER_RENAME=/config/after-rename.sh`.
+
+## Ustawienia
+
+Ustawienia mieszczą się na jednej stronie z blokami, a każda zmiana jest zapisywana od razu. Po prawej podgląd na żywo pokazuje plik przed i po, z edytowanym modelem nazwy.
+
+- **Foldery**: **źródła** (obserwowane) i **miejsca docelowe** każdego typu; pierwsze miejsce danego typu jest domyślne. **Przeglądaj…** pozwala wybrać folder serwera.
+- **Zachowanie**: **tryb plików** (**Twarde dowiązanie**, domyślnie, **Kopiuj** lub **Przenieś**), potem te same przełączniki co w aplikacji (zob. [Ustawienia](/pl/guide/settings#zachowanie)), [trzy przełączniki plików wideo](#same-pliki-wideo), **Niepewny język** oraz **Zostaw wolne na każdym dysku** (domyślnie 1 GB): przed porządkowaniem serwer sprawdza, czy dyski, na które trafiają kopie, zachowają to miejsce; jeśli nie, nic się nie rusza, a serwer podaje, ile brakuje. W trybie twardych dowiązań sprawdza, czy dowiązania działają między folderami, a jeśli nie, mówi, co zmienić, z przyciskiem przejścia na **Kopiuj**.
+- **Automatyczne sortowanie** i **Powiadomienia**: zob. wyżej.
+- **Nazwy plików**: modele nazw, te same co w aplikacji (zob. [Ustawienia → Nazwy plików](/pl/guide/settings#nazwy-plików)).
+- **Źródła**: usługi szukane najpierw dla każdego typu i ich klucze. W odróżnieniu od aplikacji obraz **nie ma wbudowanego klucza**: TMDB (filmy i seriale) wymaga własnego klucza, bezpłatnego na [themoviedb.org](https://www.themoviedb.org/settings/api). Deezer, MusicBrainz i Open Library działają bez klucza. Należy kliknąć usługę, wkleić klucz, **Zapisz**, a potem **Testuj**. Klucze są zapisywane w postaci zaszyfrowanej i nie są już nigdy wyświetlane. Klucze podane w zmiennych środowiskowych, na przykład `API_KEY_TMDB_V4`, są oznaczone jako *Ustawiony przez zmienną środowiskową* i nie można ich zmienić w interfejsie.
+- **Wygląd**: **motyw**, **Ciemny** (domyślny), **Jasny** lub **Systemowy**, zapamiętywany w każdej przeglądarce, oraz **język** interfejsu i nazw folderów.
+- **Konto** i **O aplikacji**: kto jest zalogowany, wersja, folder danych i dokumentacja.
 
 ## Historia i cofanie
 
-**Historia** pokazuje zmiany nazw według dni, z godziną, typem, plikami i trybem plików. **Cofnij** przywraca wszystkie pliki danej zmiany; po otwarciu zmiany widać każdy plik z nową nazwą, a przycisk **Przywróć** przywraca jeden plik (z jego napisami).
+**Historia** wymienia porządki według dni, z godziną, typem, plikami, skąd i dokąd. Kliknięcie jednego pokazuje jego pliki z tym, czym był każdy: **Cofnij to** przywraca wszystkie pliki porządkowania, po potwierdzeniu; **Przywróć** przywraca jeden plik (z jego napisami). Po częściowym cofnięciu **Cofnij resztę** je kończy.
 
-- **Twarde dowiązanie** lub **kopia** są usuwane: oryginał nigdy się nie przesunął.
-- **Przeniesiony** plik wraca do swojego poprzedniego folderu.
+- **Twarde dowiązanie** lub **kopia** są usuwane: oryginał nigdy się nie ruszył. Kopia przekonwertowana do MKV albo taka, w której zapisano języki lub informacje, również jest usuwana, o ile jej oryginał nadal istnieje.
+- **Przeniesiony** plik wraca do starego folderu.
 
-Cofnięcie nigdy nie zastępuje pliku, tak jak w aplikacji (zob. [Historia i cofanie](/pl/guide/history#co-robi-cofnięcie)).
+Cofnięcie nigdy nie zastępuje pliku, jak w aplikacji (zob. [Historia i cofanie](/pl/guide/history#co-robi-cofnięcie)).
 
 ### Pliki już przetworzone
 
-Przy twardych dowiązaniach plik o zmienionej nazwie zostaje w pobranych plikach. S.O.K go pamięta i pomija w kolejnych analizach, dopóki się nie zmieni. Karta **Już przetworzone** na stronie Historia je wymienia; po zaznaczeniu pliku przycisk **Przeanalizuj zaznaczone ponownie** pozwala jeszcze raz zmienić jego nazwę. Plik, którego zmianę nazwy cofnięto, również jest analizowany ponownie.
+Przy twardych dowiązaniach plik ze zmienioną nazwą zostaje w pobranych plikach. S.O.K go zapamiętuje i pomija w kolejnych analizach, dopóki się nie zmieni: strona Analiza podaje, ile plików pominięto, z przyciskiem **Pokaż je**. Lista **Już przetworzone** w Historii je pokazuje; należy wybrać te do ponownego przetworzenia (znacznik miniatury, kliknięcie z <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> lub długie przytrzymanie) i kliknąć **Analizuj ponownie**: następna analiza weźmie je tak, jakby właśnie się pojawiły. Plik, którego porządkowanie cofnięto, także jest analizowany ponownie.
 
 ## Aktualizacja
 
