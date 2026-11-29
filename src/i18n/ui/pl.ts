@@ -147,10 +147,19 @@ const pl: Dict = {
       "S.O.K Server: nowe sezony trafiają do serialu, który już jest w bibliotece; wideo konwertowane do MKV, z językami ścieżek i informacjami zapisanymi w plikach",
     ],
     nextItems: [
-      "S.O.K Server: pobieranie plików z seedboxa przez SFTP",
+      "Przegląd biblioteki: brakujące odcinki, utwory i tomy, duplikaty, pliki niezgodne z wybranymi nazwami, puste foldery; nic się nie przenosi bez zgody",
+      "Komiksy i mangi (CBZ, CBR) razem z książkami oraz serie książek odczytywane z plików: jeden folder na serię, tom po tomie",
+      "Porządkowanie wszystkiego, co gotowe, za jednym razem z ekranu głównego (⌘R / Ctrl+R) i biblioteka w skrócie",
+      "Muzyka: tagi i okładka zapisywane w plikach",
+      "S.O.K Server: pobieranie plików z seedboxa przez SFTP, FTP lub FTPS",
+      "S.O.K Server: zastępowanie filmu lub odcinka lepszą wersją",
+      "S.O.K Server: powiadomienia do ntfy, Gotify, Telegrama, e-maila i usług Apprise",
     ],
     laterItems: [
       "Aplikacja mobilna dla S.O.K Server",
+      "Pobieranie brakujących napisów",
+      "Konwersja wideo do 10 bitów lub AV1",
+      "Konwersja plików AVI do MKV",
     ],
   },
   guide: {
