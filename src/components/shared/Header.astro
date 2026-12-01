@@ -16,7 +16,7 @@ const isCurrent = (path: string) => current === path || current.startsWith(path 
 const page = Astro.url.pathname.startsWith("/404") ? "/" : current;
 const release = await getLatestRelease();
 
-const GITHUB = "https://github.com/SOKTeam/S.O.K";
+const GITHUB = "https://github.com/opalehq/S.O.K";
 const formats = here(`/guide/settings#${all.features.formatsAnchor}`);
 // The five libraries, their bases and three covers each.
 const media = [
@@ -73,7 +73,7 @@ const cube = '<svg width="22" height="22" viewBox="0 0 512 508" fill="none" stro
           <a class="way group block [&.mine_h4]:text-accent-text" data-os={os} href={href}><h4 class={h4}></h4><b class="block font-semibold text-[26px] leading-[1.1] tracking-[-0.03em] group-hover:text-accent-text">{name}</b><p class="mt-2.5 text-muted text-[14.5px]">{desc}</p><span class="block mt-3 font-mono text-xs text-faint">{kind}</span></a>
         ))}
         <a class="group block" href={here("/guide/server")}><h4 class={h4}>{text.dl.nasTitle}</h4><b class="block font-semibold text-[26px] leading-[1.1] tracking-[-0.03em] group-hover:text-accent-text">Docker</b><p class="mt-2.5 text-muted text-[14.5px]">{text.dl.nas}</p><pre class="mt-3 font-mono text-[11.5px] leading-[1.6] text-ink whitespace-pre-wrap break-all">docker run -p 8080:8080 \
-  ghcr.io/sokteam/sok-server</pre></a>
+  ghcr.io/opalehq/sok-server</pre></a>
         <div class="hidden wide:block"><h4 class={h4}>{text.dl.demoTitle}</h4><p class="text-muted text-[14.5px]">{text.dl.demo}</p><a class="block mt-3 font-medium text-[13.5px] text-ink hover:text-accent-text" href={here("/demo")}>{text.dl.tryDemo}</a><a class="block mt-3 font-medium text-[13.5px] text-ink hover:text-accent-text" href={here("/releases")}>{text.dl.allVersions}</a></div>
       </div>
     </div>
@@ -98,7 +98,7 @@ const cube = '<svg width="22" height="22" viewBox="0 0 512 508" fill="none" stro
             {(items as string[][]).map(([b, small, href]) => <li><a class={resLink} href={href}><b class="block font-medium text-[15.5px] text-ink group-hover:text-accent-text">{b}</b><small class="block mt-px text-[13px] text-faint">{small}</small></a></li>)}
           </ul></div>
         ))}
-        <div class="hidden wide:block"><h4 class={h4}>SOKTeam</h4><p class="text-muted text-[14.5px]">{text.res.team}</p><span class="block mt-2.5 font-mono text-xs text-faint">{text.res.teamSoon}</span></div>
+        <div class="hidden wide:block"><h4 class={h4}>Opale</h4><p class="text-muted text-[14.5px]">{text.res.team}</p><span class="block mt-2.5 font-mono text-xs text-faint">{text.res.teamSoon}</span></div>
       </div>
     </div>
   </div>

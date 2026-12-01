@@ -1,6 +1,6 @@
 # S.O.K — Website
 
-Showcase website and user documentation for [S.O.K (Storage Organisation Kit)](https://github.com/SOKTeam/S.O.K), the desktop app that identifies, renames and organizes movies, TV shows, music, books and games.
+Showcase website and user documentation for [S.O.K (Storage Organisation Kit)](https://github.com/opalehq/S.O.K), the desktop app that identifies, renames and organizes movies, TV shows, music, books and games.
 
 It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
@@ -84,7 +84,7 @@ The user guide used to live at `/docs`. `vercel.json` permanently redirects each
 
 ## Release data
 
-The download and release archive pages call the GitHub API **at build time** (`src/lib/release.js`) to get the version, size and download link of each release of `SOKTeam/S.O.K`.
+The download and release archive pages call the GitHub API **at build time** (`src/lib/release.js`) to get the version, size and download link of each release of `opalehq/S.O.K`.
 
 - **Redeploy the site on Vercel after each new release** so it links to the latest version.
 - If GitHub cannot be reached during the build, the download page falls back to the values in `FALLBACK` (`src/lib/release.js`) and the archive page shows no releases. Keep `FALLBACK` up to date.
@@ -104,5 +104,5 @@ The site targets screens from 320px wide. Below the `md` breakpoint (768px), the
 
 ## Related
 
-- [S.O.K app repository](https://github.com/SOKTeam/S.O.K)
-- [Releases](https://github.com/SOKTeam/S.O.K/releases)
+- [S.O.K app repository](https://github.com/opalehq/S.O.K)
+- [Releases](https://github.com/opalehq/S.O.K/releases)

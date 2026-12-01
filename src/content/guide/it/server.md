@@ -17,7 +17,7 @@ S.O.K Server funziona su qualsiasi computer con Docker, su Intel/AMD e ARM (`amd
 ```yaml
 services:
   sok-server:
-    image: ghcr.io/sokteam/sok-server:latest
+    image: ghcr.io/opalehq/sok-server:latest
     container_name: sok-server
     environment:
       - PUID=1000

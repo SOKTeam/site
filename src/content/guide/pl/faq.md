@@ -8,7 +8,7 @@ order: 7
 
 ### Czy S.O.K jest bezpłatny?
 
-Tak. S.O.K jest bezpłatny i otwartoźródłowy, na licencji MIT. Kod źródłowy jest na [GitHubie](https://github.com/SOKTeam/S.O.K).
+Tak. S.O.K jest bezpłatny i otwartoźródłowy, na licencji MIT. Kod źródłowy jest na [GitHubie](https://github.com/opalehq/S.O.K).
 
 ### Czy S.O.K może działać na serwerze NAS lub serwerze domowym?
 
@@ -79,7 +79,7 @@ Ta usługa wymaga klucza lub połączenia. Należy ją skonfigurować w [Ustawie
 
 ### Windows twierdzi, że instalator nie jest bezpieczny
 
-Windows SmartScreen ostrzega przed programami, których jeszcze nie zna. Należy kliknąć **Więcej informacji**, a potem **Uruchom mimo to**. S.O.K zawsze warto pobierać ze strony [Pobierz](/pl/download) lub z [wydań na GitHubie](https://github.com/SOKTeam/S.O.K/releases).
+Windows SmartScreen ostrzega przed programami, których jeszcze nie zna. Należy kliknąć **Więcej informacji**, a potem **Uruchom mimo to**. S.O.K zawsze warto pobierać ze strony [Pobierz](/pl/download) lub z [wydań na GitHubie](https://github.com/opalehq/S.O.K/releases).
 
 ### macOS twierdzi, że nie można otworzyć S.O.K
 
@@ -93,4 +93,4 @@ S.O.K nie jest jeszcze notaryzowany przez Apple, więc macOS blokuje go za pierw
 
 ## Problem nadal występuje?
 
-Prosimy [zgłosić problem na GitHubie](https://github.com/SOKTeam/S.O.K/issues) i opisać, co zostało zrobione, czego się oczekiwało i co się stało, podając wersję S.O.K (widoczną w *Ustawienia → O aplikacji*).
+Prosimy [zgłosić problem na GitHubie](https://github.com/opalehq/S.O.K/issues) i opisać, co zostało zrobione, czego się oczekiwało i co się stało, podając wersję S.O.K (widoczną w *Ustawienia → O aplikacji*).

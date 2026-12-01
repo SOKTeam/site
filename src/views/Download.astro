@@ -29,7 +29,7 @@ const ways: { os: string; name: string; compat: string; keys: Key[]; copy?: stri
     ].filter(Boolean) as Key[],
   },
   {
-    os: 'nas', name: all.chrome.dl.nasTitle, compat: `${text.dockerVersions} · Docker, amd64, arm64`, copy: 'docker pull ghcr.io/sokteam/sok-server',
+    os: 'nas', name: all.chrome.dl.nasTitle, compat: `${text.dockerVersions} · Docker, amd64, arm64`, copy: 'docker pull ghcr.io/opalehq/sok-server',
     keys: [{ label: text.installGuide, href: here('/guide/server') }, { label: text.tryDemo, href: here('/demo') }],
   },
 ];

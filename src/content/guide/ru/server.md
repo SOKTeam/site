@@ -17,7 +17,7 @@ S.O.K Server работает на любом компьютере с Docker, н
 ```yaml
 services:
   sok-server:
-    image: ghcr.io/sokteam/sok-server:latest
+    image: ghcr.io/opalehq/sok-server:latest
     container_name: sok-server
     environment:
       - PUID=1000
