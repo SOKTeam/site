@@ -8,7 +8,7 @@ order: 7
 
 ### Ist S.O.K kostenlos?
 
-Ja. S.O.K ist kostenlos und quelloffen, unter der MIT-Lizenz. Der Quellcode liegt auf [GitHub](https://github.com/SOKTeam/S.O.K).
+Ja. S.O.K ist kostenlos und quelloffen, unter der MIT-Lizenz. Der Quellcode liegt auf [GitHub](https://github.com/opalehq/S.O.K).
 
 ### Läuft S.O.K auf einem NAS oder Heimserver?
 
@@ -79,7 +79,7 @@ Dieser Dienst braucht einen Schlüssel oder eine Verbindung. Richten Sie ihn unt
 
 ### Windows hält das Installationsprogramm für unsicher
 
-Windows SmartScreen warnt vor Software, die es noch nicht kennt. Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Laden Sie S.O.K immer von der Seite [Download](/de/download) oder aus den [Releases auf GitHub](https://github.com/SOKTeam/S.O.K/releases) herunter.
+Windows SmartScreen warnt vor Software, die es noch nicht kennt. Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Laden Sie S.O.K immer von der Seite [Download](/de/download) oder aus den [Releases auf GitHub](https://github.com/opalehq/S.O.K/releases) herunter.
 
 ### macOS sagt, S.O.K kann nicht geöffnet werden
 
@@ -93,4 +93,4 @@ S.O.K ist noch nicht von Apple notarisiert, deshalb blockiert macOS es beim erst
 
 ## Weiterhin Probleme?
 
-[Eröffnen Sie ein Issue auf GitHub](https://github.com/SOKTeam/S.O.K/issues) und beschreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist. Geben Sie Ihre S.O.K-Version an (zu sehen unter *Einstellungen → Über*).
+[Eröffnen Sie ein Issue auf GitHub](https://github.com/opalehq/S.O.K/issues) und beschreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist. Geben Sie Ihre S.O.K-Version an (zu sehen unter *Einstellungen → Über*).

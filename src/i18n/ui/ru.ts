@@ -120,7 +120,7 @@ const ru: Dict = {
     heading: 'Архив версий',
     intro: 'Все опубликованные версии S.O.K. Нужна самая новая? <a href="/download">Перейдите на страницу загрузки</a>.',
     unavailable:
-      'История версий сейчас недоступна. Все версии можно найти на <a href="https://github.com/SOKTeam/S.O.K/releases">GitHub</a>.',
+      'История версий сейчас недоступна. Все версии можно найти на <a href="https://github.com/opalehq/S.O.K/releases">GitHub</a>.',
     version: 'Версия {version}',
     latest: 'Последняя',
     notes: 'Примечания к выпуску',
@@ -236,7 +236,7 @@ const ru: Dict = {
       "releasesSub": "Заметки к каждой версии",
       "downloadAll": "Загрузка",
       "downloadSub": "Все файлы, все системы",
-      "team": "S.O.K — проект SOKTeam.",
+      "team": "S.O.K — проект Opale.",
       "teamSoon": "сайт скоро"
     },
     "sheet": {
@@ -245,17 +245,17 @@ const ru: Dict = {
       "downloadSmall": "4 способа",
       "demo": "Демо",
       "releasesSmall": "история",
-      "teamLine": "Проект SOKTeam"
+      "teamLine": "Проект Opale"
     },
     "foot": {
       "tagline": "Фильмы, сериалы, музыка, книги и игры, разложенные для Plex, Jellyfin и Kodi.",
-      "team": "Проект SOKTeam",
+      "team": "Проект Opale",
       "help": "Помощь",
       "code": "Код",
       "nas": "На NAS",
       "demo": "Демо",
       "license": "Лицензия MIT",
-      "credits": "© {year} SOKTeam. Постеры и описания взяты из TMDB, TVDB, MusicBrainz, Open Library и IGDB. S.O.K не одобрен и не сертифицирован этими сервисами."
+      "credits": "© {year} Opale. Постеры и описания взяты из TMDB, TVDB, MusicBrainz, Open Library и IGDB. S.O.K не одобрен и не сертифицирован этими сервисами."
     }
   },
   landing: {

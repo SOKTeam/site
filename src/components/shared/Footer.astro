@@ -9,7 +9,7 @@ const all = t(lang);
 const text = all.chrome;
 const here = (path: string) => localize(path, lang);
 const page = Astro.url.pathname.startsWith('/404') ? '/' : unlocalize(Astro.url.pathname);
-const GITHUB = 'https://github.com/SOKTeam/S.O.K';
+const GITHUB = 'https://github.com/opalehq/S.O.K';
 const mediaLinks = ['/features#films', '/features#series', '/guide/music-books-games', '/guide/music-books-games', '/guide/music-books-games'];
 const columns = [
   { title: text.media, links: text.mediaWords.map((word, i) => [word, here(mediaLinks[i])]) },

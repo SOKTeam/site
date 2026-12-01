@@ -8,7 +8,7 @@ order: 7
 
 ### ¿S.O.K es gratuito?
 
-Sí. S.O.K es libre y gratuito, con licencia MIT. El código fuente está en [GitHub](https://github.com/SOKTeam/S.O.K).
+Sí. S.O.K es libre y gratuito, con licencia MIT. El código fuente está en [GitHub](https://github.com/opalehq/S.O.K).
 
 ### ¿S.O.K puede funcionar en un NAS o un servidor doméstico?
 
@@ -79,7 +79,7 @@ Este servicio necesita una clave o una conexión. Configúrelo en [Ajustes → F
 
 ### Windows dice que el instalador no es seguro
 
-Windows SmartScreen avisa de los programas que aún no conoce. Haga clic en **Más información** y luego en **Ejecutar de todas formas**. Descargue siempre S.O.K desde la página [Descargar](/es/download) o desde las [versiones de GitHub](https://github.com/SOKTeam/S.O.K/releases).
+Windows SmartScreen avisa de los programas que aún no conoce. Haga clic en **Más información** y luego en **Ejecutar de todas formas**. Descargue siempre S.O.K desde la página [Descargar](/es/download) o desde las [versiones de GitHub](https://github.com/opalehq/S.O.K/releases).
 
 ### macOS dice que S.O.K no se puede abrir
 
@@ -93,4 +93,4 @@ S.O.K aún no está notarizado por Apple, así que macOS lo bloquea la primera v
 
 ## ¿Sigue atascado?
 
-[Abra una issue en GitHub](https://github.com/SOKTeam/S.O.K/issues) y describa lo que hizo, lo que esperaba y lo que pasó. Añada su versión de S.O.K (aparece en *Ajustes → Acerca de*).
+[Abra una issue en GitHub](https://github.com/opalehq/S.O.K/issues) y describa lo que hizo, lo que esperaba y lo que pasó. Añada su versión de S.O.K (aparece en *Ajustes → Acerca de*).

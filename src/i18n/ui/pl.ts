@@ -120,7 +120,7 @@ const pl: Dict = {
     heading: 'Archiwum wersji',
     intro: 'Wszystkie opublikowane wersje S.O.K. Najnowsza wersja jest na <a href="/download">stronie pobierania</a>.',
     unavailable:
-      'Historia wersji jest chwilowo niedostępna. Wszystkie wersje są na <a href="https://github.com/SOKTeam/S.O.K/releases">GitHubie</a>.',
+      'Historia wersji jest chwilowo niedostępna. Wszystkie wersje są na <a href="https://github.com/opalehq/S.O.K/releases">GitHubie</a>.',
     version: 'Wersja {version}',
     latest: 'Najnowsza',
     notes: 'Informacje o wydaniu',
@@ -236,7 +236,7 @@ const pl: Dict = {
       "releasesSub": "Informacje o każdej wersji",
       "downloadAll": "Pobieranie",
       "downloadSub": "Wszystkie pliki, wszystkie systemy",
-      "team": "S.O.K to projekt SOKTeam.",
+      "team": "S.O.K to projekt Opale.",
       "teamSoon": "strona w przygotowaniu"
     },
     "sheet": {
@@ -245,17 +245,17 @@ const pl: Dict = {
       "downloadSmall": "4 sposoby",
       "demo": "Demo",
       "releasesSmall": "historia",
-      "teamLine": "Projekt SOKTeam"
+      "teamLine": "Projekt Opale"
     },
     "foot": {
       "tagline": "Filmy, seriale, muzyka, książki i gry, uporządkowane dla Plex, Jellyfin i Kodi.",
-      "team": "Projekt SOKTeam",
+      "team": "Projekt Opale",
       "help": "Pomoc",
       "code": "Kod",
       "nas": "Na serwerze NAS",
       "demo": "Demo",
       "license": "Licencja MIT",
-      "credits": "© {year} SOKTeam. Plakaty i opisy pochodzą z TMDB, TVDB, MusicBrainz, Open Library i IGDB. S.O.K nie jest wspierany ani certyfikowany przez te serwisy."
+      "credits": "© {year} Opale. Plakaty i opisy pochodzą z TMDB, TVDB, MusicBrainz, Open Library i IGDB. S.O.K nie jest wspierany ani certyfikowany przez te serwisy."
     }
   },
   landing: {

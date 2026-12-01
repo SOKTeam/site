@@ -123,7 +123,7 @@ const en = {
     heading: 'Release Archive',
     intro: 'Every published version of S.O.K. Need the newest build? <a href="/download">Head to the download page</a>.',
     unavailable:
-      'Release history is currently unavailable. Browse all versions on <a href="https://github.com/SOKTeam/S.O.K/releases">GitHub</a>.',
+      'Release history is currently unavailable. Browse all versions on <a href="https://github.com/opalehq/S.O.K/releases">GitHub</a>.',
     version: 'Version {version}',
     latest: 'Latest',
     notes: 'Release notes',
@@ -240,7 +240,7 @@ const en = {
       "releasesSub": "The notes of every version",
       "downloadAll": "Download",
       "downloadSub": "Every file, every system",
-      "team": "S.O.K is a SOKTeam project.",
+      "team": "S.O.K is an Opale project.",
       "teamSoon": "website coming"
     },
     "sheet": {
@@ -249,17 +249,17 @@ const en = {
       "downloadSmall": "4 ways",
       "demo": "The demo",
       "releasesSmall": "history",
-      "teamLine": "A SOKTeam project"
+      "teamLine": "An Opale project"
     },
     "foot": {
       "tagline": "Movies, TV shows, music, books and games, sorted for Plex, Jellyfin and Kodi.",
-      "team": "A SOKTeam project",
+      "team": "An Opale project",
       "help": "Help",
       "code": "Code",
       "nas": "On a NAS",
       "demo": "The demo",
       "license": "MIT license",
-      "credits": "© {year} SOKTeam. Posters and details come from TMDB, TVDB, MusicBrainz, Open Library and IGDB. S.O.K is not endorsed or certified by these services."
+      "credits": "© {year} Opale. Posters and details come from TMDB, TVDB, MusicBrainz, Open Library and IGDB. S.O.K is not endorsed or certified by these services."
     }
   },
   landing: {

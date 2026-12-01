@@ -4,7 +4,7 @@
   "redirects": [
     {
       "source": "/docs",
-      "destination": "https://sokteam.github.io/S.O.K/",
+      "destination": "https://opalehq.github.io/S.O.K/",
       "permanent": false
     },
     {

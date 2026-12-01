@@ -18,13 +18,13 @@ export function softwareApplicationSchema(release, site, lang = 'en') {
     operatingSystem: 'Windows 10, Windows 11, macOS, Linux',
     softwareVersion: release.version,
     downloadUrl: new URL(localize('/download', lang), site).href,
-    license: 'https://github.com/SOKTeam/S.O.K/blob/main/LICENSE',
+    license: 'https://github.com/opalehq/S.O.K/blob/main/LICENSE',
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
-    sameAs: ['https://github.com/SOKTeam/S.O.K'],
+    sameAs: ['https://github.com/opalehq/S.O.K'],
   };
 }

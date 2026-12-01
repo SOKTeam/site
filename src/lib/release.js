@@ -2,7 +2,7 @@
 // URLs, version and file sizes stay in sync with the published release.
 // Falls back to known-good values if the API is unreachable during the build.
 
-const REPO = 'SOKTeam/S.O.K';
+const REPO = 'opalehq/S.O.K';
 // A token, when the build has one, lifts the limit of 60 calls an hour.
 const TOKEN = process.env.GITHUB_TOKEN;
 const HEADERS = { Accept: 'application/vnd.github+json', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
@@ -10,20 +10,20 @@ const HEADERS = { Accept: 'application/vnd.github+json', ...(TOKEN ? { Authoriza
 const FALLBACK = {
   version: '1.5.0',
   windows: {
-    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Setup_v1.5.0.exe',
+    url: 'https://github.com/opalehq/S.O.K/releases/download/v1.5.0/SOK_Setup_v1.5.0.exe',
     size: '32 MB',
   },
   macos: {
-    url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_macOS_v1.5.0.dmg',
+    url: 'https://github.com/opalehq/S.O.K/releases/download/v1.5.0/SOK_macOS_v1.5.0.dmg',
     size: '50 MB',
   },
   linux: {
     x86_64: {
-      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_x86_64.AppImage',
+      url: 'https://github.com/opalehq/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_x86_64.AppImage',
       size: '69 MB',
     },
     aarch64: {
-      url: 'https://github.com/SOKTeam/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_aarch64.AppImage',
+      url: 'https://github.com/opalehq/S.O.K/releases/download/v1.5.0/SOK_Linux_v1.5.0_aarch64.AppImage',
       size: '66 MB',
     },
   },
