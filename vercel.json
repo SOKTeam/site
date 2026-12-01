@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sokfromsokteam.vercel.app"
+        }
+      ],
+      "destination": "https://sok.opalehq.dev/:path*",
+      "permanent": true
+    },
+    {
       "source": "/docs",
       "destination": "https://opalehq.github.io/S.O.K/",
       "permanent": false
